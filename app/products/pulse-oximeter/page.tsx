@@ -141,7 +141,7 @@ function FingertipSpecifications() {
           </div>
         ))}
       </dl>
-      <h4 className="mt-4 font-semibold text-slate-950">Dimensions by Style (L × W × H)</h4>
+      <h3 className="mt-4 font-semibold text-slate-950">Dimensions by Style (L × W × H)</h3>
       <dl>
         {fingertipDimensions.map(([series, dimensions]) => (
           <div key={series[0]} className="grid grid-cols-[2fr_3fr] gap-3 border-b border-slate-100 py-3 last:border-0">
@@ -220,12 +220,10 @@ function FinalCtaSection() {
         </div>
         <div id="fingertip-ordering" className="mx-auto mt-7 max-w-2xl scroll-mt-28 border-t border-white/15 pt-5">
           <h3 className="text-base font-semibold text-white">
-            Is the MOQ the same for standard and private-label orders?
+            What are the MOQ and lead times for fingertip pulse oximeters?
           </h3>
           <p className="mt-2 text-sm leading-6 text-slate-300">
-            See the published MOQ and lead times for standard fingertip orders.
-            Ask us to confirm the MOQ and sample timing for your private-label
-            model and branding.
+            Standard orders start at 500 units. Standard samples take 3 days, and production takes 21 days from receipt of advance payment. We confirm private-label MOQ by model and custom sample timing after artwork is finalized.
           </p>
         </div>
         <div className="mt-1 flex flex-wrap justify-center gap-x-5">

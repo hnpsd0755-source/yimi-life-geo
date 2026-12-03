@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useMemo, useRef, useState, type ReactNode } from "react";
+import { useMemo, useState, type ReactNode } from "react";
 
 import {
   pulseOximeterModels,
@@ -165,7 +165,6 @@ function RecommendedModelCard({ model }: { model: PulseOximeterModel }) {
 }
 
 export function PulseOximeterSelector({ specifications }: { specifications: ReactNode }) {
-  const specificationDialog = useRef<HTMLDialogElement>(null);
   const [filters, setFilters] = useState<SelectorFilters>({
     appearanceSeries: "",
     displayType: "",
@@ -205,20 +204,17 @@ export function PulseOximeterSelector({ specifications }: { specifications: Reac
   return (
     <section id="pulse-oximeter-models" aria-labelledby="pulse-oximeter-models-title" className="site-section-compact scroll-mt-28 bg-slate-50">
       <div className="site-container">
-        <div className="flex flex-wrap items-center justify-between gap-x-4">
-          <h2 id="pulse-oximeter-models-title" className="text-2xl font-semibold tracking-tight text-slate-950 md:text-3xl">
-            Pulse Oximeter Model Finder
-          </h2>
-          <button
-            type="button"
-            aria-haspopup="dialog"
-            aria-controls="fingertip-specifications"
-            onClick={() => specificationDialog.current?.showModal()}
-            className="inline-flex min-h-11 cursor-pointer items-center text-sm font-semibold text-brand-800 underline underline-offset-4"
-          >
+        <h2 id="pulse-oximeter-models-title" className="text-2xl font-semibold tracking-tight text-slate-950 md:text-3xl">
+          Pulse Oximeter Model Finder
+        </h2>
+        <details id="fingertip-specifications" className="mt-4 max-w-2xl scroll-mt-28 rounded-xl border border-line bg-white">
+          <summary id="fingertip-specification-title" className="cursor-pointer px-4 py-3 text-sm font-semibold text-brand-800">
             Product Specifications
-          </button>
-        </div>
+          </summary>
+          <div className="border-t border-line pb-3">
+            {specifications}
+          </div>
+        </details>
 
         <div className="mt-5 grid items-start gap-4 lg:grid-cols-[minmax(0,1fr)_20rem]">
           <div className="min-w-0 space-y-4 rounded-2xl border border-slate-200 bg-white p-4 sm:p-5">
@@ -332,24 +328,6 @@ export function PulseOximeterSelector({ specifications }: { specifications: Reac
           </div>
         </details>
 
-        <dialog
-          id="fingertip-specifications"
-          ref={specificationDialog}
-          aria-labelledby="fingertip-specification-title"
-          className="m-auto max-h-[80dvh] w-[calc(100%-2rem)] max-w-2xl overflow-y-auto rounded-xl border border-slate-200 bg-white text-slate-950 shadow-xl backdrop:bg-slate-950/50"
-        >
-          <div className="sticky top-0 flex items-center justify-between gap-4 bg-brand-500 px-4 py-2 sm:px-5">
-            <h3 id="fingertip-specification-title" className="text-base font-semibold">
-              Fingertip Pulse Oximeter Specifications
-            </h3>
-            <form method="dialog">
-              <button type="submit" className="min-h-11 cursor-pointer rounded-lg px-2 text-sm font-semibold hover:bg-white/25 focus-visible:outline-2 focus-visible:outline-offset-1">
-                Close
-              </button>
-            </form>
-          </div>
-          {specifications}
-        </dialog>
       </div>
     </section>
   );

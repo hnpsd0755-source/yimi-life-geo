@@ -4,15 +4,17 @@ import Link from "next/link";
 import { AdditionalProductLinks } from "@/components/products/AdditionalProductLinks";
 import { pulseOximeterImages } from "@/data/pulseOximeterImages";
 
+const pageTitle = "Pulse Oximeter & Blood Pressure Monitor OEM/ODM | YimiLife";
+
 export const metadata: Metadata = {
-  title: "Medical Device OEM/ODM Manufacturer | YimiLife",
+  title: pageTitle,
   description:
     "YimiLife manufactures pulse oximeters, blood pressure monitors and wearable monitoring devices for healthcare brands and distributors. Explore models, quality documentation and private-label options.",
   alternates: {
     canonical: "https://www.yimilife.com/",
   },
   openGraph: {
-    title: "Medical Device OEM/ODM Manufacturer | YimiLife",
+    title: pageTitle,
     description:
       "YimiLife manufactures pulse oximeters, blood pressure monitors and wearable monitoring devices for healthcare brands and distributors. Explore models, quality documentation and private-label options.",
     url: "https://www.yimilife.com/",

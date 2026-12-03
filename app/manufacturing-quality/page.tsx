@@ -4,17 +4,19 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { QualitySystemDocuments, RegulatoryDocuments } from "./RegulatoryDocuments";
 
+const pageTitle = "ISO 13485, FDA 510(k) & EU MDR Documents | YimiLife";
+const pageDescription =
+  "Review YimiLife manufacturing operations, the ISO 13485 quality system, the FDA 510(k) decision letter, and EU MDR and NMPA documents by product and market.";
+
 export const metadata: Metadata = {
-  title: "Manufacturing & Quality | YimiLife",
-  description:
-    "Review YimiLife manufacturing operations, ISO 13485 quality-system support, product verification and model-specific document scope.",
+  title: pageTitle,
+  description: pageDescription,
   alternates: {
     canonical: "https://www.yimilife.com/manufacturing-quality",
   },
   openGraph: {
-    title: "Manufacturing & Quality | YimiLife",
-    description:
-      "Review YimiLife manufacturing operations, ISO 13485 quality-system support, product verification and model-specific document scope.",
+    title: pageTitle,
+    description: pageDescription,
     url: "https://www.yimilife.com/manufacturing-quality",
     siteName: "YimiLife",
     type: "website",
