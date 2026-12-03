@@ -26,14 +26,14 @@ type SelectorFilters = {
 };
 
 const appearanceOptions = [
-  { label: "Prime", value: "YM01 Prime", image: pulseOximeterImages.YM101 },
-  { label: "Neo", value: "YM01 Neo", image: pulseOximeterImages.YM111 },
-  { label: "Lite", value: "YM01C Lite", image: pulseOximeterImages.YM202 },
-  { label: "Pro", value: "YM02 Pro", image: pulseOximeterImages.YM112 },
-  { label: "Chic", value: "YM03 Chic", image: pulseOximeterImages.YM403 },
-  { label: "Male", value: "YM04 Male", image: pulseOximeterImages.YM503 },
-  { label: "Child design", value: "YM06 Child", image: pulseOximeterImages.YM601 },
-];
+  { label: "Prime", value: "YM01 Prime", model: "YM101" },
+  { label: "Neo", value: "YM01 Neo", model: "YM111" },
+  { label: "Lite", value: "YM01C Lite", model: "YM202" },
+  { label: "Pro", value: "YM02 Pro", model: "YM112" },
+  { label: "Chic", value: "YM03 Chic", model: "YM403" },
+  { label: "Male", value: "YM04 Male", model: "YM503" },
+  { label: "Child design", value: "YM06 Child", model: "YM601" },
+] as const;
 
 const optionPaths = {
   adult: "M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM4 21v-2a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v2",
@@ -240,7 +240,7 @@ export function PulseOximeterSelector({ specifications }: { specifications: Reac
               <legend className="sr-only">Appearance</legend>
               <p className="mb-2 text-sm font-semibold text-slate-950">Appearance</p>
               <div className="grid grid-cols-3 gap-2 sm:grid-cols-4 xl:grid-cols-7">
-                {appearanceOptions.map(({ label, value, image }) => (
+                {appearanceOptions.map(({ label, value, model }) => (
                   <button
                     key={value}
                     type="button"
@@ -250,7 +250,7 @@ export function PulseOximeterSelector({ specifications }: { specifications: Reac
                     className={`min-w-0 rounded-lg border p-1.5 text-center transition ${optionStyle(filters.appearanceSeries === value)}`}
                   >
                     <span className="relative block aspect-[5/4] rounded bg-white">
-                      <Image src={image} alt="" fill sizes="104px" className="object-contain p-1" />
+                      <Image src={pulseOximeterImages[model]} alt={`${model} fingertip pulse oximeter shown for the ${value} series`} fill sizes="104px" className="object-contain p-1" />
                     </span>
                     <span className="mt-1 block text-xs font-semibold leading-4">{label}</span>
                   </button>
@@ -303,15 +303,33 @@ export function PulseOximeterSelector({ specifications }: { specifications: Reac
           <summary className="cursor-pointer px-4 py-3 text-sm font-semibold text-ink">
             All {pulseOximeterModels.length} Models
           </summary>
-          <ul className="grid grid-cols-3 gap-x-3 border-t border-line px-4 py-1 sm:grid-cols-4 lg:grid-cols-8">
-            {pulseOximeterModels.map(({ model }) => (
-              <li key={model}>
-                <Link href={getPulseOximeterDetailHref(model)} className="inline-flex min-h-11 items-center text-sm font-semibold text-brand-800 underline underline-offset-4">
-                  {model}
-                </Link>
-              </li>
-            ))}
-          </ul>
+          <div className="overflow-x-auto rounded-b-xl border-t border-line focus-visible:outline-2 focus-visible:outline-brand-600" role="region" aria-label="Model comparison" tabIndex={0}>
+            <table className="w-full min-w-[19rem] text-left text-xs [&_td]:px-1.5 [&_th]:px-1.5 sm:text-sm sm:[&_td]:px-4 sm:[&_th]:px-4">
+              <caption className="sr-only">Fingertip pulse oximeter models and configurations</caption>
+              <thead className="border-b border-line bg-brand-50 text-ink">
+                <tr>
+                  {["Model", "Display", "BLE", "Sound", "User"].map((label) => (
+                    <th key={label} scope="col" className="py-2.5 font-semibold">{label}</th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-line text-copy">
+                {pulseOximeterModels.map(({ model, displayType, bluetooth, sound, targetUser }) => (
+                  <tr key={model}>
+                    <th scope="row" className="font-semibold">
+                      <Link href={getPulseOximeterDetailHref(model)} className="inline-flex min-h-11 items-center text-brand-800 underline underline-offset-4">
+                        {model}
+                      </Link>
+                    </th>
+                    <td>{displayType}</td>
+                    <td>{bluetooth}</td>
+                    <td>{sound}</td>
+                    <td>{targetUser}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         </details>
 
         <dialog

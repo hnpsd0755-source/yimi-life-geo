@@ -159,7 +159,7 @@ function DocumentCard({
         >
           <Image
             src={`${documentDirectory}/${document.fileName}.webp`}
-            alt=""
+            alt={`Document preview of ${document.title} ${document.number}, issued by ${document.issuer}`}
             width={document.imageWidth}
             height={720}
             sizes="(min-width: 1280px) 144px, (min-width: 640px) 128px, 80px"

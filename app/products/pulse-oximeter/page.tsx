@@ -22,16 +22,19 @@ const heroFamilyImages = [
 
 const technologyPoints = [
   {
-    title: "Low Perfusion",
-    text: "PI 0.1% low-perfusion is organized under the PulseMatrix™ Signal Platform for detailed review.",
+    title: "PI 0.1% Low-Perfusion",
+    href: "/technology#low-perfusion",
+    text: "PulseMatrix™ focuses on acquiring and interpreting weak PPG signals under PI 0.1% low-perfusion conditions.",
   },
   {
     title: "Motion Conditions",
-    text: "Performance under motion conditions is discussed as a signal engineering topic, not as a broad product claim.",
+    href: "/technology#motion-artifact",
+    text: "PulseMatrix™ uses waveform quality checks and signal filtering to help interpret PPG signals affected by movement.",
   },
   {
-    title: "Skin Tone Consideration",
-    text: "SpO₂ performance across diverse skin pigmentation is presented in the technology section with restrained wording.",
+    title: "Diverse Skin Pigmentation",
+    href: "/technology#skin-pigmentation",
+    text: "PulseMatrix™ considers differences in red and infrared light absorption in optical design and signal processing for SpO₂ performance across diverse skin pigmentation.",
   },
 ];
 
@@ -181,7 +184,7 @@ function TechnologyPreviewSection() {
                   className="rounded-2xl border border-brand-100 bg-white p-5"
                 >
                   <h3 className="text-lg font-semibold text-slate-950">
-                    {point.title}
+                    <Link href={point.href} className="underline decoration-brand-300 underline-offset-4 hover:decoration-brand-600">{point.title}</Link>
                   </h3>
                   <p className="mt-2 text-sm leading-6 text-slate-600">
                     {point.text}

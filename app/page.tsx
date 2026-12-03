@@ -224,6 +224,11 @@ export default function HomePage() {
                 <dd className="mt-1 text-2xl font-semibold tracking-tight sm:text-3xl">300,000 <span className="text-sm font-medium">units</span></dd>
               </div>
             </dl>
+            <p className="mt-4 text-sm font-semibold leading-6 text-ink">25+ FDA / MDR / NMPA certified models</p>
+            <p className="mt-1 text-sm leading-6 text-copy">Fingertip pulse oximeters are 100% calibrated with Fluke simulator or test device.</p>
+            <p className="mt-1 text-sm leading-6 text-copy">
+              Standard fingertip oximeter orders have a 500-unit MOQ. Standard samples take 3 days, and production takes 21 days from receipt of advance payment.
+            </p>
             <div className="mt-3 flex flex-wrap gap-x-5 gap-y-1">
               <Link href="/manufacturing-quality#quality-system" className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-brand-800 hover:underline hover:underline-offset-4">
                 ISO 13485 Quality System <ArrowIcon />

@@ -88,6 +88,7 @@ const customizationGroups = [
         id: "device-branding",
         title: "Device Branding",
         image: "device-branding-ym503-white.webp",
+        imageAlt: "Private-label logo placement shown on a white blood pressure monitor and fingertip pulse oximeter",
         imageWidth: 480,
         text: "Logo and housing colors.",
       },
@@ -95,6 +96,7 @@ const customizationGroups = [
         id: "packaging",
         title: "Packaging & Print",
         image: "packaging-print-upright.webp",
+        imageAlt: "Sample branded pulse oximeter box, folded instructions for use and a sheet of product labels",
         text: "Gift box, IFU and product labels.",
       },
       {
@@ -114,18 +116,21 @@ const customizationGroups = [
         id: "bluetooth-sdk",
         title: "Software & Connectivity",
         image: "odm-wearable-connectivity.webp",
+        imageAlt: "Wrist pulse oximeter and external finger sensor shown beside a mobile app interface illustration",
         text: "UI, firmware, Bluetooth and wearable system integration.",
       },
       {
         id: "tooling",
         title: "Housing & Tooling",
         image: "odm-housing-tooling.webp",
+        imageAlt: "Two halves of a device enclosure shown beside a metal tooling insert",
         text: "Enclosure design, part fit and tooling.",
       },
       {
         id: "joint-development",
         title: "Module Integration",
         image: "odm-module-integration.webp",
+        imageAlt: "Illustration of a circuit-board module beside a host device display",
         text: "SpO₂ or blood pressure modules for oxygen concentrators, ventilators and vital signs monitors.",
       },
     ],
@@ -288,7 +293,7 @@ export default function OemOdmPage() {
                         ) : (
                           <Image
                             src={`/oem-odm/customization/${option.image}`}
-                            alt=""
+                            alt={option.imageAlt}
                             width={"imageWidth" in option && option.imageWidth ? option.imageWidth : 384}
                             height={384}
                             unoptimized

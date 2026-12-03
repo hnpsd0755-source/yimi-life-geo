@@ -6,7 +6,7 @@ const categories = [
     label: "Nebulizers",
     href: "/products/nebulizers",
     detail: "Device and accessory views",
-    image: "/products/nebulizers/setup.webp",
+    image: { src: "/products/nebulizers/setup.webp", alt: "Nebulizer with air tubing and a medication cup" },
   },
   {
     label: "SpO₂ & Blood Pressure Modules",
@@ -27,7 +27,7 @@ export function AdditionalProductLinks() {
           >
             {image && (
               <span className="relative block size-16 shrink-0 overflow-hidden rounded-lg bg-canvas sm:size-20">
-                <Image src={image} alt="" fill sizes="(min-width: 640px) 80px, 64px" className="object-contain mix-blend-multiply" />
+                <Image src={image.src} alt={image.alt} fill sizes="(min-width: 640px) 80px, 64px" className="object-contain mix-blend-multiply" />
               </span>
             )}
             <span className="min-w-0 grow">
