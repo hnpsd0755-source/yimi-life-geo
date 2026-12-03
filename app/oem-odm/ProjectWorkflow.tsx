@@ -8,6 +8,8 @@ type ProjectStep = {
   link?: { href: string; label: string };
 };
 
+export const projectWorkflowTitle = "OEM Customization Process";
+
 const steps: ProjectStep[] = [
   {
     title: "Agree on the scope",
@@ -46,6 +48,13 @@ const steps: ProjectStep[] = [
     link: { href: "/manufacturing-quality#ordering-terms", label: "View fingertip MOQ & lead times" },
   },
 ];
+
+export const projectWorkflowSchemaSteps = steps.map(({ title, description }, index) => ({
+  "@type": "HowToStep",
+  position: index + 1,
+  name: title,
+  text: description,
+}));
 
 export function ProjectWorkflow() {
   return (

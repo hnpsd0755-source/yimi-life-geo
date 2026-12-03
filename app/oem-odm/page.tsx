@@ -3,12 +3,12 @@ import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { bloodPressureMonitorModels } from "@/data/bloodPressureMonitorModels";
-import { projectWorkflowId } from "@/data/oemWorkflowNavigation";
+import { expandedProjectWorkflowHref, projectWorkflowId } from "@/data/oemWorkflowNavigation";
 import { getProductInquiryHref } from "@/data/productInquiries";
 import { pulseOximeterImages } from "@/data/pulseOximeterImages";
 import { getPulseOximeterInquiryHref, pulseOximeterAppearanceOptions, pulseOximeterModels } from "@/data/pulseOximeterModels";
 import { OemModelPicker } from "./OemModelPicker";
-import { ProjectWorkflow } from "./ProjectWorkflow";
+import { ProjectWorkflow, projectWorkflowSchemaSteps, projectWorkflowTitle } from "./ProjectWorkflow";
 import { ProjectWorkflowLink } from "./ProjectWorkflowLink";
 
 export const metadata: Metadata = {
@@ -168,11 +168,60 @@ const oemModelFamilies = [
   },
 ];
 
-const privateLabelFaq = {
-  question: "Can I use my own gift box artwork?",
-  answer:
-    "Yes. Adapt our gift box template with your logo, model and packaging text, or submit your own design. We approve the artwork for printing before making samples of the gift box, instructions for use and labels.",
-};
+const cooperationComparison = [
+  { factor: "Best fit", oem: "Brands and distributors launching a private-label device.", odm: "Brands and device makers with specific design or integration needs." },
+  { factor: "Options", oem: "Logo, housing color, packaging and model-specific sound, voice or Bluetooth options.", odm: "Enclosure, display interface, firmware, Bluetooth or host-device integration." },
+  { factor: "Platform", oem: `${pulseOximeterModels.length} fingertip oximeter models and existing upper-arm blood pressure monitors.`, odm: "Device design changes or integration of SpO₂ and blood pressure modules." },
+  { factor: "MOQ", oem: "500 units for standard fingertip oximeters. Private-label MOQ varies by model.", odm: "Confirmed after reviewing parts, tooling and order requirements." },
+  { factor: "Lead time", oem: "Standard fingertip orders: 3 days for samples and 21 days for production after advance payment.", odm: "Scheduled around design, tooling and verification milestones." },
+  { factor: "Tooling", oem: "Uses existing molds for standard branding and packaging.", odm: "Engineering and tooling costs depend on the agreed scope." },
+  { factor: "Documents", oem: "ISO 13485 quality system and applicable model documents by market.", odm: "Documentation and verification requirements reviewed by project and target market." },
+];
+
+const purchasingFaq: {
+  id: string;
+  question: string;
+  answer: string;
+  links?: { href: string; label: string }[];
+}[] = [
+  {
+    id: "oem-ordering-terms",
+    question: "What are the MOQ and lead times for OEM pulse oximeter orders?",
+    answer:
+      "For standard fingertip pulse oximeters, the MOQ is 500 units. Standard samples take 3 days. Mass production takes 21 days from receipt of advance payment. We confirm private-label MOQ by model and custom sample timing once artwork is finalized.",
+    links: [{ href: "/manufacturing-quality#ordering-terms", label: "View ordering terms" }],
+  },
+  {
+    id: "private-label",
+    question: "Can we use our own gift box, IFU and product label artwork?",
+    answer:
+      "Yes. Update our gift box template with your logo, model and packaging text, or send your own design. We review the gift box, instructions for use (IFU) and product label files for printing, then make samples for your review.",
+  },
+  {
+    id: "oem-regulatory-documents",
+    question: "What FDA 510(k) and EU MDR documentation can private-label buyers review?",
+    answer:
+      "YimiLife operates under SGS-certified ISO 13485:2016 (CN25/00008755). The FDA 510(k) decision letter K240092 lists 24 pulse oximeter models. EU MDR Annex IX certificate FI26/1008021 covers the quality management system for devices listed in its attachment. We review which documents apply to your model, brand and market, and agree on responsibilities for the project.",
+    links: [
+      { href: "/manufacturing-quality#iso-13485", label: "ISO 13485" },
+      { href: "/manufacturing-quality#fda-documentation", label: "FDA 510(k)" },
+      { href: "/manufacturing-quality#eu-mdr-documentation", label: "EU MDR" },
+    ],
+  },
+  {
+    id: "odm-integration",
+    question: "What Bluetooth, firmware and module integration options are available for ODM projects?",
+    answer:
+      "We review Bluetooth, firmware and display interface requirements against your project. SpO₂ and blood pressure modules can be evaluated for integration into oxygen concentrators, ventilators and vital signs monitors. Host interfaces and deliverables are confirmed during technical review.",
+    links: [{ href: "/products/monitoring-modules", label: "View monitoring modules" }],
+  },
+  {
+    id: "odm-confidentiality-tooling",
+    question: "How are confidentiality and custom tooling handled in an ODM project?",
+    answer:
+      "Discuss NDA requirements before exchanging confidential project files. If the project needs custom molds or dedicated tooling, address costs, ownership and any exclusivity terms in the project agreement.",
+  },
+];
 
 const jsonLd = {
   "@context": "https://schema.org",
@@ -191,15 +240,22 @@ const jsonLd = {
     },
     {
       "@type": "FAQPage",
-      "@id": "https://www.yimilife.com/oem-odm#private-label",
-      mainEntity: {
+      "@id": "https://www.yimilife.com/oem-odm#faq",
+      mainEntity: purchasingFaq.map(({ question, answer }) => ({
         "@type": "Question",
-        name: privateLabelFaq.question,
+        name: question,
         acceptedAnswer: {
           "@type": "Answer",
-          text: privateLabelFaq.answer,
+          text: answer,
         },
-      },
+      })),
+    },
+    {
+      "@type": "HowTo",
+      "@id": `https://www.yimilife.com/oem-odm#${projectWorkflowId}`,
+      name: projectWorkflowTitle,
+      url: `https://www.yimilife.com${expandedProjectWorkflowHref}`,
+      step: projectWorkflowSchemaSteps,
     },
   ],
 };
@@ -209,7 +265,7 @@ export default function OemOdmPage() {
     <main className="bg-white text-ink">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
       />
 
       <section className="border-b border-line py-10 sm:py-12 lg:py-20">
@@ -313,7 +369,7 @@ export default function OemOdmPage() {
                     <OemDisclosure id="product-platforms" title="Find an OEM Model">
                       <OemModelPicker families={oemModelFamilies} />
                     </OemDisclosure>
-                    <OemDisclosure id={projectWorkflowId} title="OEM Customization Process">
+                    <OemDisclosure id={projectWorkflowId} title={projectWorkflowTitle}>
                       <div className="px-4 pt-2 pb-4 sm:px-5">
                         <ProjectWorkflow />
                         <aside aria-labelledby="pulse-oximeter-example-title" className="mt-4 flex flex-wrap items-center justify-between gap-x-6 gap-y-1 rounded-r-xl border-l-2 border-brand-500 bg-canvas px-4 py-3 sm:px-5">
@@ -337,12 +393,72 @@ export default function OemOdmPage() {
                         </aside>
                       </div>
                     </OemDisclosure>
-                    <OemDisclosure id="private-label" title={privateLabelFaq.question}>
-                      <p className="px-4 pb-3 text-sm leading-6 text-copy sm:px-5">{privateLabelFaq.answer}</p>
-                    </OemDisclosure>
                   </div>
                 )}
               </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section id="oem-odm-comparison" className="site-section-compact scroll-mt-28 border-b border-line" aria-labelledby="comparison-title">
+        <div className="site-container">
+          <h2 id="comparison-title" className="text-3xl font-semibold tracking-tight sm:text-4xl">
+            OEM vs. ODM
+          </h2>
+          <p className="mt-2 text-sm leading-6 text-copy">Compare private-label manufacturing and custom engineering for your project.</p>
+          <div className="mt-5 overflow-hidden rounded-xl border border-line sm:mt-6">
+            <table role="table" aria-labelledby="comparison-title" className="block w-full table-fixed wrap-break-word text-left text-sm leading-5 sm:table sm:leading-6">
+              <thead role="rowgroup" className="block bg-brand-50 text-brand-950 sm:table-header-group">
+                <tr role="row" className="grid grid-cols-2 sm:table-row">
+                  <th scope="col" role="columnheader" className="sr-only font-semibold sm:not-sr-only sm:w-1/5 sm:px-5 sm:py-3">Factor</th>
+                  <th scope="col" role="columnheader" className="px-3 py-3 font-semibold sm:px-5">
+                    OEM <span className="block font-normal">Private label</span>
+                  </th>
+                  <th scope="col" role="columnheader" className="border-l border-line px-3 py-3 font-semibold sm:border-0 sm:px-5">
+                    ODM <span className="block font-normal">Custom engineering</span>
+                  </th>
+                </tr>
+              </thead>
+              <tbody role="rowgroup" className="block sm:table-row-group">
+                {cooperationComparison.map(({ factor, oem, odm }) => (
+                  <tr key={factor} role="row" className="grid grid-cols-2 border-t border-line align-top sm:table-row sm:even:bg-canvas">
+                    <th scope="row" role="rowheader" className="col-span-2 border-b border-line bg-canvas px-3 py-2 font-semibold text-ink sm:border-0 sm:bg-transparent sm:px-5 sm:py-3">
+                      {factor}
+                    </th>
+                    <td role="cell" className="px-3 py-3 text-copy sm:border-l sm:border-line sm:px-5">{oem}</td>
+                    <td role="cell" className="border-l border-line px-3 py-3 text-copy sm:px-5">{odm}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section id="faq" className="site-section-compact scroll-mt-28 bg-canvas" aria-labelledby="faq-title">
+        <div className="site-container">
+          <h2 id="faq-title" className="text-3xl font-semibold tracking-tight sm:text-4xl">
+            OEM/ODM FAQs
+          </h2>
+          <div className="mt-5 max-w-4xl space-y-2 sm:mt-6">
+            {purchasingFaq.map(({ id, question, answer, links }) => (
+              <OemDisclosure key={id} id={id} title={question}>
+                <div className="px-4 pb-3 sm:px-5">
+                  <p className="text-sm leading-6 text-copy">{answer}</p>
+                  {links && (
+                    <ul className="mt-1 flex flex-wrap gap-x-4">
+                      {links.map(({ href, label }) => (
+                        <li key={href}>
+                          <Link href={href} className="inline-flex min-h-11 items-center text-sm font-semibold text-brand-800 underline underline-offset-4 hover:text-brand-950">
+                            {label}
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </div>
+              </OemDisclosure>
             ))}
           </div>
         </div>
