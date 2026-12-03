@@ -38,6 +38,8 @@ const footerColumns = [
       ["Pulse Oximeters", "/products/pulse-oximeter"],
       ["Blood Pressure Monitors", "/products/blood-pressure-monitor"],
       ["Wearable Monitoring", "/products/wearable-monitoring"],
+      ["Nebulizers", "/products/nebulizers"],
+      ["SpO₂ & Blood Pressure Modules", "/products/monitoring-modules"],
     ],
   },
   {
@@ -50,8 +52,9 @@ const footerColumns = [
     ],
   },
   {
-    title: "Resources",
+    title: "Insights",
     links: [
+      ["All Insights", "/resources"],
       ["Technology", "/technology"],
     ],
   },

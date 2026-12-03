@@ -3,94 +3,22 @@ import Image from "next/image";
 import Link from "next/link";
 
 import { PulseOximeterSelector } from "@/components/products/pulse-oximeter/PulseOximeterSelector";
-import {
-  pulseOximeterModels,
-  type PulseOximeterModel,
-} from "@/data/pulseOximeterModels";
+import { expandedProjectWorkflowHref } from "@/data/oemWorkflowNavigation";
+import { getPulseOximeterInquiryHref, pulseOximeterModels } from "@/data/pulseOximeterModels";
 import { pulseOximeterImages } from "@/data/pulseOximeterImages";
+import { fingertipDimensions, fingertipTechnicalSpecifications } from "./_data/fingertip-specifications";
 
 export const metadata: Metadata = {
   title: "Pulse Oximeter OEM/ODM Manufacturer | YimiLife",
   description:
-    "Explore YimiLife fingertip and handheld pulse oximeter solutions, product configurations and OEM/ODM options for healthcare brands and distributors.",
+    "Explore YimiLife fingertip pulse oximeter models, configurations and OEM/ODM options for healthcare brands and distributors.",
 };
 
-const appearanceOrder = [
-  "YM01 Prime",
-  "YM01 Neo",
-  "YM01C Lite",
-  "YM02 Pro",
-  "YM03 Chic",
-  "YM04 Male",
-  "YM06 Child",
-] as const;
-
-const seriesIdMap: Record<string, string> = {
-  "YM01 Prime": "ym01-prime",
-  "YM01 Neo": "ym01-neo",
-  "YM01C Lite": "ym01c-lite",
-  "YM02 Pro": "ym02-pro",
-  "YM03 Chic": "ym03-chic",
-  "YM04 Male": "ym04-male",
-  "YM06 Child": "ym06-child",
-};
-
-const seriesDisplayNames: Record<string, string> = {
-  "YM01 Prime": "Prime",
-  "YM01 Neo": "Neo",
-  "YM01C Lite": "Lite",
-  "YM02 Pro": "Pro",
-  "YM03 Chic": "Chic",
-  "YM04 Male": "Male",
-  "YM06 Child": "Child",
-};
-
-const seriesNotes: Record<string, string> = {
-  "YM01 Prime":
-    "Classic fingertip direction for broad adult OEM and distributor projects.",
-  "YM01 Neo":
-    "Updated fingertip direction for customers who want a familiar but refreshed model family.",
-  "YM01C Lite":
-    "Compact fingertip direction with LED and OLED/TFT configuration options.",
-  "YM02 Pro":
-    "Professional fingertip direction for differentiated product positioning.",
-  "YM03 Chic":
-    "Lifestyle-oriented fingertip direction with stronger visual presentation.",
-  "YM04 Male":
-    "Professional style direction with a structured appearance language.",
-  "YM06 Child":
-    "Child-oriented fingertip direction using enabled public child models.",
-};
-
-const heroFamilyImage = "/homepage/P2/product-family/Oximeter-family02.png";
-
-function getImageForModel(model: PulseOximeterModel) {
-  return pulseOximeterImages[
-    model.model as keyof typeof pulseOximeterImages
-  ];
-}
-
-function getSeriesGroups() {
-  return appearanceOrder.map((series) => {
-    const models = pulseOximeterModels.filter(
-      (model) => model.appearanceSeries === series,
-    );
-    const firstModel = models[0];
-    const imageModel = models.find((model) => getImageForModel(model));
-
-    return {
-      id: seriesIdMap[series],
-      series,
-      appearanceName: firstModel?.appearanceName ?? series,
-      note: seriesNotes[series],
-      models,
-      imageModel,
-      image: imageModel ? getImageForModel(imageModel) : undefined,
-    };
-  });
-}
-
-const seriesGroups = getSeriesGroups();
+const heroFamilyImages = [
+  { model: "YM403", image: pulseOximeterImages.YM403 },
+  { model: "YM503", image: pulseOximeterImages.YM503 },
+  { model: "YM201", image: pulseOximeterImages.YM201 },
+].filter((item) => item.image);
 
 const technologyPoints = [
   {
@@ -140,234 +68,86 @@ function HeroSection() {
         <div>
           <SectionLabel>Pulse Oximeters</SectionLabel>
           <h1 className="mt-4 text-4xl font-semibold tracking-tight text-slate-950 md:text-6xl">
-            Pulse Oximeter Solutions for OEM/ODM Projects
+            Fingertip Pulse Oximeter Manufacturer
           </h1>
           <p className="mt-6 max-w-2xl text-lg leading-8 text-slate-600">
-            Explore YimiLife fingertip and handheld pulse oximeter product
-            directions with different configuration possibilities for healthcare
-            brands and distributors.
+            Compare YimiLife models by user group, display and features for
+            distribution or private-label projects.
           </p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-            <Link href="#handheld-section" className="button-primary">
-              View Handheld Models
+            <Link href="#pulse-oximeter-models" className="button-primary">
+              Find a Model
             </Link>
-            <Link href="/contact" className="button-secondary">
-              Discuss Your Project
+            <Link href="/manufacturing-quality#manufacturing-operations" className="button-secondary">
+              View Manufacturing &amp; Quality
             </Link>
           </div>
         </div>
 
         <div className="rounded-[2rem] border border-slate-200 bg-slate-50 p-5 shadow-sm">
-          <div className="relative aspect-[4/3] overflow-hidden rounded-[1.5rem] bg-white">
-            <Image
-              src={heroFamilyImage}
-              alt="YimiLife pulse oximeter product family"
-              fill
-              priority
-              sizes="(min-width: 1024px) 560px, 100vw"
-              className="object-cover"
-            />
-          </div>
-          <div className="mt-5 grid gap-3 sm:grid-cols-3">
-            {[
-              {
-                title: "Fingertip Pulse Oximeters",
-                detail: "YM101–YM603 public models",
-              },
-              {
-                title: "Handheld Pulse Oximeters",
-                detail: "YH01 / YH02",
-              },
-              {
-                title: "OEM/ODM Configuration",
-                detail: "Model selection and project-specific options",
-              },
-            ].map((item) => (
+          <div className="grid gap-3 rounded-[1.5rem] bg-white p-4 sm:grid-cols-3">
+            {heroFamilyImages.map((item, index) => (
               <div
-                key={item.title}
-                className="rounded-xl border border-slate-200 bg-white px-4 py-3"
+                key={item.model}
+                className={`relative aspect-[4/3] overflow-hidden rounded-2xl border border-slate-100 bg-slate-50 ${
+                  index === 0 ? "sm:col-span-1" : ""
+                }`}
               >
-                <p className="text-sm font-semibold text-slate-900">
-                  {item.title}
-                </p>
-                <p className="mt-1 text-xs leading-5 text-slate-500">
-                  {item.detail}
-                </p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function FingertipPortfolioSection() {
-  return (
-    <section
-      id="fingertip-portfolio"
-      className="site-section-compact scroll-mt-24 bg-slate-50"
-    >
-      <div className="site-container">
-        <div className="rounded-[2rem] border border-slate-200 bg-white p-5 shadow-sm md:p-8">
-          <div className="max-w-3xl">
-            <SectionLabel>Product portfolio</SectionLabel>
-            <h2 className="mt-3 text-3xl font-semibold tracking-tight text-slate-950 md:text-5xl">
-              Fingertip Pulse Oximeter Portfolio
-            </h2>
-            <p className="mt-5 text-base leading-8 text-slate-600 md:text-lg">
-              Explore different fingertip pulse oximeter designs based on
-              appearance style, display configuration and functional options.
-            </p>
-          </div>
-
-          <div className="portfolio-selector mt-8">
-          <style>{`
-            ${seriesGroups
-              .map(
-                (group) => `
-                  #series-${group.id}:checked ~ .series-card-grid label[for="series-${group.id}"] {
-                    border-color: #08A8AE;
-                    background: #edfafa;
-                    color: #075e63;
-                    box-shadow: 0 10px 24px -18px rgba(8, 168, 174, 0.65);
-                  }
-                `,
-              )
-              .join("\n")}
-          `}</style>
-
-          {seriesGroups.map((group) => (
-            <input
-              key={group.id}
-              id={`series-${group.id}`}
-              type="radio"
-              name="pulse-oximeter-series"
-              value={group.series}
-              className="sr-only"
-            />
-          ))}
-
-          <div className="series-card-grid grid gap-3 md:grid-cols-4 lg:grid-cols-7">
-            {seriesGroups.map((group) => (
-              <label
-                key={group.id}
-                htmlFor={`series-${group.id}`}
-                className="cursor-pointer rounded-2xl border border-slate-200 bg-white p-3 text-slate-700 transition hover:border-brand-200 hover:bg-brand-50/70"
-              >
-                <span className="relative mb-3 block aspect-[4/3] overflow-hidden rounded-xl bg-slate-50">
-                  {group.image && group.imageModel ? (
-                    <Image
-                      src={group.image}
-                      alt={`${group.imageModel.model} fingertip pulse oximeter`}
-                      fill
-                      sizes="(min-width: 1024px) 260px, 50vw"
-                      className="object-contain p-2"
-                    />
-                  ) : (
-                    <span className="flex h-full items-center justify-center px-4 text-center text-xs font-semibold text-slate-400">
-                      Image pending
-                    </span>
-                  )}
-                </span>
-                <span className="block text-base font-semibold text-slate-950">
-                  {seriesDisplayNames[group.series] ?? group.series}
-                </span>
-              </label>
-            ))}
-          </div>
-          </div>
-
-          <PulseOximeterSelector embedded />
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function HandheldPortfolioSection() {
-  const handheldModels = [
-    {
-      model: "YH01",
-      image: "/homepage/P2/products/handheld-oximeter/YH01.jpg",
-      description:
-        "Handheld pulse oximeter direction for OEM/ODM projects that need a separate product format for healthcare applications.",
-      relevance:
-        "Suitable for appearance review, product configuration and private-label discussions.",
-    },
-    {
-      model: "YH02",
-      image: "/homepage/P2/products/handheld-oximeter/YH02.jpg",
-      description:
-        "Handheld pulse oximeter direction for OEM/ODM portfolio review and project-specific product configuration.",
-      relevance:
-        "Supports model comparison and project-specific OEM/ODM discussions.",
-    },
-  ];
-
-  return (
-    <section
-      id="handheld-section"
-      className="site-section-compact scroll-mt-24 bg-slate-50"
-    >
-      <div className="site-container">
-        <div className="max-w-3xl">
-          <SectionLabel>Handheld pulse oximeters</SectionLabel>
-          <h2 className="mt-3 text-3xl font-semibold tracking-tight text-slate-950 md:text-5xl">
-            Handheld Pulse Oximeter Solutions
-          </h2>
-          <p className="mt-5 text-base leading-8 text-slate-600 md:text-lg">
-            Review YimiLife handheld models as a separate product direction for
-            healthcare applications, product configuration and OEM/ODM planning.
-          </p>
-        </div>
-
-        <div className="mt-8 grid gap-5 lg:grid-cols-2">
-          {handheldModels.map((item) => (
-            <article
-              key={item.model}
-              className="flex h-full flex-col rounded-[2rem] border border-slate-200 bg-white p-5 shadow-sm md:p-6"
-            >
-              <div className="relative aspect-[16/9] overflow-hidden rounded-2xl bg-slate-50">
-                {item.image ? (
-                  <Image
-                    src={item.image}
-                    alt={`${item.model} handheld pulse oximeter`}
-                    fill
-                    sizes="(min-width: 1024px) 520px, 100vw"
-                    className="object-contain p-6"
-                  />
-                ) : (
-                  <span className="flex h-full items-center justify-center px-6 text-center text-sm font-semibold text-slate-400">
-                    Product image pending
-                  </span>
-                )}
-              </div>
-              <div className="mt-5 flex items-center justify-between gap-4">
-                <SectionLabel>Handheld model</SectionLabel>
-                <span className="rounded-full bg-brand-50 px-3 py-1 text-xs font-semibold uppercase tracking-[0.14em] text-brand-700">
+                <Image
+                  src={item.image}
+                  alt={`${item.model} fingertip pulse oximeter`}
+                  fill
+                  priority={index === 0}
+                  sizes="(min-width: 1024px) 180px, 33vw"
+                  className="object-contain p-4"
+                />
+                <span className="absolute left-3 top-3 rounded-full bg-white px-2.5 py-1 text-xs font-semibold text-brand-700 shadow-sm">
                   {item.model}
                 </span>
               </div>
-              <h3 className="mt-3 text-2xl font-semibold tracking-tight text-slate-950">
-                {item.model} Handheld Pulse Oximeter
-              </h3>
-              <p className="mt-3 text-base leading-7 text-slate-600">
-                {item.description}
-              </p>
-              <div className="mt-5 rounded-2xl border border-slate-200 bg-slate-50 p-4">
-                <p className="text-xs font-semibold uppercase tracking-[0.16em] text-brand-700">
-                  OEM/ODM relevance
-                </p>
-                <p className="mt-2 text-sm leading-6 text-slate-600">
-                  {item.relevance}
-                </p>
+            ))}
+          </div>
+          <div className="mt-5 grid gap-3 sm:grid-cols-3">
+            {[
+              `${pulseOximeterModels.length} Configurable Models`,
+              "7 Appearance Series",
+              "OEM/ODM Product Platforms",
+            ].map((item) => (
+              <div
+                key={item}
+                className="rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm font-semibold text-slate-700"
+              >
+                {item}
               </div>
-            </article>
-          ))}
+            ))}
+          </div>
         </div>
       </div>
     </section>
+  );
+}
+
+function FingertipSpecifications() {
+  return (
+    <div className="px-4 text-sm sm:px-5">
+      <dl>
+        {fingertipTechnicalSpecifications.map(([label, value]) => (
+          <div key={label} className="grid grid-cols-[2fr_3fr] gap-3 border-b border-slate-100 py-3">
+            <dt className="font-semibold text-slate-900">{label}</dt>
+            <dd className="break-words text-slate-600">{value}</dd>
+          </div>
+        ))}
+      </dl>
+      <h4 className="mt-4 font-semibold text-slate-950">Dimensions by Style (L × W × H)</h4>
+      <dl>
+        {fingertipDimensions.map(([series, dimensions]) => (
+          <div key={series[0]} className="grid grid-cols-[2fr_3fr] gap-3 border-b border-slate-100 py-3 last:border-0">
+            <dt className="font-semibold text-slate-900">{series.join(", ")}</dt>
+            <dd className="text-slate-600">Approx. {dimensions}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
   );
 }
 
@@ -424,15 +204,39 @@ function FinalCtaSection() {
           Ready to Select Your Pulse Oximeter Platform?
         </h2>
         <p className="mx-auto mt-5 max-w-2xl text-lg leading-8 text-slate-300">
-          Share your target market, product requirements and customization needs
-          with YimiLife.
+          Share your target market, preferred models and any specification or
+          sample requirements with YimiLife.
         </p>
         <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
-          <Link href="/contact" className="button-primary-inverse">
-            Request Product Specs
+          <Link href={getPulseOximeterInquiryHref(undefined, "sample")} className="button-primary-inverse">
+            Request a Sample
           </Link>
-          <Link href="/contact" className="button-secondary-inverse">
-            Discuss Your Project
+          <Link href={expandedProjectWorkflowHref} scroll={false} className="button-secondary-inverse">
+            Review the OEM/ODM Process
+          </Link>
+        </div>
+        <div id="fingertip-ordering" className="mx-auto mt-7 max-w-2xl scroll-mt-28 border-t border-white/15 pt-5">
+          <h3 className="text-base font-semibold text-white">
+            Is the MOQ the same for standard and private-label orders?
+          </h3>
+          <p className="mt-2 text-sm leading-6 text-slate-300">
+            See the published MOQ and lead times for standard fingertip orders.
+            Ask us to confirm the MOQ and sample timing for your private-label
+            model and branding.
+          </p>
+        </div>
+        <div className="mt-1 flex flex-wrap justify-center gap-x-5">
+          <Link
+            href="/manufacturing-quality#ordering-terms"
+            className="inline-flex min-h-11 items-center text-sm font-semibold text-cyan-200 underline underline-offset-4 hover:text-white"
+          >
+            View MOQ &amp; Lead Time
+          </Link>
+          <Link
+            href="/manufacturing-quality#production-calibration"
+            className="inline-flex min-h-11 items-center text-sm font-semibold text-cyan-200 underline underline-offset-4 hover:text-white"
+          >
+            Review Production Calibration &amp; Quality
           </Link>
         </div>
       </div>
@@ -444,8 +248,7 @@ export default function PulseOximeterProductPage() {
   return (
     <main className="bg-white">
       <HeroSection />
-      <FingertipPortfolioSection />
-      <HandheldPortfolioSection />
+      <PulseOximeterSelector specifications={<FingertipSpecifications />} />
       <TechnologyPreviewSection />
       <FinalCtaSection />
     </main>

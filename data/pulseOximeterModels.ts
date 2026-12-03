@@ -87,25 +87,7 @@ export const pulseOximeterModels: PulseOximeterModel[] = [
     publicStatus: "public",
     marketPosition: "Baseline LED model for adult fingertip pulse oximeter projects.",
     configurationTags: ["YM01 Prime", "LED", "No Bluetooth", "Adult"],
-    image: "/homepage/P2/products/fingertip-oximeter/YM101.jpg",
-  },
-  {
-    model: "YM102",
-    productFamily: "Fingertip Pulse Oximeter",
-    appearanceSeries: "YM01 Prime",
-    appearanceName: "Classic Fingertip Design",
-    appearanceDescription: "Baseline adult fingertip appearance family.",
-    displayType: "LED",
-    displaySize: "1.5-inch green LED",
-    platform: "YM10",
-    bluetooth: "No",
-    sound: "No",
-    voice: "No",
-    targetUser: "Adult",
-    publicStatus: "public",
-    marketPosition: "Green LED configuration under the YM01 Prime appearance.",
-    configurationTags: ["YM01 Prime", "LED", "No Bluetooth", "Adult"],
-    image: "/homepage/P2/products/fingertip-oximeter/YM102.jpg",
+    image: "/homepage/P2/products/Fingertip Oximeter/YM101.jpg",
   },
   {
     model: "YM103",
@@ -123,7 +105,7 @@ export const pulseOximeterModels: PulseOximeterModel[] = [
     publicStatus: "public",
     marketPosition: "White LED configuration under the YM01 Prime appearance.",
     configurationTags: ["YM01 Prime", "LED", "No Bluetooth", "Adult"],
-    image: "/homepage/P2/products/fingertip-oximeter/YM103.jpg",
+    image: "/homepage/P2/products/Fingertip Oximeter/YM103 .jpg",
   },
   {
     model: "YM201",
@@ -141,7 +123,7 @@ export const pulseOximeterModels: PulseOximeterModel[] = [
     publicStatus: "public",
     marketPosition: "Compact OLED/TFT display configuration under YM01 Prime.",
     configurationTags: ["YM01 Prime", "OLED/TFT", "No Bluetooth", "Adult"],
-    image: "/homepage/P2/products/fingertip-oximeter/YM201.jpg",
+    image: "/homepage/P2/products/Fingertip Oximeter/YM201.jpg",
   },
   {
     model: "YM301",
@@ -159,7 +141,7 @@ export const pulseOximeterModels: PulseOximeterModel[] = [
     publicStatus: "public",
     marketPosition: "Larger OLED display configuration under YM01 Prime.",
     configurationTags: ["YM01 Prime", "OLED", "No Bluetooth", "Adult"],
-    image: "/homepage/P2/products/fingertip-oximeter/YM301.jpg",
+    image: "/homepage/P2/products/Fingertip Oximeter/YM301.jpg",
   },
   {
     model: "YM111",
@@ -236,7 +218,7 @@ export const pulseOximeterModels: PulseOximeterModel[] = [
     appearanceName: "Compact Fingertip Design",
     appearanceDescription: "Lite appearance update based on the YM01 appearance.",
     displayType: "LED",
-    displaySize: "LED, size and color not restricted",
+    displaySize: "1.3-inch LED",
     platform: "YM10",
     bluetooth: "No",
     sound: "No",
@@ -253,7 +235,7 @@ export const pulseOximeterModels: PulseOximeterModel[] = [
     appearanceName: "Compact Fingertip Design",
     appearanceDescription: "Lite appearance update based on the YM01 appearance.",
     displayType: "OLED/TFT",
-    displaySize: "OLED/TFT, size not restricted",
+    displaySize: "0.96-inch OLED/TFT",
     platform: "YM21",
     bluetooth: "No",
     sound: "Yes",
@@ -279,7 +261,7 @@ export const pulseOximeterModels: PulseOximeterModel[] = [
     publicStatus: "public",
     marketPosition: "Chic appearance configuration with optional Bluetooth and voice.",
     configurationTags: ["YM03 Chic", "OLED/TFT", "Optional Bluetooth", "Sound", "Optional Voice", "Adult"],
-    image: "/homepage/P2/products/fingertip-oximeter/YM401.jpg",
+    image: "/homepage/P2/products/Fingertip Oximeter/YM401.jpg",
   },
   {
     model: "YM403",
@@ -314,7 +296,7 @@ export const pulseOximeterModels: PulseOximeterModel[] = [
     publicStatus: "public",
     marketPosition: "YM04 Male appearance configuration with optional Bluetooth and voice.",
     configurationTags: ["YM04 Male", "OLED/TFT", "Optional Bluetooth", "Sound", "Optional Voice", "Adult"],
-    image: "/homepage/P2/products/fingertip-oximeter/YM501.jpg",
+    image: "/homepage/P2/products/Fingertip Oximeter/YM501.jpg",
   },
   {
     model: "YM503",
@@ -349,7 +331,7 @@ export const pulseOximeterModels: PulseOximeterModel[] = [
     publicStatus: "public",
     marketPosition: "Child-oriented TFT model under YM06 Child.",
     configurationTags: ["YM06 Child", "TFT", "No Bluetooth", "Optional Sound", "Child"],
-    image: "/homepage/P2/products/fingertip-oximeter/YM601-01.jpg",
+    image: "/homepage/P2/products/Fingertip Oximeter/YM601-01.jpg",
   },
   {
     model: "YM603",
@@ -367,7 +349,7 @@ export const pulseOximeterModels: PulseOximeterModel[] = [
     publicStatus: "public",
     marketPosition: "Child-oriented TFT model under YM06 Child.",
     configurationTags: ["YM06 Child", "TFT", "No Bluetooth", "Optional Sound", "Child"],
-    image: "/homepage/P2/products/fingertip-oximeter/YM603.png",
+    image: "/homepage/P2/products/Fingertip Oximeter/YM603-03.png",
   },
 ];
 
@@ -388,3 +370,22 @@ export function getPulseOximeterModel(modelCode: string) {
     (item) => item.model.toLowerCase() === modelCode.toLowerCase(),
   );
 }
+
+export function getPulseOximeterDetailHref(modelCode: string) {
+  return `/products/pulse-oximeter/${modelCode.toLowerCase()}`;
+}
+
+export function getPulseOximeterInquiryHref(selection?: string, request?: "sample") {
+  const query = new URLSearchParams();
+  if (selection) query.set("interest", selection);
+  else query.set("product", "pulse-oximeter");
+  if (request) query.set("request", request);
+  return `/contact?${query}#project-inquiry`;
+}
+
+export const pulseOximeterComparisonFields: { label: string; value: (model: PulseOximeterModel) => string }[] = [
+  { label: "Display", value: (model) => model.displaySize ?? model.displayType },
+  { label: "Bluetooth", value: (model) => model.bluetooth },
+  { label: "Sound", value: (model) => model.sound },
+  { label: "User group", value: (model) => model.targetUser },
+];

@@ -1,0 +1,103 @@
+"use client";
+
+import Image from "next/image";
+import { useState } from "react";
+
+const categories = {
+  "industry-trends": "Industry Trends",
+  "buying-guides": "Buying Guides",
+  "product-insights": "Product Insights",
+} as const;
+
+type Category = keyof typeof categories;
+
+const topics: readonly {
+  category: Category;
+  title: string;
+  image: string;
+  sectionStart?: boolean;
+  containImage?: boolean;
+}[] = [
+  {
+    category: "buying-guides",
+    sectionStart: true,
+    title: "Pulse Oximeter MOQ, Samples and Lead Times",
+    image: "/oem-odm/process-sample-ai-v5.webp",
+  },
+  {
+    category: "product-insights",
+    sectionStart: true,
+    title: "How PulseMatrix™ Approaches Low Perfusion, Motion and Skin Pigmentation",
+    image: "/homepage/P2/selected/pulsematrix-technology.jpg",
+    containImage: true,
+  },
+  {
+    category: "industry-trends",
+    sectionStart: true,
+    title: "Choosing Between Connected and Standalone Home Monitors",
+    image: "/homepage/P2/selected/home-hero-product-family.jpg",
+  },
+  {
+    category: "buying-guides",
+    title: "How to Approve an OEM Pulse Oximeter Sample",
+    image: "/oem-odm/process-release-ai-v5.webp",
+  },
+  {
+    category: "product-insights",
+    title: "How the YW01 Wrist Pulse Oximeter Works with Its External Finger Sensor",
+    image: "/products/wearable/yw01.webp",
+    containImage: true,
+  },
+  {
+    category: "industry-trends",
+    title: "What the FDA Pulse Oximeter Draft Guidance Means for Buyers",
+    image: "/homepage/P2/selected/manufacturing-production-line.jpg",
+  },
+];
+
+const filters = [["all", "All Topics"], ...Object.entries(categories)] as const;
+
+export function InsightsFeed() {
+  const [selected, setSelected] = useState<string>("all");
+  const visibleTopics = selected === "all" ? topics : topics.filter(({ category }) => category === selected);
+
+  return (
+    <div className="site-container pb-10 sm:pb-14">
+      <div role="group" aria-label="Filter insights by topic" className="flex flex-wrap gap-x-5 gap-y-1 border-b border-line sm:gap-x-8">
+        {filters.map(([id, label]) => (
+          <button
+            key={id}
+            type="button"
+            aria-pressed={id === selected}
+            aria-controls="insights-topics"
+            onClick={() => setSelected(id)}
+            className="inline-flex min-h-12 cursor-pointer items-center border-b-2 border-transparent text-sm font-semibold text-copy hover:text-brand-800 focus-visible:outline-2 focus-visible:outline-brand-600 aria-pressed:border-brand-600 aria-pressed:text-brand-800"
+          >
+            {label}
+          </button>
+        ))}
+      </div>
+
+      <p className="sr-only" role="status">{visibleTopics.length} topics shown</p>
+      <ul id="insights-topics" role="list" aria-label="Insights topics" className="mt-6 grid gap-x-6 gap-y-7 sm:grid-cols-2 lg:grid-cols-3">
+        {visibleTopics.map(({ category, containImage, image, sectionStart, title }) => (
+          <li key={title} id={sectionStart ? category : undefined} className="min-w-0 scroll-mt-28 border-b border-line pb-5">
+            <article>
+              <div className="relative aspect-[16/9] overflow-hidden rounded-xl bg-canvas">
+                <Image
+                  alt=""
+                  src={image}
+                  fill
+                  sizes="(min-width: 1280px) 390px, (min-width: 1024px) 32vw, (min-width: 640px) 48vw, calc(100vw - 48px)"
+                  className={containImage ? "object-contain p-3 mix-blend-multiply" : "object-cover"}
+                />
+              </div>
+              <p className="mt-3 text-xs font-semibold tracking-wide text-brand-800">{categories[category]}</p>
+              <h2 className="mt-1.5 text-lg leading-snug font-semibold text-pretty sm:text-xl">{title}</h2>
+            </article>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}

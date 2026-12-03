@@ -37,6 +37,16 @@ const routes: SitemapRoute[] = [
     changeFrequency: "monthly",
   },
   {
+    path: "/products/nebulizers",
+    priority: 0.65,
+    changeFrequency: "monthly",
+  },
+  {
+    path: "/products/monitoring-modules",
+    priority: 0.65,
+    changeFrequency: "monthly",
+  },
+  {
     path: "/oem-odm",
     priority: 0.95,
     changeFrequency: "monthly",

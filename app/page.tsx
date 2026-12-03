@@ -1,94 +1,73 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import type { ReactNode } from "react";
-
-type Accent = "brand" | "slate";
+import { AdditionalProductLinks } from "@/components/products/AdditionalProductLinks";
+import { pulseOximeterImages } from "@/data/pulseOximeterImages";
 
 export const metadata: Metadata = {
   title: "Medical Device OEM/ODM Manufacturer | YimiLife",
   description:
-    "YimiLife is a B2B medical device OEM/ODM manufacturer for pulse oximeters, blood pressure monitors and wearable SpO2 monitoring devices.",
+    "YimiLife manufactures pulse oximeters, blood pressure monitors and wearable monitoring devices for healthcare brands and distributors. Explore models, quality documentation and private-label options.",
   alternates: {
     canonical: "https://www.yimilife.com/",
   },
   openGraph: {
     title: "Medical Device OEM/ODM Manufacturer | YimiLife",
     description:
-      "YimiLife supports overseas healthcare brands with certified medical device models, OEM/ODM customization and manufacturing quality control.",
+      "YimiLife manufactures pulse oximeters, blood pressure monitors and wearable monitoring devices for healthcare brands and distributors. Explore models, quality documentation and private-label options.",
     url: "https://www.yimilife.com/",
     siteName: "YimiLife",
     type: "website",
   },
 };
 
-const proofMetrics = [
-  {
-    value: "ISO 13485",
-    label: "quality-system manufacturing workflow",
-  },
-  {
-    value: "300,000",
-    label: "units monthly capacity",
-  },
-  {
-    value: "25+",
-    label: "FDA / MDR / NMPA certified models",
-  },
-  {
-    value: "Fluke",
-    label: "testing equipment for calibration and verification",
-  },
-];
-
 const productFamilies = [
   {
-    title: "Pulse Oximeter",
-    eyebrow: "Core product line",
-    description:
-      "Fingertip and handheld pulse oximeter formats for OEM/ODM projects, product configuration and private-label supply.",
-    image: "/homepage/P2/selected/product-pulse-oximeter.jpg",
-    imageAlt: "YimiLife pulse oximeter product family for OEM and ODM projects",
+    title: "Pulse Oximeters",
+    description: "Compare fingertip models by display, form factor and features.",
+    image: pulseOximeterImages.YM503,
+    imageAlt: "YM503 fingertip pulse oximeter",
     href: "/products/pulse-oximeter",
-    cta: "Explore pulse oximeters",
-    details: ["Fingertip models", "Handheld models", "Appearance and configuration options"],
+    cta: "View Pulse Oximeters",
+    relatedLink: { label: "PulseMatrix™ · PI 0.1% low-perfusion", href: "/technology#low-perfusion" },
   },
   {
-    title: "Blood Pressure Monitor",
-    eyebrow: "Mature platform",
-    description:
-      "Upper-arm blood pressure monitor platforms with model selection, cuff configuration and OEM/private-label support.",
-    image: "/homepage/P2/selected/product-blood-pressure-monitor.jpg",
-    imageAlt: "YimiLife upper-arm blood pressure monitor platform",
+    title: "Blood Pressure Monitors",
+    description: "Compare upper-arm models, cuff configurations and OEM options.",
+    image: "/products/blood-pressure/yp7101.webp",
+    imageAlt: "YP7101 upper-arm blood pressure monitor",
     href: "/products/blood-pressure-monitor",
-    cta: "Explore BP monitors",
-    details: ["Upper-arm models", "Cuff and accessory review", "Packaging and label customization"],
+    cta: "View Blood Pressure Monitors",
   },
   {
     title: "Wearable Monitoring Devices",
-    eyebrow: "Project review first",
-    description:
-      "Wearable SpO2 monitoring devices reviewed by project scope, target market and required configuration.",
-    image: "/homepage/P2/selected/product-wearable-monitoring.jpg",
-    imageAlt: "YimiLife wearable SpO2 monitoring device for OEM and ODM evaluation",
+    description: "Explore the YW01 wrist pulse oximeter and wearable temperature patch.",
+    image: "/products/wearable/yw01.webp",
+    imageAlt: "YW01 wrist pulse oximeter with its external finger sensor",
     href: "/products/wearable-monitoring",
-    cta: "Review wearable monitoring",
-    details: ["External SpO2 sensor", "Bluetooth connectivity", "OEM/ODM feasibility review"],
+    cta: "View Wearable Devices",
+    relatedLink: { label: "Wearable temperature patch", href: "/products/wearable-monitoring#temperature-patch" },
   },
 ];
 
-const pulseMatrixPoints = [
+const heroModels = [
   {
-    title: "0.1% PI low perfusion",
-    text: "Supports pulse oximeter projects where low-perfusion signal handling is a key evaluation point.",
+    label: "YM201 Fingertip Oximeter",
+    image: pulseOximeterImages.YM201,
+    alt: "YM201 fingertip pulse oximeter",
+    sizes: "(min-width: 1280px) 350px, (min-width: 1024px) 27vw, (min-width: 640px) 420px, 51vw",
   },
   {
-    title: "Motion artifact rejection",
-    text: "Designed to improve signal stability during common movement conditions.",
+    label: "YP7202 BP Monitor",
+    image: "/products/blood-pressure/yp7202.webp",
+    alt: "YP7202 upper-arm blood pressure monitor",
+    sizes: "(min-width: 640px) 290px, 44vw",
   },
   {
-    title: "Skin tone fairness",
-    text: "Used as a technology discussion point for evaluating signal behavior across diverse skin tones.",
+    label: "YW01 Wrist Oximeter",
+    image: "/products/wearable/yw01.webp",
+    alt: "YW01 wrist pulse oximeter with its external finger sensor",
+    sizes: "(min-width: 640px) 290px, 44vw",
   },
 ];
 
@@ -96,36 +75,17 @@ const jsonLd = {
   "@context": "https://schema.org",
   "@graph": [
     {
-      "@type": "Organization",
-      "@id": "https://www.yimilife.com/#organization",
-      name: "YimiLife",
-      url: "https://www.yimilife.com/",
-      description:
-        "YimiLife is a B2B medical device OEM/ODM manufacturer for pulse oximeters, blood pressure monitors and wearable SpO2 monitoring devices.",
-      knowsAbout: [
-        "Pulse Oximeter",
-        "Blood Pressure Monitor",
-        "Wearable Monitoring Devices",
-        "Medical Device OEM/ODM",
-      ],
-    },
-    {
       "@type": "WebPage",
       "@id": "https://www.yimilife.com/#webpage",
       url: "https://www.yimilife.com/",
-      name: "Medical Device OEM/ODM Manufacturer | YimiLife",
-      description:
-        "YimiLife homepage for medical device OEM/ODM manufacturing, product portfolio review, quality support and PulseMatrix technology.",
-      isPartOf: {
-        "@id": "https://www.yimilife.com/#website",
-      },
-      about: {
-        "@id": "https://www.yimilife.com/#organization",
-      },
+      name: metadata.title,
+      description: metadata.description,
+      isPartOf: { "@id": "https://www.yimilife.com/#website" },
+      about: { "@id": "https://www.yimilife.com/#organization" },
     },
     {
       "@type": "ItemList",
-      name: "YimiLife medical device product portfolio",
+      name: "YimiLife product portfolio",
       itemListElement: productFamilies.map((item, index) => ({
         "@type": "ListItem",
         position: index + 1,
@@ -133,121 +93,78 @@ const jsonLd = {
           "@type": "Product",
           name: item.title,
           description: item.description,
-          url: `https://www.yimilife.com${item.href}`,
-          brand: {
-            "@type": "Brand",
-            name: "YimiLife",
-          },
+          url: "https://www.yimilife.com" + item.href,
+          brand: { "@type": "Brand", name: "YimiLife" },
         },
       })),
     },
   ],
 };
 
-function ArrowIcon({ className = "h-4 w-4" }: { className?: string }) {
+function ArrowIcon() {
   return (
-    <svg className={className} viewBox="0 0 24 24" fill="none" aria-hidden="true">
-      <path
-        d="M5 12h14M13 6l6 6-6 6"
-        stroke="currentColor"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        strokeWidth="2"
-      />
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" className="h-4 w-4 shrink-0">
+      <path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   );
 }
 
-function CheckIcon({ className = "h-4 w-4" }: { className?: string }) {
+function HeroProducts() {
   return (
-    <svg className={className} viewBox="0 0 24 24" fill="none" aria-hidden="true">
-      <path
-        d="M20 6 9 17l-5-5"
-        stroke="currentColor"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        strokeWidth="2.2"
-      />
-    </svg>
-  );
-}
-
-function Badge({ children, accent = "brand" }: { children: ReactNode; accent?: Accent }) {
-  const classes =
-    accent === "brand"
-      ? "border-brand-200 bg-brand-50 text-brand-700"
-      : "border-slate-200 bg-white text-slate-600";
-
-  return (
-    <span className={`inline-flex rounded-md border px-3 py-1 text-xs font-semibold uppercase tracking-[0.12em] ${classes}`}>
-      {children}
-    </span>
-  );
-}
-
-function SectionHeading({
-  eyebrow,
-  title,
-  text,
-}: {
-  eyebrow: string;
-  title: string;
-  text: string;
-}) {
-  return (
-    <div className="max-w-3xl">
-      <Badge accent="slate">{eyebrow}</Badge>
-      <h2 className="mt-4 text-3xl font-semibold leading-tight text-slate-950 md:text-5xl">
-        {title}
-      </h2>
-      <p className="mt-5 text-base leading-8 text-slate-600 md:text-lg">{text}</p>
+    <div className="grid aspect-[1.65] grid-cols-[1.3fr_1fr] grid-rows-2 gap-2.5 sm:gap-4">
+      {heroModels.map((model, index) => (
+        <figure key={model.image} className="grid grid-rows-[minmax(0,1fr)_auto] overflow-hidden rounded-2xl border border-brand-100 bg-white shadow-sm first:row-span-2">
+          <div className="relative m-1 min-h-0 sm:m-2">
+            <Image
+              src={model.image}
+              alt={model.alt}
+              fill
+              loading="eager"
+              fetchPriority={index === 0 ? "high" : undefined}
+              sizes={model.sizes}
+              className="object-contain"
+            />
+          </div>
+          <figcaption className="px-1.5 pb-2 text-center text-[11px] leading-tight font-semibold text-copy sm:px-3 sm:pb-3 sm:text-sm">
+            {model.label}
+          </figcaption>
+        </figure>
+      ))}
     </div>
-  );
-}
-
-function TextLink({ href, children }: { href: string; children: ReactNode }) {
-  return (
-    <Link
-      href={href}
-      className="inline-flex items-center text-sm font-semibold text-brand-700 transition hover:text-brand-800"
-    >
-      {children}
-      <ArrowIcon className="ml-2 h-4 w-4" />
-    </Link>
   );
 }
 
 function ProductCard({ item }: { item: (typeof productFamilies)[number] }) {
   return (
-    <article className="group grid overflow-hidden rounded-lg bg-white shadow-sm ring-1 ring-slate-200 transition duration-200 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-slate-200/70">
-      <div className="relative aspect-[4/3] overflow-hidden bg-slate-100">
+    <article className="flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-white shadow-sm">
+      <div className="relative aspect-[16/9] border-b border-line bg-white">
         <Image
           src={item.image}
           alt={item.imageAlt}
           fill
-          loading="eager"
-          sizes="(min-width: 1024px) 33vw, 100vw"
-          className="object-cover transition duration-300 group-hover:scale-[1.03]"
+          sizes="(min-width: 1024px) 390px, (min-width: 640px) 44vw, 90vw"
+          className="object-contain p-3"
         />
       </div>
-      <div className="flex flex-col p-6">
-        <p className="text-xs font-semibold uppercase tracking-[0.12em] text-brand-700">
-          {item.eyebrow}
-        </p>
-        <h3 className="mt-3 text-2xl font-semibold leading-tight text-slate-950">
-          {item.title}
-        </h3>
-        <p className="mt-4 text-sm leading-7 text-slate-600">{item.description}</p>
-        <ul className="mt-5 grid gap-2 text-sm leading-6 text-slate-700">
-          {item.details.map((detail) => (
-            <li key={detail} className="flex gap-2">
-              <CheckIcon className="mt-1 h-4 w-4 shrink-0 text-brand-700" />
-              <span>{detail}</span>
-            </li>
-          ))}
-        </ul>
-        <div className="mt-6">
-          <TextLink href={item.href}>{item.cta}</TextLink>
+      <div className="flex flex-1 flex-col p-5 sm:p-6">
+        <h3 className="text-xl font-semibold tracking-tight sm:text-2xl">{item.title}</h3>
+        <p className="mt-2 text-sm leading-6 text-copy">{item.description}</p>
+        {item.relatedLink && (
+          <Link
+            href={item.relatedLink.href}
+            className="mt-1 inline-flex min-h-11 w-fit items-center text-sm font-medium text-brand-800 underline decoration-brand-300 underline-offset-4 hover:decoration-current"
+          >
+            {item.relatedLink.label}
+          </Link>
+        )}
+        <div className="mt-auto pt-2">
+          <Link
+            href={item.href}
+            className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-brand-800 hover:underline hover:underline-offset-4"
+          >
+            {item.cta}
+            <ArrowIcon />
+          </Link>
         </div>
       </div>
     </article>
@@ -256,206 +173,132 @@ function ProductCard({ item }: { item: (typeof productFamilies)[number] }) {
 
 export default function HomePage() {
   return (
-    <main className="bg-canvas text-slate-900">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-      />
+    <main className="bg-canvas text-ink">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
-      <section className="relative overflow-hidden bg-slate-950">
-        <Image
-          src="/homepage/P2/selected/home-hero-product-family.jpg"
-          alt="YimiLife product family including pulse oximeter, blood pressure monitor and wearable monitoring device"
-          fill
-          priority
-          sizes="100vw"
-          className="object-cover opacity-70"
-        />
-        <div className="absolute inset-0 bg-gradient-to-r from-slate-950 via-slate-950/78 to-slate-950/12" />
-        <div className="site-container relative flex min-h-[76dvh] items-center py-16 text-white lg:min-h-[calc(100dvh-72px)]">
-          <div className="max-w-4xl">
-            <Badge>Medical Device OEM/ODM Manufacturer</Badge>
-            <h1 className="mt-6 max-w-4xl text-4xl font-semibold leading-[1.05] md:text-6xl lg:text-7xl">
-              YimiLife medical device OEM/ODM manufacturing
+      <section className="border-b border-brand-100 bg-gradient-to-br from-white via-canvas to-brand-100">
+        <div className="site-container grid items-center gap-7 py-9 sm:gap-10 sm:py-14 lg:grid-cols-[0.93fr_1.07fr] lg:gap-14 lg:py-16">
+          <div>
+            <h1 className="max-w-xl text-4xl font-semibold tracking-tight [text-wrap:balance] sm:text-5xl xl:text-[3.65rem] xl:leading-[1.05]">
+              Medical Device OEM/ODM Manufacturer
             </h1>
-            <p className="mt-6 max-w-2xl text-base leading-8 text-slate-100 md:text-xl">
-              Pulse oximeters, blood pressure monitors and wearable SpO2 monitoring
-              devices for overseas healthcare brands, distributors and OEM/ODM
-              medical device projects.
+            <p className="mt-4 max-w-lg text-base leading-7 text-copy sm:mt-5 sm:text-lg sm:leading-8">
+              YimiLife makes pulse oximeters, blood pressure monitors and wearable monitoring devices for healthcare brands and distributors.
             </p>
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-              <Link
-                href="#products"
-                className="inline-flex items-center justify-center rounded-lg bg-white px-5 py-3 text-sm font-semibold text-slate-950 transition hover:bg-brand-50 active:translate-y-px"
-              >
-                Explore products
-                <ArrowIcon className="ml-2 h-4 w-4" />
+            <div className="mt-6 grid gap-2.5 min-[440px]:flex min-[440px]:flex-wrap sm:mt-8">
+              <Link href="#products" className="button-primary gap-2">
+                Explore Products <ArrowIcon />
               </Link>
-              <Link
-                href="/contact"
-                className="inline-flex items-center justify-center rounded-lg border border-white/35 bg-white/10 px-5 py-3 text-sm font-semibold text-white backdrop-blur transition hover:bg-white/20 active:translate-y-px"
-              >
-                Discuss OEM/ODM project
-                <ArrowIcon className="ml-2 h-4 w-4" />
+              <Link href="/contact#project-inquiry" className="button-secondary">
+                Discuss Your Project
               </Link>
             </div>
           </div>
+          <HeroProducts />
         </div>
       </section>
 
-      <section className="site-container py-14 lg:py-20">
-        <div className="grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:items-center">
-          <div>
-            <Badge accent="slate">Count on YimiLife</Badge>
-            <h2 className="mt-5 max-w-2xl text-3xl font-semibold leading-tight text-slate-950 md:text-5xl">
-              Reliable support for OEM/ODM medical device projects.
-            </h2>
-            <p className="mt-6 max-w-2xl text-base leading-8 text-slate-600 md:text-lg">
-              YimiLife supports overseas healthcare brands with controlled manufacturing,
-              model-level configuration review and quality-system execution from sampling
-              to production.
-            </p>
+      <section id="products" className="site-section-compact scroll-mt-24" aria-labelledby="product-families">
+        <div className="site-container">
+          <h2 id="product-families" className="scroll-mt-24 text-3xl font-semibold tracking-tight sm:text-4xl">
+            Product Portfolio
+          </h2>
+          <div className="mt-6 grid items-stretch gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-5">
+            {productFamilies.map((item) => <ProductCard key={item.href} item={item} />)}
+          </div>
+          <AdditionalProductLinks />
+        </div>
+      </section>
 
-            <div className="mt-8 grid gap-3 sm:grid-cols-3">
-              {[
-                "Product consistency",
-                "Documentation readiness",
-                "Supply reliability",
-              ].map((item) => (
-                <div
-                  key={item}
-                  className="rounded-lg border border-slate-200 bg-white px-4 py-3 text-sm font-semibold text-slate-700 shadow-sm"
-                >
-                  {item}
-                </div>
-              ))}
+      <section className="site-section-compact border-y border-line bg-white" aria-labelledby="manufacturing-title">
+        <div className="site-container grid items-center gap-6 lg:grid-cols-2 lg:gap-12">
+          <div>
+            <h2 id="manufacturing-title" className="text-3xl font-semibold tracking-tight sm:text-4xl">Manufacturing &amp; Quality</h2>
+            <dl className="mt-5 grid grid-cols-2 gap-4 border-y border-line py-4 sm:gap-6">
+              <div>
+                <dt className="text-sm text-copy">Manufacturing site</dt>
+                <dd className="mt-1 text-2xl font-semibold tracking-tight sm:text-3xl">2,000㎡</dd>
+              </div>
+              <div>
+                <dt className="text-sm text-copy">Monthly capacity</dt>
+                <dd className="mt-1 text-2xl font-semibold tracking-tight sm:text-3xl">300,000 <span className="text-sm font-medium">units</span></dd>
+              </div>
+            </dl>
+            <div className="mt-3 flex flex-wrap gap-x-5 gap-y-1">
+              <Link href="/manufacturing-quality#quality-system" className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-brand-800 hover:underline hover:underline-offset-4">
+                ISO 13485 Quality System <ArrowIcon />
+              </Link>
+              <Link href="/manufacturing-quality#credential-documents" className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-brand-800 hover:underline hover:underline-offset-4">
+                Regulatory Documents <ArrowIcon />
+              </Link>
+              <Link href="/manufacturing-quality#ordering-terms" className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-brand-800 hover:underline hover:underline-offset-4">
+                Fingertip Oximeter MOQ &amp; Lead Time <ArrowIcon />
+              </Link>
             </div>
           </div>
-
-          <div className="grid gap-4 md:grid-cols-[1fr_0.7fr] md:grid-rows-[0.8fr_1.1fr]">
-            <div className="relative min-h-[220px] overflow-hidden rounded-lg bg-slate-100 shadow-sm ring-1 ring-slate-200 md:min-h-[260px]">
-              <Image
-                src="/homepage/P2/selected/home-hero-product-family.jpg"
-                alt="YimiLife medical device product family"
-                fill
-                loading="eager"
-                sizes="(min-width: 1024px) 45vw, 100vw"
-                className="object-cover"
-              />
-            </div>
-            <div className="relative min-h-[180px] overflow-hidden rounded-lg bg-slate-100 shadow-sm ring-1 ring-slate-200 md:min-h-0">
-              <Image
-                src="/homepage/P2/selected/product-pulse-oximeter.jpg"
-                alt="YimiLife pulse oximeter product platform"
-                fill
-                loading="eager"
-                sizes="(min-width: 1024px) 22vw, 100vw"
-                className="object-cover"
-              />
-            </div>
-            <div className="relative min-h-[260px] overflow-hidden rounded-lg bg-slate-100 shadow-sm ring-1 ring-slate-200 md:col-span-2">
+          <figure className="overflow-hidden rounded-2xl border border-line bg-canvas">
+            <div className="relative aspect-[3/2] sm:aspect-[16/10]">
               <Image
                 src="/homepage/P2/selected/manufacturing-production-line.jpg"
-                alt="YimiLife production line and manufacturing process"
+                alt="Staff working on YimiLife’s assembly line in Shenzhen"
                 fill
-                loading="eager"
-                sizes="(min-width: 1024px) 55vw, 100vw"
+                sizes="(min-width: 1280px) 585px, (min-width: 1024px) 47vw, 92vw"
                 className="object-cover"
               />
             </div>
-          </div>
-        </div>
-
-        <div className="mt-10 grid gap-px overflow-hidden rounded-lg bg-slate-200 md:grid-cols-4">
-          {proofMetrics.map((item) => (
-            <div key={item.label} className="bg-white p-6">
-              <p className="font-mono text-3xl font-semibold text-slate-950 md:text-4xl">
-                {item.value}
-              </p>
-              <p className="mt-3 text-sm leading-6 text-slate-600">{item.label}</p>
-            </div>
-          ))}
+            <figcaption className="border-t border-line px-4 py-3 text-sm text-copy">YimiLife assembly line in Shenzhen</figcaption>
+          </figure>
         </div>
       </section>
 
-      <section id="products" className="scroll-mt-24 bg-white py-16 lg:py-20">
-        <div className="site-container">
-          <SectionHeading
-            eyebrow="Featured products"
-            title="Medical device product portfolio"
-            text="Start with a clear product family, then review model options, customization scope and production requirements by project."
-          />
-          <div className="mt-10 grid gap-5 lg:grid-cols-3">
-            {productFamilies.map((item) => (
-              <ProductCard key={item.title} item={item} />
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="bg-slate-950 py-16 text-white lg:py-20">
-        <div className="site-container grid gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:items-center">
+      <section className="site-section-compact site-container" aria-labelledby="oem-title">
+        <div className="grid gap-6 lg:grid-cols-[0.85fr_1.15fr] lg:items-center lg:gap-12">
           <div>
-            <Badge>PulseMatrix™ Technology</Badge>
-            <h2 className="mt-5 text-3xl font-semibold leading-tight md:text-5xl">
-              Signal platform behind YimiLife pulse oximeter projects
-            </h2>
-            <p className="mt-5 text-base leading-8 text-slate-300 md:text-lg">
-              PulseMatrix™ gives YimiLife a focused technology story for pulse
-              oximeter OEM/ODM discussions without turning the homepage into a
-              technical specification sheet.
+            <h2 id="oem-title" className="text-3xl font-semibold tracking-tight sm:text-4xl">OEM/ODM Projects</h2>
+            <p className="mt-3 max-w-md leading-7 text-copy">
+              Brand an existing model or discuss housing design, software and module integration with our team.
             </p>
-            <div className="mt-8">
-              <Link
-                href="/technology"
-                className="inline-flex items-center justify-center rounded-lg bg-white px-5 py-3 text-sm font-semibold text-slate-950 transition hover:bg-brand-50 active:translate-y-px"
-              >
-                View technology
-                <ArrowIcon className="ml-2 h-4 w-4" />
+            <Link href="/oem-odm" className="button-secondary mt-5 gap-2">
+              Explore OEM/ODM Services <ArrowIcon />
+            </Link>
+          </div>
+          <article className="grid grid-cols-[minmax(0,1fr)_6rem] items-center gap-3 rounded-2xl border border-brand-200 bg-brand-50 p-4 sm:grid-cols-[minmax(0,1fr)_8rem] sm:gap-5 sm:p-6">
+            <div>
+              <h3 className="text-lg font-semibold tracking-tight sm:text-xl">Private-label pulse oximeter case</h3>
+              <p className="mt-2 text-sm leading-6 text-copy">
+                Custom housing color and branded packaging. The buyer approved mass production in writing after a sample revision.
+              </p>
+              <Link href="/case-studies#private-label-pulse-oximeter" className="mt-2 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-brand-800 hover:underline hover:underline-offset-4">
+                Read the Case <ArrowIcon />
               </Link>
             </div>
-          </div>
-          <div className="grid gap-4">
-            {pulseMatrixPoints.map((item) => (
-              <article
-                key={item.title}
-                className="rounded-lg border border-white/12 bg-white/[0.06] p-6"
-              >
-                <h3 className="text-xl font-semibold leading-tight">{item.title}</h3>
-                <p className="mt-3 text-sm leading-7 text-slate-300">{item.text}</p>
-              </article>
-            ))}
-          </div>
+            <figure>
+              <div className="relative aspect-square overflow-hidden rounded-lg bg-white">
+                <Image
+                  src="/oem-odm/oximeter-reference.webp"
+                  alt="Black fingertip pulse oximeter used as the project reference"
+                  fill
+                  sizes="(min-width: 640px) 128px, 96px"
+                  className="object-contain p-1"
+                />
+              </div>
+              <figcaption className="mt-1.5 text-center text-xs text-copy">Reference model</figcaption>
+            </figure>
+          </article>
         </div>
       </section>
 
-      <section className="site-container pb-16 lg:pb-24">
-        <div className="overflow-hidden rounded-lg bg-brand-700 text-white">
-          <div className="grid gap-8 p-8 md:p-10 lg:grid-cols-[1fr_auto] lg:items-center">
-            <div>
-              <h2 className="max-w-3xl text-3xl font-semibold leading-tight md:text-5xl">
-                Ready to discuss a medical device OEM/ODM project?
-              </h2>
-              <p className="mt-5 max-w-2xl text-base leading-8 text-brand-50">
-                Share your product category, target market, customization scope
-                and expected timeline so YimiLife can review the right path.
-              </p>
-            </div>
-            <div className="flex flex-col gap-3 sm:flex-row lg:flex-col">
-              <Link
-                href="/contact"
-                className="inline-flex items-center justify-center rounded-lg bg-white px-6 py-3.5 text-sm font-semibold text-brand-700 transition hover:bg-brand-50 active:translate-y-px"
-              >
-                Start project discussion
-                <ArrowIcon className="ml-2 h-4 w-4" />
-              </Link>
-              <Link
-                href="#products"
-                className="inline-flex items-center justify-center rounded-lg border border-white/35 px-6 py-3.5 text-sm font-semibold text-white transition hover:bg-white/10 active:translate-y-px"
-              >
-                Review products
-              </Link>
-            </div>
+      <section className="site-container pb-12 lg:pb-16" aria-labelledby="inquiry-title">
+        <div className="rounded-2xl bg-brand-700 p-6 text-white sm:p-9 lg:flex lg:items-center lg:justify-between lg:gap-10">
+          <div>
+            <h2 id="inquiry-title" className="text-2xl font-semibold tracking-tight sm:text-3xl">Discuss Your OEM/ODM Project</h2>
+            <p className="mt-2 max-w-xl leading-7 text-brand-50">Tell us the product, target market and customization you need.</p>
+          </div>
+          <div className="mt-5 flex flex-wrap gap-2.5 lg:mt-0 lg:shrink-0">
+            <Link href="/contact#project-inquiry" className="button-primary-inverse gap-2">
+              Start a Project Inquiry <ArrowIcon />
+            </Link>
+            <Link href="#products" className="button-secondary-inverse">Browse Product Models</Link>
           </div>
         </div>
       </section>

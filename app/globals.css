@@ -113,6 +113,16 @@ html {
   padding: 0.5rem 1rem;
 }
 
+@media (40rem <= width < 64rem) {
+  .site-nav-links .nav-item {
+    padding-inline: 0.375rem;
+  }
+
+  .site-nav-links > .button-primary {
+    padding-inline: 0.75rem;
+  }
+}
+
 .nav-menu-item {
   width: 100%;
   padding: 0.75rem 1rem;

@@ -59,6 +59,14 @@ const productLinks = [
     label: "Wearable Monitoring",
     href: "/products/wearable-monitoring",
   },
+  {
+    label: "Nebulizers",
+    href: "/products/nebulizers",
+  },
+  {
+    label: "SpO₂ & Blood Pressure Modules",
+    href: "/products/monitoring-modules",
+  },
 ];
 
 type DesktopMenu = "products" | null;
@@ -109,7 +117,7 @@ function DesktopDropdown({
       <div
         className={`${open ? "visible pointer-events-auto opacity-100" : "invisible pointer-events-none opacity-0"} absolute top-full z-50 w-[280px] pt-3 transition duration-150 ${align === "right" ? "right-0" : "left-0"}`}
       >
-        <div role="menu" className="rounded-lg border border-slate-200 bg-white p-2 shadow-xl ring-1 ring-black/5">
+        <div role="menu" className="grid rounded-lg border border-slate-200 bg-white p-2 whitespace-normal shadow-xl ring-1 ring-black/5">
           {links.map((item) => (
             <Link
               key={item.href}
@@ -233,17 +241,17 @@ export function SiteHeader() {
       }}
       className="sticky top-0 z-50 border-b border-slate-200 bg-white/94 backdrop-blur-xl"
     >
-      <nav className="site-container flex items-center justify-between py-3.5" aria-label="Main navigation">
+      <nav className="site-container flex items-center justify-between gap-4 py-3.5 sm:max-lg:flex-wrap sm:max-lg:gap-y-0 sm:max-lg:py-1" aria-label="Main navigation">
         <Link
           href="/"
           onClick={closeAllMenus}
-          className="flex items-center gap-3"
+          className="flex shrink-0 items-center gap-3"
           aria-label="YimiLife homepage"
         >
           <LogoMark />
         </Link>
 
-        <div className="hidden items-center gap-1 xl:flex">
+        <div className="site-nav-links hidden items-center gap-1 whitespace-nowrap sm:flex sm:max-lg:basis-full sm:max-lg:justify-between sm:max-lg:gap-0">
           <DesktopDropdown
             label="Products"
             links={productLinks}
@@ -275,6 +283,15 @@ export function SiteHeader() {
           </Link>
 
           <Link
+            href="/resources"
+            aria-current={isPathActive(pathname, "/resources") ? "page" : undefined}
+            onClick={closeAllMenus}
+            className="nav-item"
+          >
+            Insights
+          </Link>
+
+          <Link
             href="/about"
             aria-current={isPathActive(pathname, "/about") ? "page" : undefined}
             onClick={closeAllMenus}
@@ -294,7 +311,7 @@ export function SiteHeader() {
           </Link>
         </div>
 
-        <details ref={mobileMenuRef} className="relative xl:hidden">
+        <details ref={mobileMenuRef} className="relative sm:hidden">
           <summary className="site-control flex cursor-pointer list-none items-center border border-slate-200 px-4 py-2 text-sm font-semibold text-slate-800">
             Menu
           </summary>
@@ -328,6 +345,13 @@ export function SiteHeader() {
                   onNavigate={closeAllMenus}
                 >
                   Manufacturing & Quality
+                </MobileLink>
+                <MobileLink
+                  href="/resources"
+                  active={isPathActive(pathname, "/resources")}
+                  onNavigate={closeAllMenus}
+                >
+                  Insights
                 </MobileLink>
                 <MobileLink
                   href="/about"

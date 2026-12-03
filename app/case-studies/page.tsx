@@ -1,10 +1,15 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
+import { expandedProjectWorkflowHref } from "@/data/oemWorkflowNavigation";
+
+const pageTitle = "OEM/ODM Case Studies";
+const pageDescription =
+  "See how a buyer reviewed a private-label pulse oximeter sample, agreed on a configuration change and signed off on mass production.";
 
 export const metadata: Metadata = {
-  title: "Typical OEM/ODM Project Scenarios | YimiLife",
-  description:
-    "Review typical YimiLife OEM/ODM project evaluation scenarios for private label pulse oximeters, blood pressure monitors, Bluetooth customization and ISO 13485 manufacturing support.",
+  title: `${pageTitle} | YimiLife`,
+  description: pageDescription,
   alternates: {
     canonical: "https://www.yimilife.com/case-studies",
   },
@@ -13,9 +18,8 @@ export const metadata: Metadata = {
     follow: true,
   },
   openGraph: {
-    title: "Typical OEM/ODM Project Scenarios | YimiLife",
-    description:
-      "B2B medical device OEM/ODM project evaluation scenarios covering pulse oximeters, blood pressure monitors, connected health customization and quality manufacturing support.",
+    title: `${pageTitle} | YimiLife`,
+    description: pageDescription,
     url: "https://www.yimilife.com/case-studies",
     siteName: "YimiLife",
     type: "website",
@@ -40,68 +44,18 @@ function ArrowIcon({ className = "h-4 w-4" }: IconProps) {
   );
 }
 
-const caseCards = [
+const relatedCapabilities = [
   {
-    title: "Private Label Pulse Oximeter OEM Project",
-    category: "Pulse Oximeter OEM/ODM",
-    summary:
-      "A typical evaluation path for healthcare brands reviewing private label pulse oximeter manufacturing, packaging, labeling, UI adaptation and production verification.",
-    outcomes: [
-      "Private label product configuration",
-      "Packaging and labeling coordination",
-      "Fluke testing equipment workflow planning",
-    ],
+    title: "Blood pressure monitor OEM/ODM",
+    href: "/products/blood-pressure-monitor",
   },
   {
-    title: "Blood Pressure Monitor OEM Project for Regional Distribution",
-    category: "Blood Pressure Monitor OEM",
-    summary:
-      "A typical evaluation path showing how a regional distributor can review digital upper arm blood pressure monitor OEM manufacturing and documentation support.",
-    outcomes: [
-      "Upper arm blood pressure monitor configuration",
-      "Private label and packaging support",
-      "Manufacturing and quality documentation alignment",
-    ],
+    title: "Bluetooth and SDK integration",
+    href: "/oem-odm#bluetooth-sdk",
   },
   {
-    title: "Bluetooth Pulse Oximeter Customization",
-    category: "Connected Health Customization",
-    summary:
-      "A typical connected health evaluation path for customers requiring Bluetooth data transmission, SDK-level discussion and UI customization for SpO2 monitoring products.",
-    outcomes: [
-      "Bluetooth SDK integration discussion",
-      "UI interface adaptation scope",
-      "Connected health project evaluation",
-    ],
-  },
-  {
-    title: "ISO 13485 Manufacturing Support for Home Healthcare Devices",
-    category: "Quality & Regulatory Support",
-    summary:
-      "A quality-oriented evaluation path for overseas brands reviewing ISO 13485 manufacturing support, batch traceability and certified model experience.",
-    outcomes: [
-      "ISO 13485 manufacturing process support",
-      "Incoming inspection and production process control",
-      "Certified model experience for project discussion",
-    ],
-  },
-];
-
-const faqs = [
-  {
-    question: "Are these named customer case studies?",
-    answer:
-      "No. These examples illustrate common project evaluation paths and are not presented as named customer case studies.",
-  },
-  {
-    question: "What kinds of OEM/ODM project scenarios are most relevant for buyers?",
-    answer:
-      "For medical device buyers, useful project scenarios explain product configuration, private label scope, engineering adaptation, documentation support, production verification and transition from pilot production to mass production.",
-  },
-  {
-    question: "How should a buyer use these project scenarios?",
-    answer:
-      "Buyers can use these scenarios to compare their own target market, product category, expected quantity, customization level and regulatory expectations before starting a project discussion with YimiLife.",
+    title: "Manufacturing and quality system",
+    href: "/manufacturing-quality#quality-system",
   },
 ];
 
@@ -110,9 +64,8 @@ const jsonLd = {
   "@type": "CollectionPage",
   "@id": "https://www.yimilife.com/case-studies#webpage",
   url: "https://www.yimilife.com/case-studies",
-  name: "Typical OEM/ODM Project Scenarios",
-  description:
-    "Typical medical device OEM/ODM project evaluation scenarios for pulse oximeters, blood pressure monitors and home healthcare monitoring products.",
+  name: pageTitle,
+  description: pageDescription,
   publisher: {
     "@type": "Organization",
     name: "Shenzhen YimiLife Technology Co., Ltd.",
@@ -131,137 +84,108 @@ export default function CaseStudiesPage() {
       />
 
       <section className="bg-gradient-to-br from-slate-950 via-slate-900 to-cyan-950">
-        <div className="mx-auto max-w-7xl px-6 py-24 lg:px-8">
-          <div className="max-w-4xl">
-            <p className="text-sm font-semibold uppercase tracking-wider text-cyan-300">
-              Project Scenarios
-            </p>
-            <h1 className="mt-4 text-4xl font-semibold tracking-tight text-white sm:text-5xl">
-              Typical OEM/ODM Project Scenarios
-            </h1>
-            <p className="mt-6 max-w-3xl text-lg leading-8 text-slate-200">
-              These examples illustrate common project evaluation paths for
-              private label pulse oximeters, blood pressure monitors, connected
-              health customization and ISO 13485 manufacturing support. They
-              are not presented as named customer case studies.
-            </p>
+        <div className="site-container py-9 sm:py-12">
+          <h1 className="text-3xl font-semibold tracking-tight text-white sm:text-5xl">
+            {pageTitle}
+          </h1>
+        </div>
+      </section>
 
-            <div className="mt-9 flex flex-col gap-4 sm:flex-row">
-              <Link
-                href="/contact"
-                className="inline-flex items-center justify-center rounded-full bg-cyan-400 px-6 py-3 text-sm font-semibold text-slate-950 shadow-lg shadow-cyan-400/20 transition hover:bg-cyan-300"
-              >
-                Discuss a Similar OEM/ODM Project
-                <ArrowIcon className="ml-2" />
+      <section id="private-label-pulse-oximeter" className="site-section-compact scroll-mt-28" aria-labelledby="private-label-project-title">
+        <article className="site-container">
+          <div className="rounded-2xl border border-line bg-white p-5 sm:p-8 lg:p-10">
+            <div className="grid items-center gap-5 sm:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] sm:gap-8 lg:gap-12">
+              <div>
+                <h2 id="private-label-project-title" className="text-2xl font-semibold tracking-tight text-slate-950 sm:text-3xl">
+                  Private-label pulse oximeter
+                </h2>
+                <dl className="mt-4 divide-y divide-line border-y border-line text-sm leading-5">
+                  <div className="grid grid-cols-[6rem_minmax(0,1fr)] gap-2 py-3 sm:grid-cols-[7rem_minmax(0,1fr)]">
+                    <dt className="font-semibold text-ink">Customization</dt>
+                    <dd className="text-copy">Blue housing and branded packaging</dd>
+                  </div>
+                  <div className="grid grid-cols-[6rem_minmax(0,1fr)] gap-2 py-3 sm:grid-cols-[7rem_minmax(0,1fr)]">
+                    <dt className="font-semibold text-ink">Sample revision</dt>
+                    <dd className="text-copy">Shorter spring from the black reference model</dd>
+                  </div>
+                  <div className="grid grid-cols-[6rem_minmax(0,1fr)] gap-2 py-3 sm:grid-cols-[7rem_minmax(0,1fr)]">
+                    <dt className="font-semibold text-ink">Result</dt>
+                    <dd className="font-medium text-brand-800">Buyer approved mass production in writing</dd>
+                  </div>
+                </dl>
+              </div>
+              <figure className="overflow-hidden rounded-xl border border-line bg-canvas">
+                <div className="relative h-40 sm:h-52 lg:h-60">
+                  <Image
+                    src="/oem-odm/oximeter-reference.webp"
+                    alt="Catalog view of the black reference fingertip pulse oximeter"
+                    fill
+                    sizes="(min-width: 1280px) 490px, (min-width: 640px) 42vw, 88vw"
+                    className="object-contain mix-blend-multiply"
+                  />
+                </div>
+                <figcaption className="border-t border-line px-4 py-2.5 text-center text-xs text-copy">
+                  Black reference model · Catalog image
+                </figcaption>
+              </figure>
+            </div>
+            <section id="buyer-email-excerpts" className="mt-6 scroll-mt-28 border-t border-line pt-5" aria-labelledby="buyer-email-excerpts-title">
+              <h3 id="buyer-email-excerpts-title" className="text-lg font-semibold text-ink">Buyer email excerpts</h3>
+              <div className="mt-3 grid gap-4 sm:grid-cols-2">
+                <figure className="rounded-xl border border-line bg-canvas p-4 sm:p-5">
+                  <figcaption>
+                    <p className="text-sm font-semibold text-ink">Request to keep the spring configuration</p>
+                    <time dateTime="2026-09-30" className="mt-1 block text-xs text-copy">30 September 2026</time>
+                  </figcaption>
+                  <blockquote className="mt-3 border-l-2 border-brand-500 pl-3 text-sm leading-6 text-ink">
+                    <p>
+                      &ldquo;And thank you for understanding our needs about the
+                      springs, to make mass production with the springs as in
+                      the black model.&rdquo;
+                    </p>
+                  </blockquote>
+                </figure>
+                <figure className="rounded-xl border border-line bg-canvas p-4 sm:p-5">
+                  <figcaption>
+                    <p className="text-sm font-semibold text-ink">Written approval to begin production</p>
+                    <time dateTime="2026-10-21" className="mt-1 block text-xs text-copy">21 October 2026</time>
+                  </figcaption>
+                  <blockquote className="mt-3 border-l-2 border-brand-500 pl-3 text-sm leading-6 text-ink">
+                    <p>
+                      &ldquo;I am happy to tell you that we have checked all the
+                      documents and that you can start the mass production!&rdquo;
+                    </p>
+                  </blockquote>
+                </figure>
+              </div>
+            </section>
+            <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-2">
+              <Link href="/contact#project-inquiry" className="button-primary gap-2">
+                Discuss a Similar Project
+                <ArrowIcon />
               </Link>
-              <Link
-                href="/oem-odm"
-                className="inline-flex items-center justify-center rounded-full border border-white/25 px-6 py-3 text-sm font-semibold text-white transition hover:bg-white/10"
-              >
-                View Private Label Manufacturing Workflow
+              <Link href={expandedProjectWorkflowHref} scroll={false} className="inline-flex min-h-11 items-center text-sm font-semibold text-brand-800 underline-offset-4 hover:underline">
+                View the OEM/ODM customization process
               </Link>
             </div>
           </div>
-        </div>
+        </article>
       </section>
 
-      <section className="mx-auto max-w-7xl px-6 py-20 lg:px-8">
-        <div className="grid gap-6 lg:grid-cols-2">
-          {caseCards.map((item) => (
-            <article
-              key={item.title}
-              className="rounded-3xl border border-slate-200 bg-white p-7 shadow-sm"
-            >
-              <p className="text-sm font-semibold uppercase tracking-wider text-cyan-700">
-                {item.category}
-              </p>
-              <h2 className="mt-3 text-2xl font-semibold tracking-tight text-slate-950">
-                {item.title}
-              </h2>
-              <p className="mt-4 text-sm leading-7 text-slate-700">
-                {item.summary}
-              </p>
-              <div className="mt-6 grid gap-3">
-                {item.outcomes.map((outcome) => (
-                  <div
-                    key={outcome}
-                    className="rounded-2xl bg-slate-50 px-4 py-3 text-sm font-medium text-slate-700"
-                  >
-                    {outcome}
-                  </div>
-                ))}
-              </div>
-            </article>
+      <section className="site-container pb-10 lg:pb-14" aria-labelledby="related-capabilities-title">
+        <h2 id="related-capabilities-title" className="text-xl font-semibold tracking-tight text-slate-950">
+          Related OEM/ODM capabilities
+        </h2>
+        <ul role="list" className="mt-3 grid gap-3 md:grid-cols-3">
+          {relatedCapabilities.map(({ title, href }) => (
+            <li key={href}>
+              <Link href={href} className="flex min-h-12 items-center justify-between gap-3 rounded-lg border border-line bg-white px-4 py-2.5 text-sm font-semibold text-brand-800 hover:border-brand-400 hover:text-brand-950">
+                {title}
+                <ArrowIcon className="size-4 shrink-0" />
+              </Link>
+            </li>
           ))}
-        </div>
-      </section>
-
-      <section className="bg-white">
-        <div className="mx-auto grid max-w-7xl gap-10 px-6 py-20 lg:grid-cols-[0.9fr_1.1fr] lg:px-8">
-          <div>
-            <p className="text-sm font-semibold uppercase tracking-wider text-cyan-700">
-              How project scenarios support buyer evaluation
-            </p>
-            <h2 className="mt-3 text-3xl font-semibold tracking-tight text-slate-950">
-              From project scenario to manufacturing discussion
-            </h2>
-          </div>
-          <div className="space-y-5 text-base leading-8 text-slate-700">
-            <p>
-              For OEM/ODM buyers, project scenarios should not simply describe a
-              finished product. They should explain the project context,
-              customization scope, production requirements, quality controls and
-              documentation support needed to move from concept to mass
-              production.
-            </p>
-            <p>
-              YimiLife uses typical project scenarios to help overseas brands
-              evaluate whether their pulse oximeter OEM/ODM, blood pressure
-              monitor OEM or connected health monitoring project is aligned with
-              our manufacturing and engineering capabilities.
-            </p>
-            <p>
-              To start a similar project, share your target market, product
-              category, expected quantity, private label scope, regulatory
-              expectations and timeline through our{" "}
-              <Link
-                href="/contact"
-                className="font-semibold text-cyan-700 underline underline-offset-4"
-              >
-                medical device OEM inquiry
-              </Link>{" "}
-              page.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      <section className="mx-auto max-w-7xl px-6 py-20 lg:px-8">
-        <div className="grid gap-8 lg:grid-cols-[0.9fr_1.1fr]">
-          <div>
-            <p className="text-sm font-semibold uppercase tracking-wider text-cyan-700">
-              FAQ
-            </p>
-            <h2 className="mt-3 text-3xl font-semibold tracking-tight text-slate-950">
-              Case study questions from OEM/ODM buyers
-            </h2>
-          </div>
-          <div className="grid gap-5">
-            {faqs.map((faq) => (
-              <div
-                key={faq.question}
-                className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm"
-              >
-                <h3 className="text-base font-semibold text-slate-950">
-                  {faq.question}
-                </h3>
-                <p className="mt-3 text-sm leading-7 text-slate-700">
-                  {faq.answer}
-                </p>
-              </div>
-            ))}
-          </div>
-        </div>
+        </ul>
       </section>
     </main>
   );

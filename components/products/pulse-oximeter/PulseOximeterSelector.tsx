@@ -1,104 +1,96 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import Image from "next/image";
+import Link from "next/link";
+import { useMemo, useRef, useState, type ReactNode } from "react";
 
 import {
   pulseOximeterModels,
+  getPulseOximeterDetailHref,
+  getPulseOximeterInquiryHref,
   type PulseOximeterModel,
 } from "@/data/pulseOximeterModels";
+import { pulseOximeterImages } from "@/data/pulseOximeterImages";
 import {
   getPulseOximeterSelectorRecommendations,
-  pulseOximeterSelectorRules,
   type PulseOximeterSelectorInput,
 } from "@/data/pulseOximeterSelectorRules";
+import { PulseOximeterComparison } from "./PulseOximeterComparison";
 
 type SelectorFilters = {
   appearanceSeries: string;
   displayType: string;
   bluetooth: "" | "No" | "Optional";
   sound: "" | "No" | "Yes";
-  targetUser: "" | "Adult" | "Child";
+  targetUser: "Adult" | "Child";
 };
 
-type Option = {
+const appearanceOptions = [
+  { label: "Prime", value: "YM01 Prime", image: pulseOximeterImages.YM101 },
+  { label: "Neo", value: "YM01 Neo", image: pulseOximeterImages.YM111 },
+  { label: "Lite", value: "YM01C Lite", image: pulseOximeterImages.YM202 },
+  { label: "Pro", value: "YM02 Pro", image: pulseOximeterImages.YM112 },
+  { label: "Chic", value: "YM03 Chic", image: pulseOximeterImages.YM403 },
+  { label: "Male", value: "YM04 Male", image: pulseOximeterImages.YM503 },
+  { label: "Child design", value: "YM06 Child", image: pulseOximeterImages.YM601 },
+];
+
+const optionPaths = {
+  adult: "M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM4 21v-2a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v2",
+  child: "M12 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6ZM5 13l7 2 7-2m-7 2v3m0 0-3 3m3-3 3 3",
+  display: "M3 5h18v12H3zM8 21h8m-4-4v4",
+  bluetooth: "m7 7 10 10-5 4V3l5 4L7 17",
+  sound: "M3 9h4l5-4v14l-5-4H3zm13-1a6 6 0 0 1 0 8m2-10a9 9 0 0 1 0 12",
+};
+
+function OptionIcon({ name }: { name: keyof typeof optionPaths }) {
+  return (
+    <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" className="size-4 shrink-0">
+      <path d={optionPaths[name]} />
+    </svg>
+  );
+}
+
+function optionStyle(selected: boolean) {
+  return selected
+    ? "border-brand-600 bg-brand-50 text-brand-800"
+    : "border-slate-200 bg-white text-slate-700 hover:border-brand-400";
+}
+
+function FilterOptions<Value extends string>({
+  label,
+  options,
+  selected,
+  onSelect,
+}: {
   label: string;
-  value: string;
-  helper?: string;
-};
-
-const displayOptions: Option[] = [
-  {
-    label: "LED",
-    value: "LED",
-    helper: "Standard display direction.",
-  },
-  {
-    label: "OLED",
-    value: "OLED",
-    helper: "OLED or OLED/TFT product direction.",
-  },
-  {
-    label: "TFT",
-    value: "TFT",
-    helper: "Stronger visual presentation for OEM demonstration.",
-  },
-];
-
-const connectivityOptions: Option[] = [
-  {
-    label: "Standard",
-    value: "No",
-    helper: "No Bluetooth option.",
-  },
-  {
-    label: "Bluetooth",
-    value: "Optional",
-    helper: "Bluetooth optional configuration.",
-  },
-];
-
-const soundOptions: Option[] = [
-  {
-    label: "No Sound",
-    value: "No",
-    helper: "Standard no-sound configuration.",
-  },
-  {
-    label: "Sound Option",
-    value: "Yes",
-    helper: "Models with sound option in the current database.",
-  },
-];
-
-const userOptions: Option[] = [
-  {
-    label: "Adult",
-    value: "Adult",
-    helper: "Default website scenario.",
-  },
-  {
-    label: "Child",
-    value: "Child",
-    helper: "Child-oriented public models.",
-  },
-];
-
-const modelByCode = new Map(
-  pulseOximeterModels.map((model) => [model.model, model]),
-);
-
-const seriesDisplayNames: Record<string, string> = {
-  "YM01 Prime": "Prime",
-  "YM01 Neo": "Neo",
-  "YM01C Lite": "Lite",
-  "YM02 Pro": "Pro",
-  "YM03 Chic": "Chic",
-  "YM04 Male": "Male",
-  "YM06 Child": "Child",
-};
+  options: readonly { label: string; value: Value; icon?: keyof typeof optionPaths }[];
+  selected: Value | "";
+  onSelect: (value: Value) => void;
+}) {
+  return (
+    <div role="group" aria-label={label} className="flex flex-wrap gap-2">
+      {options.map(({ label, value, icon }) => (
+        <button
+          key={value}
+          type="button"
+          aria-pressed={value === selected}
+          onClick={() => onSelect(value)}
+          className={`inline-flex min-h-11 items-center gap-1.5 rounded-full border px-3.5 text-sm font-medium transition ${optionStyle(value === selected)}`}
+        >
+          {icon && <OptionIcon name={icon} />}
+          {label}
+        </button>
+      ))}
+    </div>
+  );
+}
 
 function toSelectorInput(filters: SelectorFilters): PulseOximeterSelectorInput {
-  const input: PulseOximeterSelectorInput = {};
+  const input: PulseOximeterSelectorInput = {
+    targetUser: filters.targetUser,
+  };
 
   if (filters.appearanceSeries) {
     input.appearanceSeries = filters.appearanceSeries;
@@ -112,10 +104,6 @@ function toSelectorInput(filters: SelectorFilters): PulseOximeterSelectorInput {
     input.bluetooth = filters.bluetooth;
   }
 
-  if (filters.targetUser) {
-    input.targetUser = filters.targetUser;
-  }
-
   if (filters.sound) {
     input.sound = filters.sound;
   }
@@ -123,273 +111,214 @@ function toSelectorInput(filters: SelectorFilters): PulseOximeterSelectorInput {
   return input;
 }
 
-function OptionGroup({
-  eyebrow,
-  options,
-  selectedValue,
-  onSelect,
-}: {
-  eyebrow: string;
-  options: Option[];
-  selectedValue: string;
-  onSelect: (value: string) => void;
-}) {
+function getImageForModel(model: PulseOximeterModel) {
+  return pulseOximeterImages[
+    model.model as keyof typeof pulseOximeterImages
+  ];
+}
+
+function getSoundLabel(sound: PulseOximeterModel["sound"]) {
+  if (sound === "No") {
+    return "No Sound";
+  }
+
+  return "Sound Option";
+}
+
+function RecommendedModelCard({ model }: { model: PulseOximeterModel }) {
+  const image = getImageForModel(model);
+
   return (
-    <section className="rounded-2xl border border-slate-200 bg-white p-3">
-      <div className="mb-2">
-        <p className="text-xs font-semibold uppercase tracking-[0.14em] text-brand-700">
-          {eyebrow}
+    <article className="grid grid-cols-[5rem_minmax(0,1fr)] items-start gap-3 rounded-xl border border-slate-200 bg-white p-3">
+      <div className="relative flex aspect-square items-center justify-center rounded-lg bg-slate-50">
+        {image ? (
+          <Image src={image} alt={`${model.model} fingertip pulse oximeter`} fill sizes="80px" className="object-contain p-1" />
+        ) : (
+          <span className="px-1 text-center text-xs text-slate-600">Photo pending</span>
+        )}
+      </div>
+      <div className="min-w-0">
+        <h4 className="text-sm font-semibold text-slate-950">{model.model}</h4>
+        <p className="mt-1 text-xs leading-5 text-slate-600">{model.displaySize ?? model.displayType}</p>
+        <p className="text-xs leading-5 text-slate-600">
+          {model.bluetooth === "Optional" ? "BLE optional" : "No BLE"} · {getSoundLabel(model.sound)}
         </p>
+        <div className="flex flex-wrap gap-x-4">
+          <Link
+            href={getPulseOximeterDetailHref(model.model)}
+            aria-label={`View details for ${model.model}`}
+            className="inline-flex min-h-11 items-center text-sm font-semibold text-brand-800 underline underline-offset-4"
+          >
+            View Details
+          </Link>
+          <Link
+            href={getPulseOximeterInquiryHref(model.model)}
+            aria-label={`Inquire About ${model.model}`}
+            className="inline-flex min-h-11 items-center text-sm font-semibold text-brand-700 underline underline-offset-4"
+          >
+            Inquire
+          </Link>
+        </div>
       </div>
-
-      <div className="grid gap-2 grid-cols-2">
-        {options.map((option) => {
-          const isSelected = option.value === selectedValue;
-
-          return (
-            <button
-              key={option.value}
-              type="button"
-              aria-pressed={isSelected}
-              onClick={() => onSelect(option.value)}
-              className={`rounded-xl border px-2.5 py-2 text-center transition ${
-                isSelected
-                  ? "border-brand-500 bg-brand-50 text-brand-800 shadow-sm"
-                  : "border-slate-200 bg-white text-slate-700 hover:border-brand-200 hover:bg-brand-50/60"
-              }`}
-            >
-              <span className="block text-xs font-semibold">{option.label}</span>
-            </button>
-          );
-        })}
-      </div>
-    </section>
+    </article>
   );
 }
 
-export function PulseOximeterSelector({ embedded = false }: { embedded?: boolean }) {
+export function PulseOximeterSelector({ specifications }: { specifications: ReactNode }) {
+  const specificationDialog = useRef<HTMLDialogElement>(null);
   const [filters, setFilters] = useState<SelectorFilters>({
     appearanceSeries: "",
     displayType: "",
     bluetooth: "",
     sound: "",
-    targetUser: "",
+    targetUser: "Adult",
   });
 
-  useEffect(() => {
-    const appearanceInputs = Array.from(
-      document.querySelectorAll<HTMLInputElement>(
-        'input[name="pulse-oximeter-series"]',
-      ),
-    );
-    const appearanceLabels = Array.from(
-      document.querySelectorAll<HTMLLabelElement>(
-        ".series-card-grid label[for^='series-']",
-      ),
-    );
-
-    const syncAppearance = () => {
-      const selectedAppearance =
-        appearanceInputs.find((input) => input.checked)?.value ?? "";
-
-      setFilters((current) =>
-        current.appearanceSeries === selectedAppearance
-          ? current
-          : { ...current, appearanceSeries: selectedAppearance },
-      );
-    };
-
-    const toggleAppearance = (event: MouseEvent) => {
-      const label = event.currentTarget as HTMLLabelElement;
-      const input = document.getElementById(label.htmlFor) as HTMLInputElement | null;
-
-      if (input?.checked) {
-        event.preventDefault();
-        input.checked = false;
-        input.dispatchEvent(new Event("change", { bubbles: true }));
-      }
-    };
-
-    appearanceInputs.forEach((input) =>
-      input.addEventListener("change", syncAppearance),
-    );
-    appearanceLabels.forEach((label) =>
-      label.addEventListener("click", toggleAppearance),
-    );
-    syncAppearance();
-
-    return () => {
-      appearanceInputs.forEach((input) =>
-        input.removeEventListener("change", syncAppearance),
-      );
-      appearanceLabels.forEach((label) =>
-        label.removeEventListener("click", toggleAppearance),
-      );
-    };
-  }, []);
-
   const recommendedModels = useMemo(() => {
-    if (pulseOximeterSelectorRules.length === 0) {
-      return [];
-    }
+    const ranking = new Map(
+      getPulseOximeterSelectorRecommendations(toSelectorInput(filters))
+        .map(({ model }, index) => [model, index]),
+    );
 
-    return getPulseOximeterSelectorRecommendations(toSelectorInput(filters))
-      .map((recommendation) => modelByCode.get(recommendation.model))
-      .filter((model): model is PulseOximeterModel => Boolean(model))
-      .slice(0, 3);
+    const matches = pulseOximeterModels.filter((model) => {
+      const displayMatches = !filters.displayType || model.displayType === filters.displayType ||
+        (model.displayType === "OLED/TFT" && ["OLED", "TFT"].includes(filters.displayType));
+      const soundMatches = !filters.sound || model.sound === filters.sound ||
+        (filters.sound === "Yes" && model.sound === "Optional");
+
+      return model.targetUser === filters.targetUser &&
+        (!filters.appearanceSeries || model.appearanceSeries === filters.appearanceSeries) &&
+        displayMatches && soundMatches &&
+        (!filters.bluetooth || model.bluetooth === filters.bluetooth);
+    }).sort((a, b) => (ranking.get(a.model) ?? ranking.size) - (ranking.get(b.model) ?? ranking.size));
+
+    return filters.appearanceSeries ? matches : matches.slice(0, 3);
   }, [filters]);
 
-  const selectorContent = (
-    <div
-      className={
-        embedded
-          ? "mt-8 border-t border-slate-200 pt-8"
-          : "site-container"
-      }
-    >
-        <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-4">
-          <OptionGroup
-              eyebrow="01 Display"
-              options={displayOptions}
-              selectedValue={filters.displayType}
-              onSelect={(value) =>
-                setFilters((current) => ({
-                  ...current,
-                  displayType: current.displayType === value ? "" : value,
-                }))
-              }
-            />
+  function toggleFilter<Key extends "appearanceSeries" | "displayType" | "bluetooth" | "sound">(
+    key: Key,
+    value: SelectorFilters[Key],
+  ) {
+    setFilters((current) => ({ ...current, [key]: current[key] === value ? "" : value }));
+  }
 
-          <OptionGroup
-              eyebrow="02 Bluetooth"
-              options={connectivityOptions}
-              selectedValue={filters.bluetooth}
-              onSelect={(value) =>
-                setFilters((current) => ({
-                  ...current,
-                  bluetooth:
-                    current.bluetooth === value
-                      ? ""
-                      : (value as SelectorFilters["bluetooth"]),
-                }))
-              }
-            />
-
-          <OptionGroup
-              eyebrow="03 Buzzer"
-              options={soundOptions}
-              selectedValue={filters.sound}
-              onSelect={(value) =>
-                setFilters((current) => ({
-                  ...current,
-                  sound:
-                    current.sound === value
-                      ? ""
-                      : (value as SelectorFilters["sound"]),
-                }))
-              }
-            />
-
-          <OptionGroup
-              eyebrow="04 User"
-              options={userOptions}
-              selectedValue={filters.targetUser}
-              onSelect={(value) =>
-                setFilters((current) => ({
-                  ...current,
-                  targetUser:
-                    current.targetUser === value
-                      ? ""
-                      : (value as SelectorFilters["targetUser"]),
-                }))
-              }
-            />
+  return (
+    <section id="pulse-oximeter-models" aria-labelledby="pulse-oximeter-models-title" className="site-section-compact scroll-mt-28 bg-slate-50">
+      <div className="site-container">
+        <div className="flex flex-wrap items-center justify-between gap-x-4">
+          <h2 id="pulse-oximeter-models-title" className="text-2xl font-semibold tracking-tight text-slate-950 md:text-3xl">
+            Pulse Oximeter Model Finder
+          </h2>
+          <button
+            type="button"
+            aria-haspopup="dialog"
+            aria-controls="fingertip-specifications"
+            onClick={() => specificationDialog.current?.showModal()}
+            className="inline-flex min-h-11 cursor-pointer items-center text-sm font-semibold text-brand-800 underline underline-offset-4"
+          >
+            Product Specifications
+          </button>
         </div>
 
-        <aside className="mt-5 overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm">
-          <div className="flex flex-wrap items-end justify-between gap-3 border-b border-slate-200 bg-brand-50 px-4 py-4 md:px-5">
-            <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.16em] text-brand-700">
-                Recommended Models
-              </p>
-              <h3 className="mt-1 text-xl font-semibold text-slate-950">
-                Best-fit models
-              </h3>
-            </div>
-            <p className="text-sm text-slate-600">Updates with your selections.</p>
-          </div>
+        <div className="mt-5 grid items-start gap-4 lg:grid-cols-[minmax(0,1fr)_20rem]">
+          <div className="min-w-0 space-y-4 rounded-2xl border border-slate-200 bg-white p-4 sm:p-5">
+            <fieldset className="min-w-0">
+              <legend className="mb-2 text-sm font-semibold text-slate-950">Intended user</legend>
+              <FilterOptions label="Intended user" options={[
+                { value: "Adult", label: "Adult", icon: "adult" },
+                { value: "Child", label: "Child", icon: "child" },
+              ]} selected={filters.targetUser} onSelect={(targetUser) =>
+                setFilters((current) => ({
+                  ...current,
+                  targetUser,
+                  appearanceSeries: current.targetUser === targetUser ? current.appearanceSeries : "",
+                }))
+              } />
+            </fieldset>
 
-          <div className="overflow-x-auto">
-            <table className="w-full min-w-[760px] table-fixed border-collapse text-left">
-              <colgroup>
-                <col className="w-[16%]" />
-                <col className="w-[14%]" />
-                <col className="w-[20%]" />
-                <col className="w-[13%]" />
-                <col className="w-[12%]" />
-                <col className="w-[12%]" />
-                <col className="w-[13%]" />
-              </colgroup>
-              <thead className="bg-slate-50 text-xs font-semibold uppercase tracking-[0.08em] text-slate-500">
-                <tr>
-                  <th scope="col" className="px-3 py-3">
-                    Available Models
-                  </th>
-                  <th scope="col" className="px-3 py-3">
-                    Appearance Series
-                  </th>
-                  <th scope="col" className="px-3 py-3">
-                    Display
-                  </th>
-                  <th scope="col" className="px-3 py-3">
-                    Bluetooth BLE
-                  </th>
-                  <th scope="col" className="px-3 py-3">
-                    Buzzer
-                  </th>
-                  <th scope="col" className="px-3 py-3">
-                    Voice
-                  </th>
-                  <th scope="col" className="px-3 py-3">
-                    Target User
-                  </th>
-                </tr>
-              </thead>
-              <tbody className="text-xs leading-5 text-slate-600">
-                {recommendedModels.map((model, index) => (
-                  <tr key={model.model} className="border-t border-slate-200">
-                    <th scope="row" className="px-3 py-3 text-sm font-semibold text-slate-950">
-                      <a href="#fingertip-portfolio" className="hover:text-brand-700">
-                        {model.model}
-                      </a>
-                      <span className="mt-1 block text-[10px] font-medium uppercase tracking-[0.1em] text-brand-700">
-                        {index === 0 ? "Best Match" : `Alternative ${index}`}
-                      </span>
-                    </th>
-                    <td className="px-3 py-3 font-semibold text-slate-900">
-                      {seriesDisplayNames[model.appearanceSeries] ?? model.appearanceSeries}
-                    </td>
-                    <td className="px-3 py-3">
-                      {model.displaySize ?? model.displayType}
-                    </td>
-                    <td className="px-3 py-3">{model.bluetooth}</td>
-                    <td className="px-3 py-3">{model.sound}</td>
-                    <td className="px-3 py-3">{model.voice}</td>
-                    <td className="px-3 py-3">{model.targetUser}</td>
-                  </tr>
+            <fieldset className="min-w-0 border-t border-slate-100 pt-3">
+              <legend className="sr-only">Appearance</legend>
+              <p className="mb-2 text-sm font-semibold text-slate-950">Appearance</p>
+              <div className="grid grid-cols-3 gap-2 sm:grid-cols-4 xl:grid-cols-7">
+                {appearanceOptions.map(({ label, value, image }) => (
+                  <button
+                    key={value}
+                    type="button"
+                    aria-label={value}
+                    aria-pressed={filters.appearanceSeries === value}
+                    onClick={() => toggleFilter("appearanceSeries", value)}
+                    className={`min-w-0 rounded-lg border p-1.5 text-center transition ${optionStyle(filters.appearanceSeries === value)}`}
+                  >
+                    <span className="relative block aspect-[5/4] rounded bg-white">
+                      <Image src={image} alt="" fill sizes="104px" className="object-contain p-1" />
+                    </span>
+                    <span className="mt-1 block text-xs font-semibold leading-4">{label}</span>
+                  </button>
                 ))}
-              </tbody>
-            </table>
-          </div>
-        </aside>
-    </div>
-  );
+              </div>
+            </fieldset>
 
-  return embedded ? (
-    selectorContent
-  ) : (
-    <section className="site-section-compact bg-slate-50">
-      {selectorContent}
+            <div className="flex flex-wrap gap-x-8 gap-y-4 border-t border-slate-100 pt-3">
+              <fieldset className="min-w-0">
+                <legend className="mb-2 text-sm font-semibold text-slate-950">Display</legend>
+                <FilterOptions label="Display" options={[
+                  { label: "LED", value: "LED", icon: "display" },
+                  { label: "OLED", value: "OLED", icon: "display" },
+                  { label: "TFT", value: "TFT", icon: "display" },
+                ]} selected={filters.displayType} onSelect={(value) => toggleFilter("displayType", value)} />
+              </fieldset>
+
+              <fieldset className="min-w-0">
+                <legend className="mb-2 text-sm font-semibold text-slate-950">Options</legend>
+                <div className="flex flex-wrap gap-2">
+                  <FilterOptions label="Bluetooth" options={[
+                    { label: "BLE", value: "Optional", icon: "bluetooth" },
+                    { label: "No BLE", value: "No" },
+                  ]} selected={filters.bluetooth} onSelect={(value) => toggleFilter("bluetooth", value)} />
+                  <FilterOptions label="Sound" options={[
+                    { label: "Sound", value: "Yes", icon: "sound" },
+                    { label: "No sound", value: "No" },
+                  ]} selected={filters.sound} onSelect={(value) => toggleFilter("sound", value)} />
+                </div>
+              </fieldset>
+            </div>
+          </div>
+
+          <aside className="min-w-0 space-y-2" aria-label="Matching models">
+            <h3 className="text-base font-semibold text-slate-950">Matching models</h3>
+            <span className="sr-only" role="status">
+              {recommendedModels.length} matching models shown
+            </span>
+            {recommendedModels.length > 0 ? recommendedModels.map((model) => (
+              <RecommendedModelCard key={model.model} model={model} />
+            )) : (
+              <p className="rounded-xl border border-slate-200 bg-white p-4 text-sm text-slate-600">
+                No model matches this combination. Deselect an option to see more models.
+              </p>
+            )}
+          </aside>
+        </div>
+        <PulseOximeterComparison />
+
+        <dialog
+          id="fingertip-specifications"
+          ref={specificationDialog}
+          aria-labelledby="fingertip-specification-title"
+          className="m-auto max-h-[80dvh] w-[calc(100%-2rem)] max-w-2xl overflow-y-auto rounded-xl border border-slate-200 bg-white text-slate-950 shadow-xl backdrop:bg-slate-950/50"
+        >
+          <div className="sticky top-0 flex items-center justify-between gap-4 bg-brand-500 px-4 py-2 sm:px-5">
+            <h3 id="fingertip-specification-title" className="text-base font-semibold">
+              Fingertip Pulse Oximeter Specifications
+            </h3>
+            <form method="dialog">
+              <button type="submit" className="min-h-11 cursor-pointer rounded-lg px-2 text-sm font-semibold hover:bg-white/25 focus-visible:outline-2 focus-visible:outline-offset-1">
+                Close
+              </button>
+            </form>
+          </div>
+          {specifications}
+        </dialog>
+      </div>
     </section>
   );
 }

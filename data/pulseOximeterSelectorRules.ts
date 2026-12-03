@@ -101,7 +101,7 @@ export const pulseOximeterSelectorRules: PulseOximeterSelectorRule[] = [
     filters: {
       displayType: "LED",
     },
-    recommendedModels: ["YM101", "YM111", "YM102", "YM103", "YM104", "YM112"],
+    recommendedModels: ["YM101", "YM111", "YM103", "YM104", "YM112"],
     priority: 5,
     reason: "Models with LED display configuration.",
   },
@@ -119,7 +119,6 @@ export const pulseOximeterSelectorRules: PulseOximeterSelectorRule[] = [
     },
     recommendedModels: [
       "YM101",
-      "YM102",
       "YM103",
       "YM104",
       "YM111",
@@ -165,7 +164,6 @@ export const pulseOximeterSelectorRules: PulseOximeterSelectorRule[] = [
     },
     recommendedModels: [
       "YM101",
-      "YM102",
       "YM103",
       "YM104",
       "YM111",

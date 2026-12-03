@@ -1,732 +1,172 @@
 import type { Metadata } from "next";
-import type { ReactNode } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { ProductPageHero } from "@/components/products/ProductPageHero";
+import { ProductSpecifications } from "@/components/products/ProductSpecifications";
+import { bloodPressureMonitorModels } from "@/data/bloodPressureMonitorModels";
+import { getProductInquiryHref } from "@/data/productInquiries";
+
+const canonical = "https://www.yimilife.com/products/blood-pressure-monitor";
+const title = "Blood Pressure Monitor Manufacturer | YimiLife OEM/ODM";
+const description = "Compare YimiLife upper-arm blood pressure monitors YP7101, YP7201 and YP7202, review shared specifications and discuss private-label orders.";
 
 export const metadata: Metadata = {
-  title:
-    "Blood Pressure Monitor Manufacturer | YimiLife OEM/ODM",
-  description:
-    "YimiLife is a blood pressure monitor manufacturer supporting overseas brands with upper-arm BP monitor models YP7101, YP7201 and YP7202, cuff configuration, private-label packaging and OEM/ODM project support.",
-  alternates: {
-    canonical: "https://www.yimilife.com/products/blood-pressure-monitor",
-  },
-  openGraph: {
-    title:
-      "Blood Pressure Monitor Manufacturer | YimiLife OEM/ODM",
-    description:
-      "YimiLife supports overseas brands with upper-arm BP monitor models YP7101, YP7201 and YP7202, cuff configuration, private-label packaging and OEM/ODM project support.",
-    url: "https://www.yimilife.com/products/blood-pressure-monitor",
-    siteName: "YimiLife",
-    type: "website",
-  },
-};
-
-const YIMI_STANDARD_BLUE = "#08A8AE";
-
-type IconProps = {
-  className?: string;
-};
-
-const ArrowIcon = ({ className = "h-4 w-4" }: IconProps) => (
-  <svg
-    viewBox="0 0 24 24"
-    fill="none"
-    stroke="currentColor"
-    strokeLinecap="round"
-    strokeLinejoin="round"
-    strokeWidth="2.2"
-    className={className}
-    aria-hidden="true"
-  >
-    <path d="M5 12h14" />
-    <path d="m12 5 7 7-7 7" />
-  </svg>
-);
-
-const PressureIcon = ({ className = "h-6 w-6" }: IconProps) => (
-  <svg
-    viewBox="0 0 24 24"
-    fill="none"
-    stroke="currentColor"
-    strokeLinecap="round"
-    strokeLinejoin="round"
-    strokeWidth="2"
-    className={className}
-    aria-hidden="true"
-  >
-    <path d="M12 21a8 8 0 1 0 0-16 8 8 0 0 0 0 16Z" />
-    <path d="M12 13.5 16 9" />
-    <path d="M8 17h8" />
-    <path d="M12 5V3" />
-  </svg>
-);
-
-const PlatformIcon = ({ className = "h-6 w-6" }: IconProps) => (
-  <svg
-    viewBox="0 0 24 24"
-    fill="none"
-    stroke="currentColor"
-    strokeLinecap="round"
-    strokeLinejoin="round"
-    strokeWidth="2"
-    className={className}
-    aria-hidden="true"
-  >
-    <path d="m12 3 9 5-9 5-9-5 9-5Z" />
-    <path d="m3 13 9 5 9-5" />
-    <path d="M7 17v3h10v-3" />
-  </svg>
-);
-
-const ShieldIcon = ({ className = "h-5 w-5" }: IconProps) => (
-  <svg
-    viewBox="0 0 24 24"
-    fill="none"
-    stroke="currentColor"
-    strokeLinecap="round"
-    strokeLinejoin="round"
-    strokeWidth="2"
-    className={className}
-    aria-hidden="true"
-  >
-    <path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.68 0C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.1 6.2-2.6a1.2 1.2 0 0 1 1.6 0C14.5 3.9 17 5 19 5a1 1 0 0 1 1 1v7Z" />
-    <path d="m9 12 2 2 4-4" />
-  </svg>
-);
-
-const Badge = ({
-  children,
-  tone = "cyan",
-}: {
-  children: ReactNode;
-  tone?: "cyan" | "slate" | "emerald";
-}) => {
-  const toneClass = {
-    cyan: "border-cyan-100 bg-cyan-50 text-cyan-700",
-    slate: "border-slate-200 bg-slate-50 text-slate-700",
-    emerald: "border-emerald-100 bg-emerald-50 text-emerald-700",
-  }[tone];
-
-  return (
-    <span
-      className={`inline-flex items-center rounded-full border px-3.5 py-1.5 text-xs font-semibold uppercase tracking-[0.16em] ${toneClass}`}
-    >
-      {children}
-    </span>
-  );
-};
-
-type SpecRow = {
-  label: string;
-  value: string;
-};
-
-type SpecRowTone = {
-  category: string;
-  rowClass: string;
-  accentClass: string;
-  labelClass: string;
-  chipClass: string;
-};
-
-const getSpecRowTone = (label: string): SpecRowTone => {
-  const normalized = label.toLowerCase();
-
-  if (["model", "product type"].some((key) => normalized.includes(key))) {
-    return {
-      category: "Identity",
-      rowClass: "bg-slate-50/90 hover:bg-slate-100/90",
-      accentClass: "border-l-slate-400",
-      labelClass: "text-slate-900",
-      chipClass: "border-slate-200 bg-white text-slate-600",
-    };
-  }
-
-  if (
-    ["measurement", "range", "accuracy", "cuff", "memory"].some((key) =>
-      normalized.includes(key),
-    )
-  ) {
-    return {
-      category: "Performance",
-      rowClass: "bg-cyan-50/70 hover:bg-cyan-100/70",
-      accentClass: "border-l-cyan-500",
-      labelClass: "text-cyan-900",
-      chipClass: "border-cyan-200 bg-white text-cyan-700",
-    };
-  }
-
-  if (
-    ["display", "power", "connectivity", "bluetooth", "data", "app", "auto power"].some((key) =>
-      normalized.includes(key),
-    )
-  ) {
-    return {
-      category: "Configuration",
-      rowClass: "bg-blue-50/70 hover:bg-blue-100/70",
-      accentClass: "border-l-blue-500",
-      labelClass: "text-blue-900",
-      chipClass: "border-blue-200 bg-white text-blue-700",
-    };
-  }
-
-  if (
-    ["oem", "moq", "lead time", "certification"].some((key) =>
-      normalized.includes(key),
-    )
-  ) {
-    return {
-      category: "Project",
-      rowClass: "bg-emerald-50/70 hover:bg-emerald-100/70",
-      accentClass: "border-l-emerald-500",
-      labelClass: "text-emerald-900",
-      chipClass: "border-emerald-200 bg-white text-emerald-700",
-    };
-  }
-
-  return {
-    category: "General",
-    rowClass: "bg-white hover:bg-slate-50",
-    accentClass: "border-l-slate-300",
-    labelClass: "text-slate-900",
-    chipClass: "border-slate-200 bg-white text-slate-600",
-  };
-};
-
-const SpecDetailModal = ({
-  id,
   title,
-  summary,
-  rows,
-}: {
-  id: string;
-  title: string;
-  summary: string;
-  rows: SpecRow[];
-}) => (
-  <div
-    id={id}
-    className="fixed inset-0 z-[80] hidden items-center justify-center overflow-y-auto bg-slate-900/45 p-3 backdrop-blur-sm target:flex sm:p-4"
-    aria-labelledby={`${id}-title`}
-    role="dialog"
-    aria-modal="true"
-  >
-    <a
-      href="#bp-platforms"
-      className="absolute inset-0 cursor-default"
-      aria-label="Close specification detail"
-    />
+  description,
+  alternates: { canonical },
+  openGraph: { title, description, url: canonical, siteName: "YimiLife", type: "website" },
+};
 
-    <div className="relative z-10 flex max-h-[calc(100dvh-1.5rem)] w-full max-w-3xl flex-col overflow-hidden rounded-[1.5rem] border border-slate-200 bg-white shadow-[0_24px_80px_-44px_rgba(15,23,42,0.6)] sm:rounded-[1.75rem]">
-      <div className="h-1 bg-gradient-to-r from-cyan-400 via-blue-400 to-emerald-400" />
+const specifications = [
+  {
+    title: "Measurement & Cuff",
+    rows: [
+      ["Models", "YP7101, YP7201, YP7202"],
+      ["Measurement method", "Oscillometric"],
+      ["Measurements", "Systolic and diastolic blood pressure, pulse rate"],
+      ["Pressure range", "0–290 mmHg (0–38.7 kPa)"],
+      ["Pressure accuracy", "±3 mmHg (±0.4 kPa)"],
+      ["Pressure resolution", "1 mmHg (0.1 kPa)"],
+      ["Pulse rate range", "40–199 bpm"],
+      ["Pulse rate accuracy", "±5%"],
+      ["Pulse rate resolution", "1 bpm"],
+      ["Cuff pressure range", "0–290 mmHg (0–38.7 kPa)"],
+      ["Cuff sizes", "22–32 cm or 22–36 cm arm circumference"],
+      ["Display", "Digital"],
+      ["Memory", "2 users, 120 records per user"],
+    ],
+  },
+  {
+    title: "Power & Dimensions",
+    rows: [
+      ["Battery", "18650 lithium battery, 3.7 V DC, 1,200 mAh"],
+      ["Charging input", "USB-C, 5 V DC, 1 A"],
+      ["Operating time", "At least 15 days under normal use after a full charge"],
+      ["Charging time", "Approx. 7 hours maximum"],
+      ["Dimensions", "Approx. 138 × 102 × 61.5 mm"],
+      ["Weight", "Approx. 340 g without cuff"],
+      ["Software version", "V1.0"],
+    ],
+  },
+  {
+    title: "Safety & Environment",
+    rows: [
+      ["Electrical safety", "Internally powered equipment. Type BF applied part, without defibrillation protection."],
+      ["Ingress protection", "IP22"],
+      ["Operating mode", "Continuous operation"],
+      ["Operating environment", "5–40 °C, 15–85% RH (non-condensing), 70–106 kPa"],
+      ["Transport and storage", "−20–55 °C, 15–90% RH (non-condensing), 70–106 kPa"],
+    ],
+  },
+] as const;
 
-      <div className="flex flex-none items-center justify-between gap-3 border-b border-slate-200 bg-white px-4 py-3 sm:px-5">
-        <h3
-          id={`${id}-title`}
-          className="text-base font-semibold tracking-tight text-slate-950 sm:text-lg"
-        >
-          Blood Pressure Monitor Specification
-          <span className="sr-only">: {title}. {summary}</span>
-        </h3>
-        <a
-          href="#bp-platforms"
-          className="flex h-9 w-9 flex-none items-center justify-center rounded-full border border-slate-200 bg-slate-50 text-xl leading-none text-slate-500 transition hover:border-cyan-300 hover:bg-cyan-50 hover:text-cyan-800"
-          aria-label="Close specification detail"
-        >
-          ×
-        </a>
-      </div>
-
-      <div className="overflow-y-auto bg-slate-50/80 p-3 sm:p-4">
-        <div className="overflow-x-auto">
-          <div className="min-w-[360px] overflow-hidden rounded-[1.1rem] border border-slate-200 bg-white shadow-sm sm:rounded-[1.25rem]">
-            <div
-              className="grid border-b border-slate-200 px-3 py-3 text-[10px] font-semibold uppercase tracking-[0.14em] text-white sm:px-5 sm:text-[11px] sm:tracking-[0.16em]"
-              style={{
-                backgroundColor: YIMI_STANDARD_BLUE,
-                gridTemplateColumns: "40% 60%",
-              }}
-            >
-              <div>Item</div>
-              <div>Specification</div>
-            </div>
-
-            <dl className="divide-y divide-slate-200">
-              {rows.map((row) => {
-                const tone = getSpecRowTone(row.label);
-                return (
-                  <div
-                    key={row.label}
-                    className={`grid gap-2 border-l-[3px] px-3 py-3 text-sm transition sm:gap-3 sm:px-5 ${tone.accentClass} ${tone.rowClass}`}
-                    style={{ gridTemplateColumns: "40% 60%" }}
-                  >
-                    <dt
-                      className={`pr-1 text-[10px] font-semibold uppercase leading-5 tracking-[0.06em] sm:pr-2 sm:text-[13px] sm:tracking-[0.06em] ${tone.labelClass}`}
-                    >
-                      {row.label}
-                    </dt>
-                    <dd className="break-words text-[11px] leading-5 text-slate-700 sm:text-[13px] sm:leading-6">
-                      {row.value}
-                    </dd>
-                  </div>
-                );
-              })}
-            </dl>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-);
-
-const bpSpecRows = (model: string): SpecRow[] => [
-  { label: "Model", value: model },
-  { label: "Product Type", value: "Upper-arm Electronic Blood Pressure Monitor" },
-  { label: "Display Method", value: "Digital display" },
-  { label: "Measurement Method", value: "Oscillometric method" },
-  { label: "Measurement", value: "Systolic / diastolic blood pressure, pulse rate" },
-  { label: "Memory", value: "2 users, 120 records each" },
-  { label: "Software Version", value: "V1.0" },
-  { label: "Pressure Range", value: "0~290 mmHg (0~38.7 kPa)" },
-  { label: "Pressure Accuracy", value: "+/-3 mmHg (+/-0.4 kPa)" },
-  { label: "Pressure Resolution", value: "1 mmHg (0.1 kPa)" },
-  { label: "Pulse Rate Range", value: "40~199 bpm" },
-  { label: "Pulse Rate Accuracy", value: "+/-5%" },
-  { label: "Pulse Rate Resolution", value: "1 bpm" },
-  { label: "Battery Type", value: "Lithium battery, 18650" },
-  { label: "Rated Voltage", value: "DC 3.7V" },
-  { label: "Battery Capacity", value: "1200mAh" },
-  { label: "Type-C Input", value: "DC 5V, 1A" },
-  { label: "Operating Time", value: "Not less than 15 days under normal use and full charge" },
-  { label: "Charging Time", value: "Maximum approx. 7h" },
-  { label: "Host Dimensions", value: "Approx. 138 x 102 x 61.5 mm" },
-  { label: "Weight", value: "Approx. 340g without cuff" },
-  { label: "Cuff Pressure Rated Range", value: "0~290 mmHg (0~38.7 kPa)" },
-  { label: "Applicable Cuff Size", value: "Arm circumference 22~32 cm; arm circumference 22~36 cm" },
-  { label: "Electrical Safety Type", value: "Internally powered equipment" },
-  { label: "Applied Part", value: "Type BF applied part, no defibrillation protection" },
-  { label: "Protection Level", value: "IP22" },
-  { label: "Operating Mode", value: "Continuous operation" },
-  { label: "Operating Environment", value: "5~40 degrees C, RH 15%~85%, 70kPa~106kPa" },
-  { label: "Storage Environment", value: "-20~55 degrees C, RH 15%~90%, 70kPa~106kPa" },
-  { label: "OEM Options", value: "Logo / color / packaging / IFU / cuff labeling" },
-  { label: "MOQ", value: "Confirmed by selected model and project scope." },
-  {
-    label: "Lead Time",
-    value:
-      "Confirmed after product configuration, order quantity and project requirements are reviewed.",
-  },
-  {
-    label: "Certification",
-    value:
-      "Certification documentation is reviewed by selected model and target market.",
-  },
-];
-
-const platformOptions = [
-  {
-    title: "YP7101 Upper-Arm BP Monitor",
-    eyebrow: "Confirmed upper-arm model",
-    description:
-      "Upper-arm electronic blood pressure monitor model listed in the current product parameter source for private-label and OEM/ODM evaluation.",
-    icon: PressureIcon,
-    tags: ["Oscillometric method", "2 x 120 memory", "IP22"],
-    bestFor:
-      "Buyers who need a source-confirmed upper-arm BP monitor model with clear user interface and private-label readiness.",
-    specId: "spec-yp7101-upper-arm-bp",
-    specSummary:
-      "Confirmed upper-arm blood pressure monitor specification reference for YP7101.",
-    specRows: bpSpecRows("YP7101"),
-  },
-  {
-    title: "YP7201 Upper-Arm BP Monitor",
-    eyebrow: "Confirmed upper-arm model",
-    description:
-      "Upper-arm electronic blood pressure monitor model sharing the confirmed pressure, pulse rate, cuff, battery and protection parameters in the current source.",
-    icon: PlatformIcon,
-    tags: ["0~290 mmHg", "1200mAh lithium battery", "Type-C input"],
-    bestFor:
-      "Brand and distributor teams comparing confirmed BP monitor models before quotation and packaging discussion.",
-    specId: "spec-yp7201-upper-arm-bp",
-    specSummary:
-      "Confirmed upper-arm blood pressure monitor specification reference for YP7201.",
-    specRows: bpSpecRows("YP7201"),
-  },
-  {
-    title: "YP7202 Upper-Arm BP Monitor",
-    eyebrow: "Confirmed upper-arm model",
-    description:
-      "Upper-arm electronic blood pressure monitor model for projects that need source-confirmed public specifications before model and market review.",
-    icon: PressureIcon,
-    tags: ["22~32 / 22~36 cm cuffs", "+/-3 mmHg", "40~199 bpm"],
-    bestFor:
-      "Procurement teams that need confirmed BP parameters, cuff ranges and project-level certification document review.",
-    specId: "spec-yp7202-upper-arm-bp",
-    specSummary:
-      "Confirmed upper-arm blood pressure monitor specification reference for YP7202.",
-    specRows: bpSpecRows("YP7202"),
-  },
-];
-
-const configurationOptions = [
-  "Brand logo and product color direction",
-  "Retail box, inner tray and shipping carton coordination",
-  "Cuff size, cuff labeling and cuff packaging discussion",
-  "Display layout, button language and UI label review",
-  "Model-specific data workflow reviewed by project",
-  "IFU, label and project documentation support",
-];
-
-const faqs = [
-  {
-    question: "Can YimiLife support a private label blood pressure monitor project?",
-    answer:
-      "Yes. YimiLife can support private label blood pressure monitor projects with logo, color direction, retail packaging, label coordination, IFU discussion and selected product configuration details.",
-  },
-  {
-    question: "Can Bluetooth blood pressure monitor data output be discussed for app workflows?",
-    answer:
-      "Yes. Bluetooth or app data requirements are not listed as confirmed public specifications in the current source and should be reviewed separately by selected model and project scope.",
-  },
-  {
-    question: "What customization options are available for OEM blood pressure monitors?",
-    answer:
-      "OEM blood pressure monitor customization can include logo, color direction, packaging, IFU, cuff size direction, cuff labeling and selected UI discussions by project scope.",
-  },
-  {
-    question: "Can we start from an existing BP monitor platform?",
-    answer:
-      "Yes. Many private-label BP monitor projects start from existing upper-arm BP platforms, then adapt branding, packaging, cuff details, UI labels or selected functions based on project scope.",
-  },
-  {
-    question: "What should we prepare before requesting BP monitor specs?",
-    answer:
-      "Useful inputs include target market, expected quantity, selected model direction, cuff requirements, branding scope, packaging needs, documentation expectations and project timeline.",
-  },
-];
-
-const structuredData = {
+const breadcrumbs = {
   "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "WebPage",
-      "@id": "https://www.yimilife.com/products/blood-pressure-monitor#webpage",
-      url: "https://www.yimilife.com/products/blood-pressure-monitor",
-      name: "Blood Pressure Monitor Manufacturer | YimiLife OEM/ODM",
-      description:
-        "YimiLife is a blood pressure monitor manufacturer supporting overseas brands with upper-arm BP monitor models YP7101, YP7201 and YP7202, cuff configuration, private-label packaging and OEM/ODM project support.",
-      isPartOf: {
-        "@type": "WebSite",
-        name: "YimiLife",
-        url: "https://www.yimilife.com",
-      },
-    },
-    {
-      "@type": "BreadcrumbList",
-      itemListElement: [
-        {
-          "@type": "ListItem",
-          position: 1,
-          name: "Home",
-          item: "https://www.yimilife.com",
-        },
-        {
-          "@type": "ListItem",
-          position: 2,
-          name: "Blood Pressure Monitors",
-          item: "https://www.yimilife.com/products/blood-pressure-monitor",
-        },
-      ],
-    },
-    {
-      "@type": "ItemList",
-      name: "Blood Pressure Monitor Platform Options",
-      itemListElement: platformOptions.map((option, index) => ({
-        "@type": "ListItem",
-        position: index + 1,
-        item: {
-          "@type": "MedicalDevice",
-          name: option.title,
-          manufacturer: {
-            "@type": "Organization",
-            name: "YimiLife",
-          },
-          description: option.description,
-          purpose: "Home blood pressure monitoring",
-        },
-      })),
-    },
-    {
-      "@type": "FAQPage",
-      mainEntity: faqs.map((faq) => ({
-        "@type": "Question",
-        name: faq.question,
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: faq.answer,
-        },
-      })),
-    },
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Home", item: "https://www.yimilife.com" },
+    { "@type": "ListItem", position: 2, name: "Blood Pressure Monitors", item: canonical },
   ],
 };
 
 export default function BloodPressureMonitorProductPage() {
   return (
-    <main className="bg-slate-50 text-slate-950">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
-      />
+    <main className="bg-white text-ink">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbs) }} />
+      <ProductPageHero
+        title="Upper-Arm Blood Pressure Monitors"
+        description="Three upper-arm models for private-label projects, with two cuff sizes and a shared technical specification."
+        image={{ src: "/products/blood-pressure/yp7202.webp", alt: "YimiLife YP7202 upper-arm blood pressure monitor" }}
+      >
+        <a href="#bp-platforms" className="button-primary">Compare Models</a>
+        <Link href={getProductInquiryHref("blood-pressure-monitor")} className="button-secondary">Request a Quote</Link>
+      </ProductPageHero>
 
-      <section className="mx-auto max-w-7xl px-6 pb-14 pt-10 lg:px-8 lg:pb-20 lg:pt-16">
-        <div className="grid items-center gap-10 overflow-hidden rounded-[2.5rem] bg-slate-950 p-7 text-white shadow-2xl shadow-slate-900/20 md:p-12 lg:grid-cols-[1.02fr_0.98fr] lg:p-16">
-          <div className="relative z-10 max-w-2xl">
-            <div className="flex flex-wrap items-center gap-2 text-sm font-semibold text-slate-400">
-              <Link href="/" className="hover:text-white">
-                Home
-              </Link>
-              <span>/</span>
-              <span className="text-cyan-300">Blood Pressure Monitors</span>
-            </div>
-
-            <h1 className="mt-6 text-4xl font-semibold tracking-tight text-white md:text-6xl">
-              Blood Pressure Monitor Manufacturer for OEM/ODM Projects
-            </h1>
-
-            <p className="mt-6 text-lg leading-9 text-slate-300">
-              YimiLife supports overseas brands, distributors and healthcare
-              product companies with upper-arm blood pressure monitor
-              manufacturing, OEM customization, Bluetooth configuration
-              discussion and private-label project support.
-            </p>
-
-            <p className="mt-4 text-base leading-8 text-slate-400">
-              Choose from mature BP monitor platforms and configuration paths
-              for branded home healthcare, retail distribution and connected
-              health projects.
-            </p>
-
-            <div className="mt-9 flex flex-col gap-4 sm:flex-row">
-              <Link
-                href="/contact?product=blood-pressure-monitor"
-                className="inline-flex items-center justify-center rounded-full bg-white px-6 py-3.5 text-base font-semibold text-slate-950 transition hover:bg-slate-100"
-              >
-                Request BP Monitor Specs
-                <ArrowIcon className="ml-2 h-4 w-4" />
-              </Link>
-              <Link
-                href="/contact?product=blood-pressure-monitor"
-                className="inline-flex items-center justify-center rounded-full border border-white/25 px-6 py-3.5 text-base font-semibold text-white transition hover:border-white hover:bg-white/10"
-              >
-                Discuss BP Monitor Configuration
-              </Link>
-            </div>
-          </div>
-
-          <div className="relative min-h-[350px] overflow-hidden rounded-[2rem] border border-white/10 bg-white/[0.04] p-6">
-            <div className="relative flex h-full min-h-[310px] items-center justify-center rounded-[1.5rem] border border-white/10 bg-gradient-to-br from-slate-900 via-slate-900 to-slate-800">
-              <div className="absolute inset-0 opacity-20 [background-image:radial-gradient(#67e8f9_1px,transparent_1px)] [background-size:20px_20px]" />
-              <div className="relative w-full max-w-md rounded-[2rem] border border-cyan-300/20 bg-white/10 p-5 backdrop-blur-sm">
-                <div className="overflow-hidden rounded-[1.5rem] border border-white/10 bg-white">
-                  <Image
-                    src="/homepage/blood-pressure-monitor.png"
-                    alt="YimiLife blood pressure monitor product family photo"
-                    width={900}
-                    height={675}
-                    className="aspect-[4/3] w-full object-cover"
-                    priority
-                  />
-                </div>
-                <div className="mt-4 grid grid-cols-3 gap-3">
-                  {["YP7101", "YP7201", "YP7202"].map((item) => (
-                    <div
-                      key={item}
-                      className="rounded-2xl border border-white/10 bg-white/10 p-3"
-                    >
-                      <p className="text-sm font-semibold text-white">
-                        {item}
-                      </p>
-                      <p className="mt-1 text-xs text-slate-400">
-                        BP platform
-                      </p>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </div>
-          </div>
+      <section id="bp-platforms" className="site-section-compact site-container scroll-mt-24" aria-labelledby="bp-models-title">
+        <div className="flex flex-wrap items-baseline justify-between gap-x-5 gap-y-2">
+          <h2 id="bp-models-title" className="text-3xl font-semibold tracking-tight sm:text-4xl">Compare Models</h2>
+          <a href="#bp-specification" className="inline-flex min-h-11 items-center text-sm font-semibold text-brand-800 underline underline-offset-4">
+            View Shared Specification
+          </a>
         </div>
-      </section>
-
-      <section id="bp-platforms" className="mx-auto max-w-7xl px-6 py-10 lg:px-8">
-        <div className="max-w-3xl">
-          <Badge>Product Platform Options</Badge>
-          <h2 className="mt-4 text-3xl font-semibold tracking-tight text-slate-950 md:text-5xl">
-            Choose the right BP monitor starting point
-          </h2>
-          <p className="mt-5 text-lg leading-9 text-slate-600">
-            Start with the product direction that matches your sales channel,
-            model requirements and private-label customization scope.
-          </p>
-        </div>
-
-        <div className="mt-8 grid gap-5 lg:grid-cols-3">
-          {platformOptions.map((option) => {
-            const Icon = option.icon;
-            return (
-              <article
-                key={option.title}
-                className="flex h-full flex-col rounded-[2rem] border border-slate-200 bg-white p-6 shadow-sm transition hover:border-cyan-200 hover:shadow-lg"
-              >
-                <div className="mb-5 overflow-hidden rounded-[1.5rem] border border-slate-100 bg-slate-100">
-                  <Image
-                    src="/homepage/blood-pressure-monitor.png"
-                    alt={`${option.title} product image`}
-                    width={720}
-                    height={540}
-                    className="aspect-[4/3] w-full object-cover"
-                  />
-                </div>
-                <div className="flex items-start justify-between gap-4">
-                  <div className="inline-flex rounded-2xl bg-cyan-100 p-3 text-cyan-800">
-                    <Icon />
-                  </div>
-                  <span className="rounded-full border border-slate-200 px-3 py-1 text-xs font-semibold text-slate-600">
-                    Platform
-                  </span>
-                </div>
-                <p className="mt-6 text-[11px] font-semibold uppercase tracking-[0.16em] text-cyan-700">
-                  {option.eyebrow}
-                </p>
-                <h3 className="mt-2 text-2xl font-semibold tracking-tight text-slate-950">
-                  {option.title}
-                </h3>
-                <p className="mt-3 text-sm leading-7 text-slate-600">
-                  {option.description}
-                </p>
-                <div className="mt-5 grid gap-2">
-                  {option.tags.map((tag) => (
-                    <div
-                      key={tag}
-                      className="rounded-xl border border-slate-100 bg-slate-50 px-3 py-2 text-xs font-semibold leading-5 text-slate-700"
-                    >
-                      {tag}
-                    </div>
-                  ))}
-                </div>
-                <p className="mt-auto pt-5 text-sm leading-7 text-slate-600">
-                  <span className="font-semibold text-slate-950">Best for:</span>{" "}
-                  {option.bestFor}
-                </p>
-                <a
-                  href={`#${option.specId}`}
-                  className="mt-5 inline-flex items-center justify-center rounded-full border border-cyan-200 bg-cyan-50 px-4 py-2.5 text-sm font-semibold text-cyan-800 transition hover:border-cyan-300 hover:bg-cyan-100"
-                >
-                  View Specification Detail
-                  <ArrowIcon className="ml-2 h-4 w-4" />
-                </a>
-                <SpecDetailModal
-                  id={option.specId}
-                  title={option.title}
-                  summary={option.specSummary}
-                  rows={option.specRows}
+        <ul role="list" className="mt-5 grid gap-4 sm:grid-cols-3 lg:gap-5">
+          {bloodPressureMonitorModels.map(({ model, detail, image }) => (
+            <li key={model} className="flex h-full min-w-0 overflow-hidden rounded-xl border border-line sm:flex-col">
+              <div className="relative w-28 shrink-0 bg-canvas sm:aspect-[16/10] sm:w-full">
+                <Image
+                  src={image}
+                  alt={model + " upper-arm blood pressure monitor"}
+                  fill
+                  sizes="(min-width: 1280px) 390px, (min-width: 640px) 32vw, 112px"
+                  className="object-contain mix-blend-multiply"
                 />
-              </article>
-            );
-          })}
-        </div>
-      </section>
-
-      <section className="mx-auto max-w-7xl px-6 py-10 lg:px-8">
-        <div className="grid gap-8 rounded-[2rem] border border-cyan-100 bg-cyan-50/70 p-6 shadow-sm md:p-8 lg:grid-cols-[0.92fr_1.08fr] lg:items-center">
-          <div>
-            <Badge>Common Configuration Options</Badge>
-            <h2 className="mt-4 text-3xl font-semibold tracking-tight text-slate-950 md:text-4xl">
-              Configure the platform for your brand and channel
-            </h2>
-            <p className="mt-4 text-base leading-8 text-slate-700">
-              BP monitor projects can start from existing platforms, then adapt
-              the visible product package and selected functional details for
-              the target market.
-            </p>
-          </div>
-
-          <div className="grid gap-3 sm:grid-cols-2">
-            {configurationOptions.map((item) => (
-              <div
-                key={item}
-                className="flex gap-3 rounded-2xl border border-cyan-100 bg-white p-4"
-              >
-                <div className="mt-1 flex h-6 w-6 flex-none items-center justify-center rounded-full bg-cyan-100 text-cyan-800">
-                  <ShieldIcon className="h-4 w-4" />
-                </div>
-                <p className="text-sm font-medium leading-6 text-slate-700">
-                  {item}
-                </p>
               </div>
-            ))}
-          </div>
+              <div className="flex min-w-0 flex-1 flex-col p-3 sm:p-5">
+                <h3 className="text-xl font-semibold tracking-tight">{model}</h3>
+                <p className="mt-1 text-sm leading-5 text-copy">{detail}</p>
+                <Link
+                  href={getProductInquiryHref("blood-pressure-monitor", model)}
+                  className="mt-auto inline-flex min-h-11 items-center pt-2 text-sm font-semibold text-brand-800 underline-offset-4 hover:underline"
+                >
+                  Ask About {model}
+                </Link>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section className="site-section-compact border-y border-line bg-canvas" aria-labelledby="bp-spec-title">
+        <div className="site-container grid gap-5">
+          <h2 id="bp-spec-title" className="text-3xl font-semibold tracking-tight sm:text-4xl">Specifications</h2>
+          <dl className="grid grid-cols-2 gap-4 rounded-xl border border-line bg-white p-4 sm:grid-cols-4 sm:p-5">
+            <div>
+              <dt className="text-sm text-copy">Cuff Sizes</dt>
+              <dd className="mt-1 text-sm font-semibold">22–32 or 22–36 cm</dd>
+            </div>
+            <div>
+              <dt className="text-sm text-copy">Memory</dt>
+              <dd className="mt-1 text-sm font-semibold">120 records per user</dd>
+            </div>
+            <div>
+              <dt className="text-sm text-copy">Power</dt>
+              <dd className="mt-1 text-sm font-semibold">1,200 mAh, USB-C</dd>
+            </div>
+            <div>
+              <dt className="text-sm text-copy">Protection</dt>
+              <dd className="mt-1 text-sm font-semibold">IP22</dd>
+            </div>
+          </dl>
+          <ProductSpecifications
+            id="bp-specification"
+            title="Full Specification for YP7101, YP7201 and YP7202"
+            groups={specifications}
+            aliases={["spec-yp7101-upper-arm-bp", "spec-yp7201-upper-arm-bp", "spec-yp7202-upper-arm-bp"]}
+          />
         </div>
       </section>
 
-      <section className="mx-auto max-w-7xl px-6 py-12 lg:px-8">
-        <div className="rounded-[2.5rem] border border-slate-200 bg-white p-7 shadow-sm md:p-10 lg:p-12">
-          <div className="max-w-3xl">
-            <Badge tone="slate">Quick Answers</Badge>
-            <h2 className="mt-4 text-3xl font-semibold tracking-tight text-slate-950 md:text-5xl">
-              Quick Answers for BP Monitor Buyers
-            </h2>
-            <p className="mt-5 text-lg leading-9 text-slate-600">
-              Practical answers for buyers comparing private-label BP monitor
-              models, cuff options and configuration requirements.
-            </p>
-          </div>
-
-          <div className="mt-10 grid gap-5 md:grid-cols-2">
-            {faqs.map((faq, index) => (
-              <article
-                key={faq.question}
-                className={`rounded-[1.75rem] border border-slate-100 bg-slate-50 p-6 ${
-                  index === faqs.length - 1 ? "md:col-span-2" : ""
-                }`}
-              >
-                <h3 className="text-xl font-semibold leading-8 text-slate-950">
-                  {faq.question}
-                </h3>
-                <p className="mt-4 text-base leading-8 text-slate-600">
-                  {faq.answer}
-                </p>
-              </article>
-            ))}
-          </div>
+      <section className="site-section-compact site-container grid gap-5 md:grid-cols-2" aria-label="Blood pressure monitor procurement">
+        <div className="rounded-xl border border-line p-5 sm:p-6">
+          <h2 className="text-xl font-semibold tracking-tight">Private-Label Options</h2>
+          <p className="mt-2 text-sm leading-6 text-copy">Discuss cuff size, product logo, packaging, labels and instructions for use.</p>
+        </div>
+        <div className="rounded-xl border border-line p-5 sm:p-6">
+          <h2 className="text-xl font-semibold tracking-tight">Model Documentation</h2>
+          <p className="mt-2 text-sm leading-6 text-copy">China registration covers YP7101, YP7201 and YP7202. Ask about the documentation for your target market.</p>
+          <Link
+            href="/manufacturing-quality#china-blood-pressure-documentation"
+            className="inline-flex min-h-11 items-center text-sm font-semibold text-brand-800 underline-offset-4 hover:underline"
+          >
+            View China Registration
+          </Link>
         </div>
       </section>
 
-      <section className="mx-auto max-w-7xl px-6 py-16 lg:px-8 lg:pb-24">
-        <div className="overflow-hidden rounded-[2.5rem] bg-cyan-700 p-8 text-center text-white shadow-xl shadow-cyan-900/10 md:p-14">
-          <h2 className="mx-auto max-w-3xl text-3xl font-semibold tracking-tight md:text-5xl">
-            Submit your BP monitor requirements
-          </h2>
-          <p className="mx-auto mt-5 max-w-2xl text-lg leading-9 text-cyan-50">
-            Share your target market, quantity, standard or Bluetooth direction,
-            cuff requirements, branding scope and packaging needs with YimiLife.
-          </p>
-          <div className="mt-8 flex flex-col justify-center gap-4 sm:flex-row">
-            <Link
-              href="/contact?product=blood-pressure-monitor"
-              className="inline-flex items-center justify-center rounded-full bg-white px-7 py-3.5 text-base font-semibold text-cyan-800 transition hover:bg-cyan-50"
-            >
-              Submit BP Monitor Requirements
-              <ArrowIcon className="ml-2 h-4 w-4" />
-            </Link>
-            <Link
-              href="/oem-odm"
-              className="inline-flex items-center justify-center rounded-full border border-white/40 px-7 py-3.5 text-base font-semibold text-white transition hover:border-white hover:bg-white/10"
-            >
-              View OEM/ODM Services
-            </Link>
-          </div>
+      <section className="border-t border-brand-100 bg-brand-50">
+        <div className="site-container flex flex-wrap items-center justify-between gap-4 py-7">
+          <h2 className="text-xl font-semibold tracking-tight sm:text-2xl">Discuss a Blood Pressure Monitor Order</h2>
+          <Link href={getProductInquiryHref("blood-pressure-monitor")} className="button-primary">Request a Quote</Link>
         </div>
       </section>
     </main>
