@@ -101,7 +101,7 @@ const regulatoryMilestones = [
 const productionSteps = [
   "Incoming inspection",
   "PCBA process control and assembly",
-  "Functional testing and calibration",
+  "Functional testing",
   "Batch traceability",
 ];
 
@@ -255,6 +255,13 @@ export default function AboutPage() {
                 </li>
               ))}
             </ul>
+
+            <p className="mt-3 text-sm leading-6 text-copy">
+              Pulse oximeters are{" "}
+              <Link href="/manufacturing-quality#production-calibration" className="font-semibold text-brand-800 underline underline-offset-4">
+                100% calibrated with Fluke simulator
+              </Link>.
+            </p>
 
             <div className="mt-5 border-t border-line pt-4">
               <p className="text-sm font-semibold">Registered and production address</p>
