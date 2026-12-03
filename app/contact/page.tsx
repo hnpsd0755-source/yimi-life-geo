@@ -1,3 +1,4 @@
+import { siteUrl } from "@/data/siteUrl";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { findProductInquiry } from "@/data/productInquiries";
@@ -10,13 +11,13 @@ export const metadata: Metadata = {
   description:
     "Submit medical device OEM/ODM inquiries to YimiLife for pulse oximeters, blood pressure monitors and wearable monitoring projects.",
   alternates: {
-    canonical: "https://www.yimilife.com/contact",
+    canonical: siteUrl("/contact"),
   },
   openGraph: {
     title: "Submit OEM/ODM Project Requirements | Contact YimiLife",
     description:
       "Send YimiLife an inquiry about quotes, samples, product specifications or customization.",
-    url: "https://www.yimilife.com/contact",
+    url: siteUrl("/contact"),
     siteName: "YimiLife",
     type: "website",
   },
@@ -25,11 +26,11 @@ export const metadata: Metadata = {
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "ContactPage",
-  "@id": "https://www.yimilife.com/contact#webpage",
-  url: "https://www.yimilife.com/contact",
+  "@id": siteUrl("/contact#webpage"),
+  url: siteUrl("/contact"),
   name: "Submit OEM/ODM Project Requirements",
-  isPartOf: { "@id": "https://www.yimilife.com/#website" },
-  about: { "@id": "https://www.yimilife.com/#organization" },
+  isPartOf: { "@id": siteUrl("/#website") },
+  about: { "@id": siteUrl("/#organization") },
 };
 
 export default async function ContactPage({ searchParams }: PageProps<"/contact">) {

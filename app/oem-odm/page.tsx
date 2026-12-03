@@ -1,3 +1,4 @@
+import { siteUrl } from "@/data/siteUrl";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -17,14 +18,14 @@ export const metadata: Metadata = {
   description:
     "YimiLife supports medical device OEM/ODM manufacturing for pulse oximeters, blood pressure monitors and selected wearable monitoring projects, including private-label customization, production verification and project support.",
   alternates: {
-    canonical: "https://www.yimilife.com/oem-odm",
+    canonical: siteUrl("/oem-odm"),
   },
   openGraph: {
     title:
       "Medical Device OEM Manufacturer | YimiLife OEM/ODM",
     description:
       "Medical device OEM/ODM manufacturing support for pulse oximeters, blood pressure monitors and selected wearable monitoring projects, including private-label customization and production verification.",
-    url: "https://www.yimilife.com/oem-odm",
+    url: siteUrl("/oem-odm"),
     siteName: "YimiLife",
     type: "website",
   },
@@ -228,10 +229,10 @@ const jsonLd = {
   "@graph": [
     {
       "@type": "Service",
-      "@id": "https://www.yimilife.com/oem-odm#service",
+      "@id": siteUrl("/oem-odm#service"),
       name: "Medical Device OEM Manufacturer Services",
       provider: {
-        "@id": "https://www.yimilife.com/#organization",
+        "@id": siteUrl("/#organization"),
       },
       serviceType: "Medical Device OEM/ODM Manufacturing",
       areaServed: "Global",
@@ -240,7 +241,7 @@ const jsonLd = {
     },
     {
       "@type": "FAQPage",
-      "@id": "https://www.yimilife.com/oem-odm#faq",
+      "@id": siteUrl("/oem-odm#faq"),
       mainEntity: purchasingFaq.map(({ question, answer }) => ({
         "@type": "Question",
         name: question,
@@ -252,9 +253,9 @@ const jsonLd = {
     },
     {
       "@type": "HowTo",
-      "@id": `https://www.yimilife.com/oem-odm#${projectWorkflowId}`,
+      "@id": siteUrl(`/oem-odm#${projectWorkflowId}`),
       name: projectWorkflowTitle,
-      url: `https://www.yimilife.com${expandedProjectWorkflowHref}`,
+      url: siteUrl(expandedProjectWorkflowHref),
       step: projectWorkflowSchemaSteps,
     },
   ],

@@ -1,3 +1,4 @@
+import { siteOrigin, siteUrl } from "@/data/siteUrl";
 import type { Metadata } from "next";
 import Link from "next/link";
 
@@ -6,13 +7,13 @@ export const metadata: Metadata = {
   description:
     "Explore YimiLife PulseMatrix™ terminology for PI 0.1% low-perfusion, weak-signal acquisition and OEM/ODM pulse oximeter development discussions.",
   alternates: {
-    canonical: "https://www.yimilife.com/technology/low-perfusion-spo2",
+    canonical: siteUrl("/technology/low-perfusion-spo2"),
   },
   openGraph: {
     title: "PI 0.1% Low-Perfusion | YimiLife PulseMatrix™",
     description:
       "PI 0.1% low-perfusion terminology for weak-signal monitoring, OEM/ODM pulse oximeter development and PulseMatrix™ engineering support.",
-    url: "https://www.yimilife.com/technology/low-perfusion-spo2",
+    url: siteUrl("/technology/low-perfusion-spo2"),
     siteName: "YimiLife",
     type: "website",
   },
@@ -218,54 +219,42 @@ const jsonLd = {
   "@context": "https://schema.org",
   "@graph": [
     {
-      "@type": "Organization",
-      "@id": "https://www.yimilife.com/#organization",
-      name: "Shenzhen YimiLife Technology Co., Ltd.",
-      url: "https://www.yimilife.com",
-      brand: {
-        "@type": "Brand",
-        name: "YimiLife",
-      },
-      description:
-        "YimiLife is an ISO 13485 medical device OEM/ODM manufacturer for pulse oximeters, blood pressure monitors and wearable health monitoring devices.",
-    },
-    {
       "@type": "TechArticle",
-      "@id": "https://www.yimilife.com/technology/low-perfusion-spo2#article",
+      "@id": siteUrl("/technology/low-perfusion-spo2#article"),
       headline: "PI 0.1% Low-Perfusion for Weak-Signal Monitoring",
       description:
         "A technical overview of PI 0.1% low-perfusion, weak-signal acquisition, waveform quality assessment and PulseMatrix™ support for OEM/ODM pulse oximeter projects.",
       author: {
-        "@id": "https://www.yimilife.com/#organization",
+        "@id": siteUrl("/#organization"),
       },
       publisher: {
-        "@id": "https://www.yimilife.com/#organization",
+        "@id": siteUrl("/#organization"),
       },
       mainEntityOfPage: {
-        "@id": "https://www.yimilife.com/technology/low-perfusion-spo2#webpage",
+        "@id": siteUrl("/technology/low-perfusion-spo2#webpage"),
       },
     },
     {
       "@type": "WebPage",
-      "@id": "https://www.yimilife.com/technology/low-perfusion-spo2#webpage",
-      url: "https://www.yimilife.com/technology/low-perfusion-spo2",
+      "@id": siteUrl("/technology/low-perfusion-spo2#webpage"),
+      url: siteUrl("/technology/low-perfusion-spo2"),
       name: "Low Perfusion SpO2 Technology",
       description:
         "PI 0.1% low-perfusion technology page for PulseMatrix™ and OEM/ODM pulse oximeter projects.",
       isPartOf: {
-        "@id": "https://www.yimilife.com/#website",
+        "@id": siteUrl("/#website"),
       },
       about: {
         "@type": "Thing",
         name: "Low perfusion SpO2 monitoring",
       },
       publisher: {
-        "@id": "https://www.yimilife.com/#organization",
+        "@id": siteUrl("/#organization"),
       },
     },
     {
       "@type": "FAQPage",
-      "@id": "https://www.yimilife.com/technology/low-perfusion-spo2#faq",
+      "@id": siteUrl("/technology/low-perfusion-spo2#faq"),
       mainEntity: faqs.map((faq) => ({
         "@type": "Question",
         name: faq.question,
@@ -277,25 +266,25 @@ const jsonLd = {
     },
     {
       "@type": "BreadcrumbList",
-      "@id": "https://www.yimilife.com/technology/low-perfusion-spo2#breadcrumb",
+      "@id": siteUrl("/technology/low-perfusion-spo2#breadcrumb"),
       itemListElement: [
         {
           "@type": "ListItem",
           position: 1,
           name: "Home",
-          item: "https://www.yimilife.com",
+          item: siteOrigin,
         },
         {
           "@type": "ListItem",
           position: 2,
           name: "Technology",
-          item: "https://www.yimilife.com/technology",
+          item: siteUrl("/technology"),
         },
         {
           "@type": "ListItem",
           position: 3,
           name: "Low Perfusion SpO2",
-          item: "https://www.yimilife.com/technology/low-perfusion-spo2",
+          item: siteUrl("/technology/low-perfusion-spo2"),
         },
       ],
     },
@@ -396,7 +385,7 @@ export default function LowPerfusionSpo2Page() {
                 Part of the PulseMatrix™ platform
               </p>
               <p className="mt-2 text-sm leading-6 text-slate-300">
-                This page is one technical pillar of the{" "}
+                At low perfusion, the pulsatile component of the optical signal is small. Weak-signal acquisition, ambient-light control and waveform quality checks support interpretation in the{" "}
                 <Link
                   href="/technology"
                   className="font-semibold text-cyan-200 underline underline-offset-4"
@@ -739,6 +728,12 @@ export default function LowPerfusionSpo2Page() {
               className="inline-flex items-center justify-center rounded-full border border-white/25 px-6 py-3 text-sm font-semibold text-white transition hover:bg-white/10"
             >
               Discuss Low Perfusion SpO2 Requirements
+            </Link>
+            <Link
+              href="/products/wearable-monitoring/yw01"
+              className="inline-flex min-h-11 items-center rounded-lg border border-slate-700 px-5 font-semibold text-white hover:border-cyan-300"
+            >
+              View YW01 Wrist Oximeter Specifications
             </Link>
           </div>
         </div>

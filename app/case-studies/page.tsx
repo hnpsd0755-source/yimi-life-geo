@@ -1,3 +1,4 @@
+import { siteUrl } from "@/data/siteUrl";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -11,7 +12,7 @@ export const metadata: Metadata = {
   title: `${pageTitle} | YimiLife`,
   description: pageDescription,
   alternates: {
-    canonical: "https://www.yimilife.com/case-studies",
+    canonical: siteUrl("/case-studies"),
   },
   robots: {
     index: false,
@@ -20,7 +21,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: `${pageTitle} | YimiLife`,
     description: pageDescription,
-    url: "https://www.yimilife.com/case-studies",
+    url: siteUrl("/case-studies"),
     siteName: "YimiLife",
     type: "website",
   },
@@ -62,14 +63,14 @@ const relatedCapabilities = [
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "CollectionPage",
-  "@id": "https://www.yimilife.com/case-studies#webpage",
-  url: "https://www.yimilife.com/case-studies",
+  "@id": siteUrl("/case-studies#webpage"),
+  url: siteUrl("/case-studies"),
   name: pageTitle,
   description: pageDescription,
   publisher: {
     "@type": "Organization",
     name: "Shenzhen YimiLife Technology Co., Ltd.",
-    url: "https://www.yimilife.com/",
+    url: siteUrl("/"),
   },
 };
 

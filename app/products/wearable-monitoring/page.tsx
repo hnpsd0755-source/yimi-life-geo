@@ -1,10 +1,14 @@
+import { yw01Specs } from "./specifications";
+import { siteOrigin, siteUrl } from "@/data/siteUrl";
 import type { Metadata } from "next";
 import Link from "next/link";
+import { ProcurementFaq } from "@/components/products/ProcurementFaq";
+import { ProductComparisonTable } from "@/components/products/ProductComparisonTable";
 import { ProductPageHero } from "@/components/products/ProductPageHero";
 import { ProductSpecifications } from "@/components/products/ProductSpecifications";
 import { getProductInquiryHref } from "@/data/productInquiries";
 
-const canonical = "https://www.yimilife.com/products/wearable-monitoring";
+const canonical = siteUrl("/products/wearable-monitoring");
 const title = "Wearable Monitoring Devices | YimiLife OEM/ODM";
 const description = "Explore the YW01 wrist pulse oximeter and wearable temperature patch for OEM/ODM projects. View YW01 specifications and request product information.";
 
@@ -15,63 +19,20 @@ export const metadata: Metadata = {
   openGraph: { title, description, url: canonical, siteName: "YimiLife", type: "website" },
 };
 
-const yw01Specs = [
-  {
-    title: "Measurement",
-    rows: [
-      ["Model", "YW01"],
-      ["Product type", "Wrist pulse oximeter"],
-      ["SpO₂ measurement range", "35–100%"],
-      ["SpO₂ accuracy (Aᵣₘₛ)", "±2 percentage points at 70–100%; unspecified at 35–69%"],
-      ["SpO₂ resolution", "1 percentage point"],
-      ["Pulse rate range", "30–250 bpm"],
-      ["Pulse rate accuracy", "±2 bpm"],
-      ["Pulse rate resolution", "1 bpm"],
-      ["Optical wavelengths", "Approx. 660 nm (red) and 905 nm (infrared)"],
-      ["Optical output", "Red 9–13 mW; infrared 3–7 mW"],
-    ],
-  },
-  {
-    title: "Device & Connectivity",
-    rows: [
-      ["Display", "OLED"],
-      ["Main unit weight", "21 g"],
-      ["Vibration", "Built into the main unit"],
-      ["Wireless", "Bluetooth 5.3 BLE"],
-      ["Local storage", "4 records, up to 15 hours per record"],
-      ["Mobile app requirements", "Android 6.0 or later; iOS 16.0 or later"],
-      ["Bluetooth modulation", "GFSK"],
-      ["Bluetooth frequency", "2,402–2,480 MHz"],
-      ["RF conducted power", "Up to 10 dBm"],
-      ["Transmission distance", "Up to 10 m"],
-    ],
-  },
-  {
-    title: "Power, Protection & Environment",
-    rows: [
-      ["Battery", "Rechargeable Li-ion, 3.7 V DC, 300 mAh"],
-      ["Charging input", "5 V DC, 1 A"],
-      ["Operating time", "At least 16 hours with sensor connected, 4-second recording interval, Bluetooth off and display off"],
-      ["Charging time", "2–3 hours"],
-      ["Electrical safety", "Internally powered equipment. Type BF applied part."],
-      ["Ingress protection", "IP22"],
-      ["Operating mode", "Continuous operation"],
-      ["Pollution degree", "2"],
-      ["Operating environment", "5–40 °C, 15–95% RH (non-condensing), 70–106 kPa"],
-      ["Transport and storage", "−20–60 °C, 10–95% RH (non-condensing), 50–106 kPa"],
-      ["Expected service life", "3 years"],
-    ],
-  },
-] as const;
-
 const breadcrumbs = {
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
   itemListElement: [
-    { "@type": "ListItem", position: 1, name: "Home", item: "https://www.yimilife.com" },
+    { "@type": "ListItem", position: 1, name: "Home", item: siteOrigin },
     { "@type": "ListItem", position: 2, name: "Wearable Monitoring Devices", item: canonical },
   ],
 };
+
+const purchasingFaq = [
+  { question: "What does the YW01 measure?", answer: "The YW01 uses an external finger sensor to measure SpO₂ and pulse rate. The wrist unit has an OLED display, local storage and Bluetooth 5.3 BLE." },
+  { question: "What is the difference between the YW01 and the temperature patch?", answer: "The YW01 is a wrist pulse oximeter for SpO₂ and pulse rate. The wearable temperature patch is a separate product for temperature monitoring. Request its specifications for your intended use." },
+  { question: "Can we review wearable system integration and market documents?", answer: "Share the model, intended use, data needs and destination market. Bluetooth data scope, integration deliverables and applicable model documents are reviewed for the project." },
+];
 
 export default function WearableMonitoringPage() {
   return (
@@ -107,7 +68,7 @@ export default function WearableMonitoringPage() {
               </div>
             </dl>
             <div className="mt-5 flex flex-wrap gap-3">
-              <a href="#spec-yw01-wrist-pulse-oximeter" className="button-secondary">View Specification</a>
+              <Link href="/products/wearable-monitoring/yw01" className="button-secondary">View YW01 Details</Link>
               <Link href={getProductInquiryHref("wearable-monitoring", "YW01")} className="button-primary">Ask About YW01</Link>
             </div>
           </article>
@@ -123,6 +84,16 @@ export default function WearableMonitoringPage() {
             </Link>
           </article>
         </div>
+        <div className="mt-5">
+          <ProductComparisonTable
+            title="Wearable monitoring product comparison"
+            columns={["Product", "Measurement", "Format"]}
+            rows={[
+              { key: "yw01", label: <Link href="/products/wearable-monitoring/yw01" className="text-brand-800 underline underline-offset-4">YW01</Link>, values: ["SpO₂ and pulse rate", "Wrist unit with external finger sensor"] },
+              { key: "temperature-patch", label: <a href="#temperature-patch" className="text-brand-800 underline underline-offset-4">Temperature Patch</a>, values: ["Temperature", "Wearable patch"] },
+            ]}
+          />
+        </div>
       </section>
 
       <section id="configuration" className="site-section-compact scroll-mt-24 border-y border-line bg-canvas" aria-labelledby="yw01-spec-title">
@@ -131,6 +102,23 @@ export default function WearableMonitoringPage() {
           <ProductSpecifications id="spec-yw01-wrist-pulse-oximeter" title="Full YW01 Specification" groups={yw01Specs} />
         </div>
       </section>
+
+      <section className="site-section-compact site-container" aria-labelledby="wearable-engineering-title">
+        <h2 id="wearable-engineering-title" className="text-2xl font-semibold tracking-tight">Wearable Signal &amp; Integration Design</h2>
+        <p className="mt-2 max-w-3xl text-sm leading-6 text-copy">The YW01 positions its optical sensor on the finger while the display and Bluetooth connection sit on the wrist. For integration, review sensor placement, recording needs and the data your system needs to receive.</p>
+        <div className="flex flex-wrap gap-x-5">
+          <Link href="/technology#wearable-applications" className="inline-flex min-h-11 items-center text-sm font-semibold text-brand-800 underline underline-offset-4">PulseMatrix™ and Wearable Applications</Link>
+          <Link href="/oem-odm#bluetooth-sdk" className="inline-flex min-h-11 items-center text-sm font-semibold text-brand-800 underline underline-offset-4">Software &amp; Connectivity</Link>
+        </div>
+        <p className="mt-3 text-sm font-medium text-ink">SpO₂ engineering topics</p>
+        <div className="flex flex-wrap gap-x-5 text-sm text-brand-800 underline underline-offset-4">
+          <Link href="/technology/low-perfusion-spo2" className="inline-flex min-h-11 items-center">Low Perfusion</Link>
+          <Link href="/technology/motion-artifact-rejection" className="inline-flex min-h-11 items-center">Motion Conditions</Link>
+          <Link href="/technology/skin-tone-fairness" className="inline-flex min-h-11 items-center">Diverse Skin Pigmentation</Link>
+        </div>
+      </section>
+
+      <ProcurementFaq items={purchasingFaq} />
 
       <section id="cta" className="scroll-mt-24 bg-brand-50">
         <div className="site-container flex flex-wrap items-center justify-between gap-4 py-7">

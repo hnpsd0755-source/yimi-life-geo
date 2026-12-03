@@ -179,6 +179,7 @@ export function SiteHeader() {
   const headerRef = useRef<HTMLElement>(null);
   const mobileMenuRef = useRef<HTMLDetailsElement>(null);
   const [openMenu, setOpenMenu] = useState<DesktopMenu>(null);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const closeMobileMenu = () => {
     if (mobileMenuRef.current) {
@@ -214,7 +215,8 @@ export function SiteHeader() {
       if (event.key === "Escape") {
         setOpenMenu(null);
 
-        if (mobileMenuRef.current) {
+        if (mobileMenuRef.current?.open) {
+          mobileMenuRef.current.querySelector("summary")?.focus();
           mobileMenuRef.current.open = false;
         }
       }
@@ -311,12 +313,12 @@ export function SiteHeader() {
           </Link>
         </div>
 
-        <details ref={mobileMenuRef} className="relative sm:hidden">
+        <details ref={mobileMenuRef} onToggle={(event) => setMobileMenuOpen(event.currentTarget.open)} className="relative sm:hidden">
           <summary className="site-control flex cursor-pointer list-none items-center border border-slate-200 px-4 py-2 text-sm font-semibold text-slate-800">
             Menu
           </summary>
 
-          <div className="absolute right-0 top-12 z-50 max-h-[82vh] w-[calc(100vw-3rem)] max-w-[340px] overflow-y-auto rounded-lg border border-slate-200 bg-white p-4 shadow-xl">
+          {mobileMenuOpen && <div className="absolute right-0 top-12 z-50 max-h-[82vh] w-[calc(100vw-3rem)] max-w-[340px] overflow-y-auto rounded-lg border border-slate-200 bg-white p-4 shadow-xl">
             <div className="grid gap-2">
               <MobileSection title="Products">
                 {productLinks.map((item) => (
@@ -369,7 +371,7 @@ export function SiteHeader() {
                 </MobileLink>
               </MobileSection>
             </div>
-          </div>
+          </div>}
         </details>
       </nav>
     </header>

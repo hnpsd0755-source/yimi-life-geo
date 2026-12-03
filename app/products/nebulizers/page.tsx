@@ -1,10 +1,11 @@
+import { siteUrl } from "@/data/siteUrl";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { ProductPageHero } from "@/components/products/ProductPageHero";
 import { getProductInquiryHref } from "@/data/productInquiries";
 
-const canonical = "https://www.yimilife.com/products/nebulizers";
+const canonical = siteUrl("/products/nebulizers");
 const title = "Nebulizers | YimiLife OEM/ODM Inquiries";
 const description = "Explore nebulizer products and ask YimiLife about device configuration, accessories and private-label requirements.";
 

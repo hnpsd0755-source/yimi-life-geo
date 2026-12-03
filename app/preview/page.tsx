@@ -1,3 +1,4 @@
+import { siteUrl } from "@/data/siteUrl";
 import type { Metadata } from "next";
 import Link from "next/link";
 import type { ReactNode } from "react";
@@ -10,7 +11,7 @@ export const metadata: Metadata = {
   description:
     "YimiLife is a medical device OEM/ODM manufacturing partner for overseas healthcare brands, focused on pulse oximeters, blood pressure monitors, private-label customization and production verification under an ISO 13485 quality system.",
   alternates: {
-    canonical: "https://www.yimilife.com/",
+    canonical: siteUrl("/"),
   },
   robots: {
     index: false,
@@ -21,7 +22,7 @@ export const metadata: Metadata = {
       "YimiLife Medical Device OEM/ODM Manufacturing for Overseas Healthcare Brands",
     description:
       "Pulse oximeter and blood pressure monitor OEM/ODM manufacturing, private-label customization, production verification and project support under an ISO 13485 quality system.",
-    url: "https://www.yimilife.com/",
+    url: siteUrl("/"),
     siteName: "YimiLife",
     type: "website",
   },
@@ -123,30 +124,13 @@ const jsonLd = {
   "@context": "https://schema.org",
   "@graph": [
     {
-      "@type": "Organization",
-      "@id": "https://www.yimilife.com/#organization",
-      name: "Shenzhen YimiLife Technology Co., Ltd.",
-      alternateName: "YimiLife",
-      url: "https://www.yimilife.com/",
-      brand: { "@type": "Brand", name: "YimiLife" },
-      description:
-        "YimiLife is a medical device OEM/ODM manufacturing partner focused on pulse oximeters, blood pressure monitors and selected wearable monitoring product directions.",
-    },
-    {
-      "@type": "WebSite",
-      "@id": "https://www.yimilife.com/#website",
-      url: "https://www.yimilife.com/",
-      name: "YimiLife",
-      publisher: { "@id": "https://www.yimilife.com/#organization" },
-    },
-    {
       "@type": "WebPage",
-      "@id": "https://www.yimilife.com/#webpage",
-      url: "https://www.yimilife.com/",
+      "@id": siteUrl("/#webpage"),
+      url: siteUrl("/"),
       name: "YimiLife Medical Device OEM/ODM Manufacturing",
       description:
         "Homepage for YimiLife medical device OEM/ODM manufacturing, product families, production verification, private-label support and project intake.",
-      isPartOf: { "@id": "https://www.yimilife.com/#website" },
+      isPartOf: { "@id": siteUrl("/#website") },
     },
     {
       "@type": "ItemList",
@@ -158,7 +142,7 @@ const jsonLd = {
           "@type": "Product",
           name: item.title,
           description: item.text,
-          url: `https://www.yimilife.com${item.href}`,
+          url: siteUrl(item.href),
           brand: { "@type": "Brand", name: "YimiLife" },
         },
       })),

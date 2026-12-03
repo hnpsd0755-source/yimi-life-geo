@@ -1,3 +1,4 @@
+import { siteUrl } from "@/data/siteUrl";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -12,12 +13,12 @@ export const metadata: Metadata = {
   title: pageTitle,
   description: pageDescription,
   alternates: {
-    canonical: "https://www.yimilife.com/manufacturing-quality",
+    canonical: siteUrl("/manufacturing-quality"),
   },
   openGraph: {
     title: pageTitle,
     description: pageDescription,
-    url: "https://www.yimilife.com/manufacturing-quality",
+    url: siteUrl("/manufacturing-quality"),
     siteName: "YimiLife",
     type: "website",
   },
@@ -51,6 +52,7 @@ function Badge({ children }: { children: ReactNode }) {
 
 type Workstation = {
   title: string;
+  review: string;
   deviceShape: string;
   displayShape: string;
   photo?: { src: string; alt: string };
@@ -59,16 +61,19 @@ type Workstation = {
 const workstations: Workstation[] = [
   {
     title: "Pulse Oximeter",
+    review: "Review simulated SpO₂ and pulse rate checks for the selected model.",
     deviceShape: "h-12 w-[4.5rem] -rotate-12 rounded-2xl",
     displayShape: "h-4 w-8 rounded",
   },
   {
     title: "Blood Pressure Monitor",
+    review: "Ask about cuff pressure readings and inflation and deflation checks.",
     deviceShape: "h-16 w-16 rounded-2xl",
     displayShape: "h-7 w-9 rounded",
   },
   {
     title: "Thermometer",
+    review: "Ask which temperature points and reference device apply to the product.",
     deviceShape: "h-8 w-20 -rotate-12 rounded-full",
     displayShape: "h-3 w-7 rounded-sm",
   },
@@ -88,7 +93,7 @@ function ProductionTesting() {
         100% calibrated with Fluke simulator or test device.
       </p>
       <div className="mt-5 grid gap-5 md:grid-cols-3">
-        {workstations.map(({ title, deviceShape, displayShape, photo }) => (
+        {workstations.map(({ title, review, deviceShape, displayShape, photo }) => (
           <figure key={title} className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
             <div className="relative aspect-[3/2] overflow-hidden border-b border-slate-200 bg-slate-50">
               {photo ? (
@@ -122,8 +127,9 @@ function ProductionTesting() {
                 </>
               )}
             </div>
-            <figcaption className="px-4 py-3 text-sm font-semibold text-slate-950">
-              {title}
+            <figcaption className="px-4 py-3 text-sm text-slate-950">
+              <span className="block font-semibold">{title}</span>
+              <span className="mt-1 block leading-5 text-slate-600">{review}</span>
             </figcaption>
           </figure>
         ))}

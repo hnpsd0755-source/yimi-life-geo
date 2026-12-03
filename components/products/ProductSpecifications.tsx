@@ -8,14 +8,16 @@ export function ProductSpecifications({
   title,
   groups,
   aliases = [],
+  expanded = false,
 }: {
   id: string;
   title: string;
   groups: readonly SpecGroup[];
   aliases?: readonly string[];
+  expanded?: boolean;
 }) {
   return (
-    <details className="group overflow-hidden rounded-xl border border-line bg-white open:shadow-sm">
+    <details open={expanded} className="group overflow-hidden rounded-xl border border-line bg-white open:shadow-sm">
       <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-4 bg-brand-500 px-4 py-3 text-base font-semibold text-slate-950 [&::-webkit-details-marker]:hidden sm:px-5">
         {title}
         <span aria-hidden="true" className="size-2 shrink-0 -translate-y-0.5 rotate-45 border-r border-b border-current group-open:translate-y-0.5 group-open:rotate-225" />

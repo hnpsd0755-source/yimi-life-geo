@@ -148,7 +148,6 @@ export function SiteFooter() {
             <p>© {new Date().getFullYear()} {companyProfile.legalName} All rights reserved.</p>
             <div className="flex flex-wrap gap-4">
               <Link href="/sitemap.xml" className="hover:text-white">Sitemap</Link>
-              <Link href="/robots.txt" className="hover:text-white">Robots</Link>
             </div>
           </div>
 

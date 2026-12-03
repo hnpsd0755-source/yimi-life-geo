@@ -3,15 +3,10 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
+import { fdaK240092ModelNames } from "@/data/regulatoryRecords";
 import { getPulseOximeterDetailHref, pulseOximeterModels } from "@/data/pulseOximeterModels";
 
 const documentDirectory = "/manufacturing-quality/documents";
-
-const fdaK240092ModelNames = new Set([
-  "YM101", "YM102", "YM103", "YM104", "YM201", "YM301", "YM202", "YM302",
-  "YM111", "YM112", "YM113", "YM114", "YM211", "YM212", "YM314", "YM601",
-  "YM602", "YM401", "YM402", "YM403", "YM501", "YM502", "YM503", "YM504",
-]);
 
 type DocumentDetails = {
   id: string;

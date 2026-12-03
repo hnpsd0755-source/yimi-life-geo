@@ -1,3 +1,5 @@
+import { isDemoSite, siteOrigin, siteUrl } from "@/data/siteUrl";
+import { regulatoryMilestones } from "@/data/regulatoryRecords";
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import { companyProfile } from "@/data/companyProfile";
@@ -6,7 +8,7 @@ import { SiteHeader } from "../components/site-header";
 import { SiteFooter } from "../components/site-footer";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://www.yimilife.com"),
+  metadataBase: new URL(siteOrigin),
   title: {
     default: "Medical Device OEM/ODM Manufacturer | YimiLife",
     template: "%s",
@@ -32,10 +34,10 @@ export const metadata: Metadata = {
     "PulseMatrix signal platform",
   ],
   robots: {
-    index: true,
+    index: !isDemoSite,
     follow: true,
     googleBot: {
-      index: true,
+      index: !isDemoSite,
       follow: true,
       "max-snippet": -1,
       "max-image-preview": "large",
@@ -45,7 +47,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     siteName: "YimiLife",
-    url: "https://www.yimilife.com",
+    url: siteOrigin,
     title: "Medical Device OEM/ODM Manufacturer | YimiLife",
     description:
       "ISO 13485 medical device OEM/ODM manufacturing for pulse oximeters and blood pressure monitors, with private-label customization and production verification.",
@@ -65,12 +67,12 @@ const siteJsonLd = {
   "@graph": [
     {
       "@type": "Organization",
-      "@id": "https://www.yimilife.com/#organization",
+      "@id": siteUrl("/#organization"),
       name: "YimiLife",
       legalName: companyProfile.legalName,
       foundingDate: companyProfile.foundingDate,
       email: companyProfile.email,
-      url: "https://www.yimilife.com",
+      url: siteOrigin,
       brand: {
         "@type": "Brand",
         name: "YimiLife",
@@ -81,6 +83,13 @@ const siteJsonLd = {
         "@type": "PostalAddress",
         ...companyProfile.address,
       },
+      subjectOf: regulatoryMilestones.map(({ title, scope, number, anchor }) => ({
+        "@type": "DigitalDocument",
+        name: title,
+        description: scope,
+        identifier: number,
+        url: siteUrl(`/manufacturing-quality#${anchor}`),
+      })),
       knowsAbout: [
         "Medical device OEM/ODM manufacturing",
         "Pulse oximeter manufacturing",
@@ -96,11 +105,11 @@ const siteJsonLd = {
     },
     {
       "@type": "WebSite",
-      "@id": "https://www.yimilife.com/#website",
-      url: "https://www.yimilife.com",
+      "@id": siteUrl("/#website"),
+      url: siteOrigin,
       name: "YimiLife",
       publisher: {
-        "@id": "https://www.yimilife.com/#organization",
+        "@id": siteUrl("/#organization"),
       },
       inLanguage: "en",
     },

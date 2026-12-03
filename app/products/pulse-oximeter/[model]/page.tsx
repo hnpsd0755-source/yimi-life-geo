@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
+import { ModelRegulatoryLinks } from "@/components/products/ModelRegulatoryLinks";
 import { ModelPhotoGallery } from "@/components/products/pulse-oximeter/ModelPhotoGallery";
 import { ProductSpecifications } from "@/components/products/ProductSpecifications";
 import { expandedProjectWorkflowHref } from "@/data/oemWorkflowNavigation";
@@ -96,18 +97,20 @@ export default async function PulseOximeterModelPage({ params }: ModelPageProps)
         </div>
       </section>
       <section className="site-container py-8 sm:py-10">
+        <h2 className="mb-4 text-2xl font-semibold tracking-tight">Product Specifications</h2>
         <ProductSpecifications
           id="technical-specifications"
-          title="Product Specifications"
+          title="Fingertip Specification"
           groups={[{ title: "Fingertip Specifications", rows: specificationRows }]}
+          expanded
         />
-        <div className="mt-4 flex flex-wrap gap-x-6">
-          <Link href="/manufacturing-quality#model-documentation" className="inline-flex min-h-11 items-center text-sm font-semibold text-brand-800 underline underline-offset-4">
-            View Regulatory Documents
-          </Link>
-          <Link href={expandedProjectWorkflowHref} scroll={false} className="inline-flex min-h-11 items-center text-sm font-semibold text-brand-800 underline underline-offset-4">
-            View OEM Customization Process
-          </Link>
+      </section>
+      <section className="border-y border-line bg-white" aria-labelledby="model-documents">
+        <div className="site-container py-7">
+          <h2 id="model-documents" className="text-xl font-semibold tracking-tight">Model Documentation</h2>
+          <p className="mt-2 text-sm leading-6 text-copy">Check the model, intended use and market scope in each document before planning a private-label order.</p>
+          <ModelRegulatoryLinks model={model} />
+          <Link href={expandedProjectWorkflowHref} scroll={false} className="inline-flex min-h-11 items-center text-sm font-semibold text-brand-800 underline underline-offset-4">View OEM Customization Process</Link>
         </div>
       </section>
     </main>

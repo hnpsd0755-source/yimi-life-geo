@@ -138,6 +138,7 @@ export function OemOdmProcessFlow({
   const [internalPath, setInternalPath] = useState<OemOdmProjectPath>("oem");
   const activePath = controlledPath ?? internalPath;
   const Heading = headingLevel;
+  const StepHeading = headingLevel === "h1" ? "h2" : "h3";
   const activeContent = processPaths[activePath];
 
   function selectPath(path: OemOdmProjectPath) {
@@ -237,9 +238,9 @@ export function OemOdmProcessFlow({
                         </span>
                       </div>
 
-                      <h3 className="mt-5 text-xl font-semibold leading-7 tracking-tight text-slate-950">
+                      <StepHeading className="mt-5 text-xl font-semibold leading-7 tracking-tight text-slate-950">
                         {step.title}
-                      </h3>
+                      </StepHeading>
 
                       <dl className="mt-6 grid gap-5 border-t border-slate-200 pt-5">
                         <div>

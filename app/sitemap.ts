@@ -1,7 +1,8 @@
 import type { MetadataRoute } from "next";
+import { bloodPressureMonitorModels, getBloodPressureMonitorDetailHref } from "@/data/bloodPressureMonitorModels";
 import { getPulseOximeterDetailHref, pulseOximeterModels } from "@/data/pulseOximeterModels";
 
-const baseUrl = "https://www.yimilife.com";
+import { siteUrl } from "@/data/siteUrl";
 
 type SitemapRoute = {
   path: string;
@@ -75,17 +76,25 @@ const routes: SitemapRoute[] = [
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const lastModified = new Date();
-
   return [
     ...routes.map((route) => ({
-      url: `${baseUrl}${route.path}`,
-      lastModified,
+      url: siteUrl(route.path),
       changeFrequency: route.changeFrequency,
       priority: route.priority,
     })),
     ...pulseOximeterModels.map(({ model }) => ({
-      url: `${baseUrl}${getPulseOximeterDetailHref(model)}`,
+      url: siteUrl(getPulseOximeterDetailHref(model)),
     })),
+    ...bloodPressureMonitorModels.map(({ model }) => ({
+      url: siteUrl(getBloodPressureMonitorDetailHref(model)),
+    })),
+    ...[
+      "/products",
+      "/products/wearable-monitoring/yw01",
+      "/technology/low-perfusion-spo2",
+      "/technology/motion-artifact-rejection",
+      "/technology/skin-tone-fairness",
+      "/resources",
+    ].map((path) => ({ url: siteUrl(path) })),
   ];
 }

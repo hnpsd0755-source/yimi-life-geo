@@ -1,3 +1,4 @@
+import { siteUrl } from "@/data/siteUrl";
 import type { Metadata } from "next";
 import { InsightsFeed } from "./InsightsFeed";
 
@@ -5,7 +6,7 @@ export const metadata: Metadata = {
   title: "Insights for Medical Device Buyers | YimiLife",
   description:
     "Industry trends, buying guides and product insights for medical device brands, distributors and OEM/ODM buyers.",
-  alternates: { canonical: "https://www.yimilife.com/resources" },
+  alternates: { canonical: siteUrl("/resources") },
 };
 
 export default function InsightsPage() {

@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 
-const baseUrl = "https://www.yimilife.com";
+import { siteUrl } from "@/data/siteUrl";
 
 export default function robots(): MetadataRoute.Robots {
   return {
@@ -10,7 +10,6 @@ export default function robots(): MetadataRoute.Robots {
         allow: "/",
       },
     ],
-    sitemap: `${baseUrl}/sitemap.xml`,
-    host: baseUrl,
+    sitemap: siteUrl("/sitemap.xml"),
   };
 }

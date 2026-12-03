@@ -1,3 +1,4 @@
+import { siteUrl } from "@/data/siteUrl";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -7,13 +8,13 @@ export const metadata: Metadata = {
   description:
     "Browse YimiLife medical device product families for B2B OEM/ODM projects, including fingertip pulse oximeters, handheld pulse oximeters, blood pressure monitors and wearable monitoring devices.",
   alternates: {
-    canonical: "https://www.yimilife.com/products",
+    canonical: siteUrl("/products"),
   },
   openGraph: {
     title: "Medical Device Products | YimiLife",
     description:
       "YimiLife product catalog for OEM/ODM medical device buyers reviewing product family, format and project direction.",
-    url: "https://www.yimilife.com/products",
+    url: siteUrl("/products"),
     siteName: "YimiLife",
     type: "website",
   },
@@ -73,13 +74,13 @@ const jsonLd = {
   "@graph": [
     {
       "@type": "CollectionPage",
-      "@id": "https://www.yimilife.com/products#webpage",
-      url: "https://www.yimilife.com/products",
+      "@id": siteUrl("/products#webpage"),
+      url: siteUrl("/products"),
       name: "Medical Device Products | YimiLife",
       description:
         "YimiLife product catalog for B2B medical device OEM/ODM buyers.",
       isPartOf: {
-        "@id": "https://www.yimilife.com/#website",
+        "@id": siteUrl("/#website"),
       },
     },
     {
@@ -92,7 +93,7 @@ const jsonLd = {
           "@type": "Product",
           name: item.name,
           description: `${item.family} product format for ${item.direction} projects.`,
-          url: `https://www.yimilife.com${item.href}`,
+          url: siteUrl(item.href),
           brand: {
             "@type": "Brand",
             name: "YimiLife",

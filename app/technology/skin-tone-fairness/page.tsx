@@ -1,3 +1,4 @@
+import { siteOrigin, siteUrl } from "@/data/siteUrl";
 import type { Metadata } from "next";
 import Link from "next/link";
 
@@ -6,13 +7,13 @@ export const metadata: Metadata = {
   description:
     "Learn how YimiLife’s PulseMatrix™ platform considers SpO₂ performance across diverse skin pigmentation through optical sensing, signal acquisition, algorithmic processing and defined engineering verification workflows.",
   alternates: {
-    canonical: "https://www.yimilife.com/technology/skin-tone-fairness",
+    canonical: siteUrl("/technology/skin-tone-fairness"),
   },
   openGraph: {
     title: "SpO₂ Performance Across Diverse Skin Pigmentation | YimiLife PulseMatrix™",
     description:
       "Learn how YimiLife’s PulseMatrix™ platform considers SpO₂ performance across diverse skin pigmentation through optical sensing, signal acquisition, algorithmic processing and defined engineering verification workflows.",
-    url: "https://www.yimilife.com/technology/skin-tone-fairness",
+    url: siteUrl("/technology/skin-tone-fairness"),
     siteName: "YimiLife",
     type: "website",
   },
@@ -212,57 +213,45 @@ const jsonLd = {
   "@context": "https://schema.org",
   "@graph": [
     {
-      "@type": "Organization",
-      "@id": "https://www.yimilife.com/#organization",
-      name: "Shenzhen YimiLife Technology Co., Ltd.",
-      url: "https://www.yimilife.com",
-      brand: {
-        "@type": "Brand",
-        name: "YimiLife",
-      },
-      description:
-        "YimiLife is an ISO 13485 medical device OEM/ODM manufacturer for pulse oximeters, blood pressure monitors and wearable health monitoring devices.",
-    },
-    {
       "@type": "TechArticle",
       "@id":
-        "https://www.yimilife.com/technology/skin-tone-fairness#article",
+        siteUrl("/technology/skin-tone-fairness#article"),
       headline: "SpO₂ Performance Across Diverse Skin Pigmentation",
       description:
         "A technical overview of SpO₂ performance across diverse skin pigmentation in pulse oximeter development, including optical signal response, Fitzpatrick I–VI validation planning and PulseMatrix™ support for OEM/ODM projects.",
       author: {
-        "@id": "https://www.yimilife.com/#organization",
+        "@id": siteUrl("/#organization"),
       },
       publisher: {
-        "@id": "https://www.yimilife.com/#organization",
+        "@id": siteUrl("/#organization"),
       },
       mainEntityOfPage: {
         "@id":
-          "https://www.yimilife.com/technology/skin-tone-fairness#webpage",
+          siteUrl("/technology/skin-tone-fairness#webpage"),
       },
     },
     {
       "@type": "WebPage",
       "@id":
-        "https://www.yimilife.com/technology/skin-tone-fairness#webpage",
-      url: "https://www.yimilife.com/technology/skin-tone-fairness",
+        siteUrl("/technology/skin-tone-fairness#webpage"),
+      url: siteUrl("/technology/skin-tone-fairness"),
       name: "SpO2 Performance Across Skin Pigmentation",
       description:
         "SpO₂ performance across diverse skin pigmentation technology page for PulseMatrix™ and OEM/ODM pulse oximeter development projects.",
       isPartOf: {
-        "@id": "https://www.yimilife.com/#website",
+        "@id": siteUrl("/#website"),
       },
       about: {
         "@type": "Thing",
         name: "SpO₂ performance across diverse skin pigmentation pulse oximeter",
       },
       publisher: {
-        "@id": "https://www.yimilife.com/#organization",
+        "@id": siteUrl("/#organization"),
       },
     },
     {
       "@type": "FAQPage",
-      "@id": "https://www.yimilife.com/technology/skin-tone-fairness#faq",
+      "@id": siteUrl("/technology/skin-tone-fairness#faq"),
       mainEntity: faqs.map((faq) => ({
         "@type": "Question",
         name: faq.question,
@@ -275,25 +264,25 @@ const jsonLd = {
     {
       "@type": "BreadcrumbList",
       "@id":
-        "https://www.yimilife.com/technology/skin-tone-fairness#breadcrumb",
+        siteUrl("/technology/skin-tone-fairness#breadcrumb"),
       itemListElement: [
         {
           "@type": "ListItem",
           position: 1,
           name: "Home",
-          item: "https://www.yimilife.com",
+          item: siteOrigin,
         },
         {
           "@type": "ListItem",
           position: 2,
           name: "Technology",
-          item: "https://www.yimilife.com/technology",
+          item: siteUrl("/technology"),
         },
         {
           "@type": "ListItem",
           position: 3,
           name: "SpO₂ Performance Across Diverse Skin Pigmentation",
-          item: "https://www.yimilife.com/technology/skin-tone-fairness",
+          item: siteUrl("/technology/skin-tone-fairness"),
         },
       ],
     },
@@ -390,15 +379,14 @@ export default function SkinToneFairnessPage() {
                 Part of the PulseMatrix™ platform
               </p>
               <p className="mt-2 text-sm leading-6 text-slate-300">
-                This page is one technical pillar of the{" "}
+                Skin pigmentation can influence the amount of red and infrared light reaching the detector. Emitter consistency, shielding and signal processing are design inputs for the{" "}
                 <Link
                   href="/technology"
                   className="font-semibold text-cyan-200 underline underline-offset-4"
                 >
                   PulseMatrix™ Signal Platform
                 </Link>
-                , together with PI 0.1% low-perfusion and performance under motion conditions
-                rejection.
+                .
               </p>
             </div>
           </div>
@@ -657,9 +645,7 @@ export default function SkinToneFairnessPage() {
             </p>
 
             <p>
-              This helps customers treat SpO₂ performance across diverse skin pigmentation not as a separate
-              marketing topic, but as part of a structured engineering,
-              validation and manufacturing workflow.
+              For a specific model, review the optical configuration, verification conditions and production checks together.
             </p>
           </div>
         </div>
@@ -719,6 +705,12 @@ export default function SkinToneFairnessPage() {
               className="inline-flex items-center justify-center rounded-full border border-white/25 px-6 py-3 text-sm font-semibold text-white transition hover:bg-white/10"
             >
               Request a SpO2 Pigmentation Discussion
+            </Link>
+            <Link
+              href="/products/wearable-monitoring/yw01"
+              className="inline-flex min-h-11 items-center rounded-lg border border-slate-700 px-5 font-semibold text-white hover:border-cyan-300"
+            >
+              View YW01 Wrist Oximeter Specifications
             </Link>
           </div>
         </div>

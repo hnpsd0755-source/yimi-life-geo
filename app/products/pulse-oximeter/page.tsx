@@ -23,17 +23,17 @@ const heroFamilyImages = [
 const technologyPoints = [
   {
     title: "PI 0.1% Low-Perfusion",
-    href: "/technology#low-perfusion",
+    href: "/technology/low-perfusion-spo2",
     text: "PulseMatrix™ focuses on acquiring and interpreting weak PPG signals under PI 0.1% low-perfusion conditions.",
   },
   {
     title: "Motion Conditions",
-    href: "/technology#motion-artifact",
+    href: "/technology/motion-artifact-rejection",
     text: "PulseMatrix™ uses waveform quality checks and signal filtering to help interpret PPG signals affected by movement.",
   },
   {
     title: "Diverse Skin Pigmentation",
-    href: "/technology#skin-pigmentation",
+    href: "/technology/skin-tone-fairness",
     text: "PulseMatrix™ considers differences in red and infrared light absorption in optical design and signal processing for SpO₂ performance across diverse skin pigmentation.",
   },
 ];

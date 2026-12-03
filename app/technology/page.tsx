@@ -1,3 +1,4 @@
+import { siteUrl } from "@/data/siteUrl";
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import Link from "next/link";
@@ -8,7 +9,7 @@ export const metadata: Metadata = {
   description:
     "YimiLife PulseMatrix™ Signal Platform covers PI 0.1% low-perfusion, performance under motion conditions and SpO₂ performance across diverse skin pigmentation for OEM/ODM pulse oximeter projects.",
   alternates: {
-    canonical: "https://www.yimilife.com/technology",
+    canonical: siteUrl("/technology"),
   },
 };
 
@@ -79,7 +80,7 @@ const technologyPillars = [
     eyebrow: "Pillar 01",
     title: "PI 0.1% Low-Perfusion",
     intro:
-      "A verified PulseMatrix™ capability for weak PPG signal acquisition and interpretation, configurable according to customer requirements.",
+      "Weak PPG signal acquisition and interpretation under PI 0.1% low-perfusion conditions.",
     problem:
       "When perfusion is very low, the pulse signal becomes weak and harder to separate from noise.",
     response:
@@ -100,7 +101,7 @@ const technologyPillars = [
     eyebrow: "Pillar 02",
     title: "Motion Conditions",
     intro:
-      "Motion algorithm processing for real-world measurement behavior, supported by motion/static comparison testing workflows.",
+      "Waveform quality checks and filtering help interpret PPG signals disturbed by movement.",
     problem:
       "Finger movement, loose contact or changing pressure can disturb the PPG waveform and make readings harder to interpret.",
     response:
@@ -121,11 +122,11 @@ const technologyPillars = [
     eyebrow: "Pillar 03",
     title: "SpO₂ Performance Across Diverse Skin Pigmentation",
     intro:
-      "Optical sensing and signal-processing considerations for SpO₂ performance across diverse skin pigmentation, with planned validation work as the project develops.",
+      "Optical path design and red/infrared signal interpretation affect SpO₂ measurements across diverse skin pigmentation.",
     problem:
       "Different skin pigmentation may affect how red and infrared light are absorbed and scattered, which can influence PPG signal interpretation.",
     response:
-      "PulseMatrix™ treats diverse skin pigmentation as an optical sensing and signal-processing consideration, not as a completed clinical fairness claim.",
+      "PulseMatrix™ considers tissue light absorption when selecting optical and signal-processing parameters. Review performance evidence for the specific device and configuration.",
     controls: [
       "Emitter wavelength consistency",
       "Photodiode response",
@@ -156,8 +157,9 @@ const productMapping = [
   {
     family: "YW01 Wrist Pulse Oximeter",
     relevance:
-      "Source-confirmed wrist-worn SpO2, pulse rate, Bluetooth 5.3 BLE and low-power wearable monitoring project support.",
-    href: "/products/wearable-monitoring",
+      "The external finger sensor supplies SpO₂ and pulse rate measurements to the wrist unit, which has an OLED display, local storage and Bluetooth 5.3 BLE.",
+    href: "/products/wearable-monitoring/yw01",
+    anchor: "wearable-applications",
   },
 ];
 
@@ -180,7 +182,7 @@ const faqs = [
   },
   {
     q: "What does SpO₂ performance across diverse skin pigmentation mean?",
-    a: "It means optical path design, signal normalization and validation planning take diverse skin pigmentation conditions into consideration. YimiLife treats this as an engineering and verification direction, not as a universal accuracy claim.",
+    a: "Optical path design and signal processing account for how red and infrared light interact with tissue. Ask for verification evidence specific to the device and configuration.",
   },
   {
     q: "Does PulseMatrix™ apply to all YimiLife pulse oximeter models?",
@@ -193,8 +195,8 @@ const jsonLd = [
     "@context": "https://schema.org",
     "@type": "WebPage",
     name: "PulseMatrix™ Signal Platform",
-    url: "https://www.yimilife.com/technology",
-    image: "https://www.yimilife.com/homepage/pulseMatrix-s.jpg",
+    url: siteUrl("/technology"),
+    image: siteUrl("/homepage/pulseMatrix-s.jpg"),
     description:
       "YimiLife PulseMatrix™ Signal Platform covers PI 0.1% low-perfusion, performance under motion conditions and SpO₂ performance across diverse skin pigmentation for OEM/ODM pulse oximeter workflows.",
     publisher: {
@@ -210,13 +212,13 @@ const jsonLd = [
         "@type": "ListItem",
         position: 1,
         name: "Home",
-        item: "https://www.yimilife.com/",
+        item: siteUrl("/"),
       },
       {
         "@type": "ListItem",
         position: 2,
         name: "Technology",
-        item: "https://www.yimilife.com/technology",
+        item: siteUrl("/technology"),
       },
     ],
   },
@@ -440,8 +442,9 @@ export default function TechnologyPage() {
             {productMapping.map((row) => (
               <Link
                 key={row.family}
+                id={row.anchor}
                 href={row.href}
-                className="group border-b border-slate-200 p-6 transition hover:bg-cyan-50 md:border-r xl:border-b-0"
+                className="group scroll-mt-28 border-b border-slate-200 p-6 transition hover:bg-cyan-50 md:border-r xl:border-b-0"
               >
                 <h3 className="text-lg font-semibold tracking-tight text-slate-950 group-hover:text-cyan-800">
                   {row.family}

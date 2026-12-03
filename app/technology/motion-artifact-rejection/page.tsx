@@ -1,3 +1,4 @@
+import { siteOrigin, siteUrl } from "@/data/siteUrl";
 import type { Metadata } from "next";
 import Link from "next/link";
 
@@ -6,13 +7,13 @@ export const metadata: Metadata = {
   description:
     "YimiLife explains PulseMatrix™ performance under motion conditions for finger movement, elderly tremor, low perfusion combined with motion and OEM/ODM SpO2 product development.",
   alternates: {
-    canonical: "https://www.yimilife.com/technology/motion-artifact-rejection",
+    canonical: siteUrl("/technology/motion-artifact-rejection"),
   },
   openGraph: {
     title: "Performance Under Motion Conditions | YimiLife PulseMatrix™",
     description:
       "Explore YimiLife PulseMatrix™ performance under motion conditions for SpO2 monitoring, elderly tremor, home healthcare and OEM/ODM product development.",
-    url: "https://www.yimilife.com/technology/motion-artifact-rejection",
+    url: siteUrl("/technology/motion-artifact-rejection"),
     siteName: "YimiLife",
     type: "website",
   },
@@ -217,57 +218,45 @@ const jsonLd = {
   "@context": "https://schema.org",
   "@graph": [
     {
-      "@type": "Organization",
-      "@id": "https://www.yimilife.com/#organization",
-      name: "Shenzhen YimiLife Technology Co., Ltd.",
-      url: "https://www.yimilife.com",
-      brand: {
-        "@type": "Brand",
-        name: "YimiLife",
-      },
-      description:
-        "YimiLife is an ISO 13485 medical device OEM/ODM manufacturer for pulse oximeters, blood pressure monitors and wearable health monitoring devices.",
-    },
-    {
       "@type": "TechArticle",
       "@id":
-        "https://www.yimilife.com/technology/motion-artifact-rejection#article",
+        siteUrl("/technology/motion-artifact-rejection#article"),
       headline: "Performance Under Motion Conditions for Pulse Oximeters",
       description:
         "A technical overview of performance under motion conditions in pulse oximetry, including elderly tremor, low perfusion combined with motion, waveform quality assessment and PulseMatrix™ support for OEM/ODM projects.",
       author: {
-        "@id": "https://www.yimilife.com/#organization",
+        "@id": siteUrl("/#organization"),
       },
       publisher: {
-        "@id": "https://www.yimilife.com/#organization",
+        "@id": siteUrl("/#organization"),
       },
       mainEntityOfPage: {
         "@id":
-          "https://www.yimilife.com/technology/motion-artifact-rejection#webpage",
+          siteUrl("/technology/motion-artifact-rejection#webpage"),
       },
     },
     {
       "@type": "WebPage",
       "@id":
-        "https://www.yimilife.com/technology/motion-artifact-rejection#webpage",
-      url: "https://www.yimilife.com/technology/motion-artifact-rejection",
+        siteUrl("/technology/motion-artifact-rejection#webpage"),
+      url: siteUrl("/technology/motion-artifact-rejection"),
       name: "Performance Under Motion Conditions for Pulse Oximeters",
       description:
         "Performance under motion conditions page for PulseMatrix™ and OEM/ODM pulse oximeter development.",
       isPartOf: {
-        "@id": "https://www.yimilife.com/#website",
+        "@id": siteUrl("/#website"),
       },
       about: {
         "@type": "Thing",
         name: "Performance under motion conditions pulse oximeter technology",
       },
       publisher: {
-        "@id": "https://www.yimilife.com/#organization",
+        "@id": siteUrl("/#organization"),
       },
     },
     {
       "@type": "FAQPage",
-      "@id": "https://www.yimilife.com/technology/motion-artifact-rejection#faq",
+      "@id": siteUrl("/technology/motion-artifact-rejection#faq"),
       mainEntity: faqs.map((faq) => ({
         "@type": "Question",
         name: faq.question,
@@ -280,25 +269,25 @@ const jsonLd = {
     {
       "@type": "BreadcrumbList",
       "@id":
-        "https://www.yimilife.com/technology/motion-artifact-rejection#breadcrumb",
+        siteUrl("/technology/motion-artifact-rejection#breadcrumb"),
       itemListElement: [
         {
           "@type": "ListItem",
           position: 1,
           name: "Home",
-          item: "https://www.yimilife.com",
+          item: siteOrigin,
         },
         {
           "@type": "ListItem",
           position: 2,
           name: "Technology",
-          item: "https://www.yimilife.com/technology",
+          item: siteUrl("/technology"),
         },
         {
           "@type": "ListItem",
           position: 3,
           name: "Motion Artifact Rejection",
-          item: "https://www.yimilife.com/technology/motion-artifact-rejection",
+          item: siteUrl("/technology/motion-artifact-rejection"),
         },
       ],
     },
@@ -399,14 +388,14 @@ export default function MotionArtifactRejectionPage() {
                 Part of the PulseMatrix™ platform
               </p>
               <p className="mt-2 text-sm leading-6 text-slate-300">
-                This page is one technical pillar of the{" "}
+                Motion can change contact pressure and distort the optical waveform. Signal filtering and waveform quality checks help identify unreliable segments in the{" "}
                 <Link
                   href="/technology"
                   className="font-semibold text-cyan-200 underline underline-offset-4"
                 >
                   PulseMatrix™ Signal Platform
                 </Link>
-                , together with PI 0.1% low-perfusion and SpO₂ performance across diverse skin pigmentation in pulse oximeter development.
+                .
               </p>
             </div>
           </div>
@@ -738,6 +727,12 @@ export default function MotionArtifactRejectionPage() {
               className="inline-flex items-center justify-center rounded-full border border-white/25 px-6 py-3 text-sm font-semibold text-white transition hover:bg-white/10"
             >
               Submit Motion-Resistant SpO2 OEM Inquiry
+            </Link>
+            <Link
+              href="/products/wearable-monitoring/yw01"
+              className="inline-flex min-h-11 items-center rounded-lg border border-slate-700 px-5 font-semibold text-white hover:border-cyan-300"
+            >
+              View YW01 Wrist Oximeter Specifications
             </Link>
           </div>
         </div>

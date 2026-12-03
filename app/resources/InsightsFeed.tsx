@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { useState } from "react";
 
 const categories = {
@@ -17,12 +18,15 @@ const topics: readonly {
   image: string;
   sectionStart?: boolean;
   containImage?: boolean;
+  imageAlt?: string;
+  related?: { href: string; label: string };
 }[] = [
   {
     category: "buying-guides",
     sectionStart: true,
     title: "Pulse Oximeter MOQ, Samples and Lead Times",
     image: "/oem-odm/process-sample-ai-v5.webp",
+    related: { href: "/manufacturing-quality#ordering-terms", label: "View Fingertip Ordering Terms" },
   },
   {
     category: "product-insights",
@@ -30,6 +34,8 @@ const topics: readonly {
     title: "How PulseMatrix™ Approaches Low Perfusion, Motion and Skin Pigmentation",
     image: "/homepage/P2/selected/pulsematrix-technology.jpg",
     containImage: true,
+    imageAlt: "PulseMatrix optical sensing and signal processing illustration",
+    related: { href: "/technology", label: "Explore PulseMatrix™" },
   },
   {
     category: "industry-trends",
@@ -41,12 +47,15 @@ const topics: readonly {
     category: "buying-guides",
     title: "How to Approve an OEM Pulse Oximeter Sample",
     image: "/oem-odm/process-release-ai-v5.webp",
+    related: { href: "/oem-odm?expand=project-workflow#project-workflow", label: "View the OEM Process" },
   },
   {
     category: "product-insights",
     title: "How the YW01 Wrist Pulse Oximeter Works with Its External Finger Sensor",
     image: "/products/wearable/yw01.webp",
     containImage: true,
+    imageAlt: "YW01 wrist pulse oximeter with its external finger sensor",
+    related: { href: "/products/wearable-monitoring/yw01", label: "View YW01 Specifications" },
   },
   {
     category: "industry-trends",
@@ -80,12 +89,12 @@ export function InsightsFeed() {
 
       <p className="sr-only" role="status">{visibleTopics.length} topics shown</p>
       <ul id="insights-topics" role="list" aria-label="Insights topics" className="mt-6 grid gap-x-6 gap-y-7 sm:grid-cols-2 lg:grid-cols-3">
-        {visibleTopics.map(({ category, containImage, image, sectionStart, title }) => (
+        {visibleTopics.map(({ category, containImage, image, imageAlt, sectionStart, title, related }) => (
           <li key={title} id={sectionStart ? category : undefined} className="min-w-0 scroll-mt-28 border-b border-line pb-5">
             <article>
               <div className="relative aspect-[16/9] overflow-hidden rounded-xl bg-canvas">
                 <Image
-                  alt=""
+                  alt={imageAlt ?? ""}
                   src={image}
                   fill
                   sizes="(min-width: 1280px) 390px, (min-width: 1024px) 32vw, (min-width: 640px) 48vw, calc(100vw - 48px)"
@@ -94,6 +103,11 @@ export function InsightsFeed() {
               </div>
               <p className="mt-3 text-xs font-semibold tracking-wide text-brand-800">{categories[category]}</p>
               <h2 className="mt-1.5 text-lg leading-snug font-semibold text-pretty sm:text-xl">{title}</h2>
+              {related && (
+                <Link href={related.href} className="mt-1 inline-flex min-h-11 items-center text-sm font-semibold text-brand-800 underline underline-offset-4">
+                  {related.label}
+                </Link>
+              )}
             </article>
           </li>
         ))}

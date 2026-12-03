@@ -1,3 +1,4 @@
+import { siteUrl } from "@/data/siteUrl";
 import type { Metadata } from "next";
 import Link from "next/link";
 
@@ -6,13 +7,13 @@ export const metadata: Metadata = {
   description:
     "Read YimiLife news and insights on medical device OEM/ODM, private label pulse oximeters, blood pressure monitor manufacturing, SpO2 technology and ISO 13485 quality topics.",
   alternates: {
-    canonical: "https://www.yimilife.com/news",
+    canonical: siteUrl("/news"),
   },
   openGraph: {
     title: "Medical Device OEM/ODM Insights | YimiLife News",
     description:
       "YimiLife news and insights for OEM/ODM buyers, including private label medical devices, SpO2 technology, blood pressure monitor manufacturing and ISO 13485 quality topics.",
-    url: "https://www.yimilife.com/news",
+    url: siteUrl("/news"),
     siteName: "YimiLife",
     type: "website",
   },
@@ -104,15 +105,15 @@ const featuredTopics = [
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "CollectionPage",
-  "@id": "https://www.yimilife.com/news#webpage",
-  url: "https://www.yimilife.com/news",
+  "@id": siteUrl("/news#webpage"),
+  url: siteUrl("/news"),
   name: "Medical Device OEM/ODM Insights",
   description:
     "YimiLife news and insights for medical device OEM/ODM buyers, private label brands and healthcare device product teams.",
   publisher: {
     "@type": "Organization",
     name: "Shenzhen YimiLife Technology Co., Ltd.",
-    url: "https://www.yimilife.com/",
+    url: siteUrl("/"),
   },
 };
 

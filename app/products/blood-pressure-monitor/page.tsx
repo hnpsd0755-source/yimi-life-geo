@@ -1,12 +1,16 @@
+import { specifications } from "./specifications";
+import { siteOrigin, siteUrl } from "@/data/siteUrl";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { ProcurementFaq } from "@/components/products/ProcurementFaq";
+import { ProductComparisonTable } from "@/components/products/ProductComparisonTable";
 import { ProductPageHero } from "@/components/products/ProductPageHero";
 import { ProductSpecifications } from "@/components/products/ProductSpecifications";
-import { bloodPressureMonitorModels } from "@/data/bloodPressureMonitorModels";
+import { bloodPressureMonitorModels, getBloodPressureMonitorDetailHref } from "@/data/bloodPressureMonitorModels";
 import { getProductInquiryHref } from "@/data/productInquiries";
 
-const canonical = "https://www.yimilife.com/products/blood-pressure-monitor";
+const canonical = siteUrl("/products/blood-pressure-monitor");
 const title = "Blood Pressure Monitor Manufacturer | YimiLife OEM/ODM";
 const description = "Compare YimiLife upper-arm blood pressure monitors YP7101, YP7201 and YP7202, review shared specifications and discuss private-label orders.";
 
@@ -17,57 +21,21 @@ export const metadata: Metadata = {
   openGraph: { title, description, url: canonical, siteName: "YimiLife", type: "website" },
 };
 
-const specifications = [
-  {
-    title: "Measurement & Cuff",
-    rows: [
-      ["Models", "YP7101, YP7201, YP7202"],
-      ["Measurement method", "Oscillometric"],
-      ["Measurements", "Systolic and diastolic blood pressure, pulse rate"],
-      ["Pressure range", "0–290 mmHg (0–38.7 kPa)"],
-      ["Pressure accuracy", "±3 mmHg (±0.4 kPa)"],
-      ["Pressure resolution", "1 mmHg (0.1 kPa)"],
-      ["Pulse rate range", "40–199 bpm"],
-      ["Pulse rate accuracy", "±5%"],
-      ["Pulse rate resolution", "1 bpm"],
-      ["Cuff pressure range", "0–290 mmHg (0–38.7 kPa)"],
-      ["Cuff sizes", "22–32 cm or 22–36 cm arm circumference"],
-      ["Display", "Digital"],
-      ["Memory", "2 users, 120 records per user"],
-    ],
-  },
-  {
-    title: "Power & Dimensions",
-    rows: [
-      ["Battery", "18650 lithium battery, 3.7 V DC, 1,200 mAh"],
-      ["Charging input", "USB-C, 5 V DC, 1 A"],
-      ["Operating time", "At least 15 days under normal use after a full charge"],
-      ["Charging time", "Approx. 7 hours maximum"],
-      ["Dimensions", "Approx. 138 × 102 × 61.5 mm"],
-      ["Weight", "Approx. 340 g without cuff"],
-      ["Software version", "V1.0"],
-    ],
-  },
-  {
-    title: "Safety & Environment",
-    rows: [
-      ["Electrical safety", "Internally powered equipment. Type BF applied part, without defibrillation protection."],
-      ["Ingress protection", "IP22"],
-      ["Operating mode", "Continuous operation"],
-      ["Operating environment", "5–40 °C, 15–85% RH (non-condensing), 70–106 kPa"],
-      ["Transport and storage", "−20–55 °C, 15–90% RH (non-condensing), 70–106 kPa"],
-    ],
-  },
-] as const;
-
 const breadcrumbs = {
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
   itemListElement: [
-    { "@type": "ListItem", position: 1, name: "Home", item: "https://www.yimilife.com" },
+    { "@type": "ListItem", position: 1, name: "Home", item: siteOrigin },
     { "@type": "ListItem", position: 2, name: "Blood Pressure Monitors", item: canonical },
   ],
 };
+
+const purchasingFaq = [
+  { question: "What is shared across YP7101, YP7201 and YP7202?", answer: "All three use the published upper-arm specification, including oscillometric measurement, USB-C charging and two user profiles with 120 records each. The model comparison shows the front-panel differences." },
+  { question: "Which cuff sizes can we specify?", answer: "The shared specification lists 22–32 cm and 22–36 cm arm circumferences. Include the cuff size when you request a sample or quote." },
+  { question: "Which documentation applies to these models?", answer: "China Class II registration 粤械注准20262070786 lists YP7101, YP7201 and YP7202. Request the applicable documentation for your model, brand and destination market." },
+  { question: "What should we include in a private-label quote request?", answer: "Include the model, cuff size, market, quantity and any logo, gift box, instructions or label requirements so we can confirm the scope and timing." },
+];
 
 export default function BloodPressureMonitorProductPage() {
   return (
@@ -89,31 +57,22 @@ export default function BloodPressureMonitorProductPage() {
             View Shared Specification
           </a>
         </div>
-        <ul role="list" className="mt-5 grid gap-4 sm:grid-cols-3 lg:gap-5">
-          {bloodPressureMonitorModels.map(({ model, detail, image }) => (
-            <li key={model} className="flex h-full min-w-0 overflow-hidden rounded-xl border border-line sm:flex-col">
-              <div className="relative w-28 shrink-0 bg-canvas sm:aspect-[16/10] sm:w-full">
-                <Image
-                  src={image}
-                  alt={model + " upper-arm blood pressure monitor"}
-                  fill
-                  sizes="(min-width: 1280px) 390px, (min-width: 640px) 32vw, 112px"
-                  className="object-contain mix-blend-multiply"
-                />
-              </div>
-              <div className="flex min-w-0 flex-1 flex-col p-3 sm:p-5">
-                <h3 className="text-xl font-semibold tracking-tight">{model}</h3>
-                <p className="mt-1 text-sm leading-5 text-copy">{detail}</p>
-                <Link
-                  href={getProductInquiryHref("blood-pressure-monitor", model)}
-                  className="mt-auto inline-flex min-h-11 items-center pt-2 text-sm font-semibold text-brand-800 underline-offset-4 hover:underline"
-                >
-                  Ask About {model}
+        <div className="mt-5">
+          <ProductComparisonTable
+            title="Upper-arm blood pressure monitor comparison"
+            columns={["Model", "Front panel", "More information"]}
+            rows={bloodPressureMonitorModels.map(({ model, detail, image }) => ({
+              key: model,
+              label: (
+                <Link href={getBloodPressureMonitorDetailHref(model)} className="inline-flex flex-col items-start gap-1 text-brand-800 underline underline-offset-4 sm:flex-row sm:items-center sm:gap-4">
+                  <Image src={image} alt={model + " upper-arm blood pressure monitor"} width={120} height={80} className="h-auto w-20 rounded-md bg-white object-contain sm:w-28" />
+                  {model}
                 </Link>
-              </div>
-            </li>
-          ))}
-        </ul>
+              ),
+              values: [detail, <Link key={model} href={getProductInquiryHref("blood-pressure-monitor", model)} className="inline-flex min-h-11 items-center font-semibold text-brand-800 underline underline-offset-4">Ask About {model}</Link>],
+            }))}
+          />
+        </div>
       </section>
 
       <section className="site-section-compact border-y border-line bg-canvas" aria-labelledby="bp-spec-title">
@@ -150,6 +109,7 @@ export default function BloodPressureMonitorProductPage() {
         <div className="rounded-xl border border-line p-5 sm:p-6">
           <h2 className="text-xl font-semibold tracking-tight">Private-Label Options</h2>
           <p className="mt-2 text-sm leading-6 text-copy">Discuss cuff size, product logo, packaging, labels and instructions for use.</p>
+          <Link href="/oem-odm#existing-model-oem" className="inline-flex min-h-11 items-center text-sm font-semibold text-brand-800 underline underline-offset-4">View OEM Customization</Link>
         </div>
         <div className="rounded-xl border border-line p-5 sm:p-6">
           <h2 className="text-xl font-semibold tracking-tight">Model Documentation</h2>
@@ -160,8 +120,11 @@ export default function BloodPressureMonitorProductPage() {
           >
             View China Registration
           </Link>
+          <Link href="/manufacturing-quality#eu-mdr-documentation" className="ml-5 inline-flex min-h-11 items-center text-sm font-semibold text-brand-800 underline underline-offset-4">View EU MDR Certificate Attachment</Link>
         </div>
       </section>
+
+      <ProcurementFaq items={purchasingFaq} />
 
       <section className="border-t border-brand-100 bg-brand-50">
         <div className="site-container flex flex-wrap items-center justify-between gap-4 py-7">
