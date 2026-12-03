@@ -1,9 +1,17 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { useState } from "react";
+import { getPulseOximeterDetailHref, pulseOximeterModels } from "@/data/pulseOximeterModels";
 
 const documentDirectory = "/manufacturing-quality/documents";
+
+const fdaK240092ModelNames = new Set([
+  "YM101", "YM102", "YM103", "YM104", "YM201", "YM301", "YM202", "YM302",
+  "YM111", "YM112", "YM113", "YM114", "YM211", "YM212", "YM314", "YM601",
+  "YM602", "YM401", "YM402", "YM403", "YM501", "YM502", "YM503", "YM504",
+]);
 
 type DocumentDetails = {
   id: string;
@@ -16,7 +24,7 @@ type DocumentDetails = {
   scope: string;
   imageWidth: number;
   pages: number;
-  models?: string;
+  catalogModels?: string[];
   reference?: { href: string; label: string };
 };
 
@@ -62,8 +70,10 @@ const credentialDocuments: (DocumentDetails & { market: string; products: string
     issuer: "U.S. Food and Drug Administration",
     date: "October 25, 2024",
     dateLabel: "Decision date",
-    scope: "Substantial equivalence determination for the 23 pulse oximeter models listed in the letter.",
-    models: "YM101, YM103, YM104, YM201, YM301, YM202, YM302, YM111, YM112, YM113, YM114, YM211, YM212, YM314, YM601, YM602, YM401, YM402, YM403, YM501, YM502 and YM504.",
+    scope: `The FDA decision letter lists ${fdaK240092ModelNames.size} pulse oximeter models. See the letter for the full model list and indications for use.`,
+    catalogModels: pulseOximeterModels
+      .filter(({ model }) => fdaK240092ModelNames.has(model))
+      .map(({ model }) => model),
     imageWidth: 557,
     pages: 3,
     reference: {
@@ -181,14 +191,20 @@ function DocumentCard({
       <p className="mt-4 border-t border-slate-100 pt-3 text-sm leading-6 text-slate-700">
         {document.scope}
       </p>
-      {document.models && (
+      {document.catalogModels && document.catalogModels.length > 0 && (
         <details className="mt-3 rounded-lg border border-slate-200 bg-slate-50">
           <summary className="cursor-pointer px-3 py-2.5 text-sm font-semibold text-slate-900">
-            Selected models in the FDA letter
+            FDA-listed models with product pages
           </summary>
-          <p className="border-t border-slate-200 px-3 py-2.5 text-sm leading-6 text-slate-700">
-            {document.models}
-          </p>
+          <ul className="flex flex-wrap gap-x-4 border-t border-slate-200 px-3 text-sm">
+            {document.catalogModels.map((model) => (
+              <li key={model}>
+                <Link href={getPulseOximeterDetailHref(model)} className="inline-flex min-h-11 items-center font-semibold text-brand-800 underline underline-offset-4">
+                  {model}
+                </Link>
+              </li>
+            ))}
+          </ul>
         </details>
       )}
       <div className="mt-2 flex flex-wrap items-center gap-x-5">

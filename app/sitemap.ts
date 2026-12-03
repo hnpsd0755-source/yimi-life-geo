@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { getPulseOximeterDetailHref, pulseOximeterModels } from "@/data/pulseOximeterModels";
 
 const baseUrl = "https://www.yimilife.com";
 
@@ -76,10 +77,15 @@ const routes: SitemapRoute[] = [
 export default function sitemap(): MetadataRoute.Sitemap {
   const lastModified = new Date();
 
-  return routes.map((route) => ({
-    url: `${baseUrl}${route.path}`,
-    lastModified,
-    changeFrequency: route.changeFrequency,
-    priority: route.priority,
-  }));
+  return [
+    ...routes.map((route) => ({
+      url: `${baseUrl}${route.path}`,
+      lastModified,
+      changeFrequency: route.changeFrequency,
+      priority: route.priority,
+    })),
+    ...pulseOximeterModels.map(({ model }) => ({
+      url: `${baseUrl}${getPulseOximeterDetailHref(model)}`,
+    })),
+  ];
 }

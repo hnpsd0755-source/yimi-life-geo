@@ -299,6 +299,20 @@ export function PulseOximeterSelector({ specifications }: { specifications: Reac
           </aside>
         </div>
         <PulseOximeterComparison />
+        <details id="all-fingertip-models" className="mt-4 scroll-mt-28 rounded-xl border border-line bg-white">
+          <summary className="cursor-pointer px-4 py-3 text-sm font-semibold text-ink">
+            All {pulseOximeterModels.length} Models
+          </summary>
+          <ul className="grid grid-cols-3 gap-x-3 border-t border-line px-4 py-1 sm:grid-cols-4 lg:grid-cols-8">
+            {pulseOximeterModels.map(({ model }) => (
+              <li key={model}>
+                <Link href={getPulseOximeterDetailHref(model)} className="inline-flex min-h-11 items-center text-sm font-semibold text-brand-800 underline underline-offset-4">
+                  {model}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </details>
 
         <dialog
           id="fingertip-specifications"
