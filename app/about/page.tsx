@@ -1,18 +1,20 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { companyProfile } from "@/data/companyProfile";
 
+const pageTitle = "About Shenzhen YimiLife | Engineering-Led Medical Device Manufacturer";
 const pageDescription =
-  "Meet YimiLife, a Shenzhen medical device OEM/ODM manufacturer. Explore our production facility, ISO 13485 quality system, PulseMatrix™ platform and private-label project experience.";
+  "Learn about YimiLife’s medical device engineering, PulseMatrix™ signal platform, regulatory milestones and registered manufacturing site in Shenzhen.";
 
 export const metadata: Metadata = {
-  title: "Shenzhen Medical Device Manufacturer | About YimiLife",
+  title: pageTitle,
   description: pageDescription,
   alternates: {
     canonical: "https://www.yimilife.com/about",
   },
   openGraph: {
-    title: "Shenzhen Medical Device Manufacturer | About YimiLife",
+    title: pageTitle,
     description: pageDescription,
     url: "https://www.yimilife.com/about",
     siteName: "YimiLife",
@@ -20,17 +22,87 @@ export const metadata: Metadata = {
   },
 };
 
-const productionSteps = [
-  "Incoming inspection",
-  "PCBA process control and assembly",
-  "Functional testing and calibration",
-  "Batch traceability",
+const engineeringCapabilities = [
+  {
+    title: "Hardware & Sensor Engineering",
+    description: "Optical sensing, analog front-end design and board-level integration for vital-sign monitoring devices.",
+  },
+  {
+    title: "Signal Processing & Firmware",
+    description: "PPG signal acquisition and interpretation with PulseMatrix™, plus firmware and connectivity work for selected OEM/ODM projects.",
+  },
+  {
+    title: "Enclosure Design & Tooling",
+    description: "Device enclosure design, part-fit reviews and tooling for ODM projects.",
+  },
+  {
+    title: "Quality & Regulatory Documentation",
+    description: "ISO 13485 quality controls, product verification and regulatory document review by product and target market.",
+  },
 ];
 
 const technologyDirections = [
   { label: "PI 0.1% low-perfusion", href: "/technology#low-perfusion" },
   { label: "Performance under motion conditions", href: "/technology#motion-artifact" },
   { label: "SpO₂ performance across diverse skin pigmentation", href: "/technology#skin-pigmentation" },
+];
+
+const regulatoryMilestones = [
+  {
+    date: "2024-06-01",
+    month: "June 2024",
+    title: "China registration for fingertip pulse oximeters",
+    scope: "Class II registration issued by the Guangdong Medical Products Administration.",
+    number: "粤械注准20242070721",
+    anchor: "china-documentation",
+  },
+  {
+    date: "2024-10-25",
+    month: "October 2024",
+    title: "U.S. FDA 510(k) decision for pulse oximeters",
+    scope: "The substantial equivalence decision letter lists 24 pulse oximeter models.",
+    number: "K240092",
+    anchor: "fda-documentation",
+  },
+  {
+    date: "2025-04-08",
+    month: "April 2025",
+    title: "China registration for handheld pulse oximeters",
+    scope: "The Class II registration certificate lists YH01 and YH02.",
+    number: "粤械注准20252070501",
+    anchor: "china-handheld-documentation",
+  },
+  {
+    date: "2026-03-04",
+    month: "March 2026",
+    title: "ISO 13485:2016 quality system certificate",
+    scope: "SGS United Kingdom Ltd certificate, Issue 2, for the design, manufacture and distribution of oximeters and upper-arm blood pressure monitors.",
+    number: "CN25/00008755",
+    anchor: "iso-13485",
+  },
+  {
+    date: "2026-04-02",
+    month: "April 2026",
+    title: "EU MDR quality management system certificate",
+    scope: "SGS Fimko Oy certificate under Annex IX (I and III). Device scope is listed in the certificate attachment.",
+    number: "FI26/1008021",
+    anchor: "eu-mdr-documentation",
+  },
+  {
+    date: "2026-07-24",
+    month: "July 2026",
+    title: "China registration for upper-arm blood pressure monitors",
+    scope: "The Class II registration certificate lists YP7101, YP7201 and YP7202.",
+    number: "粤械注准20262070786",
+    anchor: "china-blood-pressure-documentation",
+  },
+];
+
+const productionSteps = [
+  "Incoming inspection",
+  "PCBA process control and assembly",
+  "Functional testing and calibration",
+  "Batch traceability",
 ];
 
 const jsonLd = {
@@ -44,6 +116,7 @@ const jsonLd = {
       description: pageDescription,
       isPartOf: { "@id": "https://www.yimilife.com/#website" },
       about: { "@id": "https://www.yimilife.com/#organization" },
+      mainEntity: { "@id": "https://www.yimilife.com/#organization" },
       publisher: { "@id": "https://www.yimilife.com/#organization" },
     },
     {
@@ -66,38 +139,38 @@ function ArrowIcon() {
 }
 
 export default function AboutPage() {
+  const { address } = companyProfile;
+
   return (
     <main className="bg-canvas text-ink">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
       <section className="border-b border-slate-800 bg-gradient-to-br from-slate-950 to-cyan-950 text-white">
-        <div className="site-container grid items-center gap-6 py-9 sm:gap-8 sm:py-14 lg:grid-cols-[1.1fr_0.9fr] lg:gap-14 lg:py-16">
+        <div className="site-container grid items-center gap-6 py-9 sm:gap-8 sm:py-14 lg:grid-cols-[1.25fr_0.75fr] lg:gap-14 lg:py-16">
           <div>
-            <h1 className="max-w-2xl text-4xl font-semibold tracking-tight sm:text-5xl xl:text-[3.65rem] xl:leading-[1.05]">
+            <h1 className="text-4xl font-semibold tracking-tight sm:text-5xl xl:text-[3.65rem] xl:leading-[1.05]">
               About YimiLife
             </h1>
             <p className="mt-4 max-w-xl text-base leading-7 text-slate-200 sm:text-lg sm:leading-8">
-              Shenzhen YimiLife Technology Co., Ltd. is a medical device OEM/ODM manufacturer in Shenzhen, China. We make{" "}
-              <Link href="/products/pulse-oximeter" className="text-cyan-100 underline decoration-white/45 underline-offset-4 hover:decoration-current">pulse oximeters</Link>,{" "}
-              <Link href="/products/blood-pressure-monitor" className="text-cyan-100 underline decoration-white/45 underline-offset-4 hover:decoration-current">blood pressure monitors</Link> and{" "}
-              <Link href="/products/wearable-monitoring" className="text-cyan-100 underline decoration-white/45 underline-offset-4 hover:decoration-current">wearable monitoring devices</Link>{" "}
-              for healthcare brands and distributors.
+              {companyProfile.legalName} is a medical device manufacturer in Shenzhen, China. We design and manufacture pulse oximeters, upper-arm blood pressure monitors and wearable monitoring devices for healthcare brands and distributors.
             </p>
           </div>
           <dl className="grid grid-cols-2 gap-x-4 gap-y-3 rounded-2xl border border-white/20 bg-white/8 p-4 sm:gap-x-6 sm:p-6">
             <div>
-              <dt className="text-sm text-slate-200">Manufacturing site</dt>
-              <dd className="mt-1 text-2xl font-semibold tracking-tight sm:text-3xl">2,000㎡</dd>
+              <dt className="text-sm text-slate-200">Founded</dt>
+              <dd className="mt-1 text-base font-semibold sm:text-lg">
+                <time dateTime={companyProfile.foundingDate}>{companyProfile.foundingDateDisplay}</time>
+              </dd>
             </div>
             <div>
-              <dt className="text-sm text-slate-200">Monthly capacity</dt>
-              <dd className="mt-1 text-2xl font-semibold tracking-tight sm:text-3xl">300,000 <span className="text-sm font-medium">units</span></dd>
+              <dt className="text-sm text-slate-200">Manufacturing location</dt>
+              <dd className="mt-1 text-base font-semibold sm:text-lg">Pingshan, Shenzhen</dd>
             </div>
             <div className="col-span-2 border-t border-white/20">
-              <dt className="sr-only">Quality system</dt>
+              <dt className="sr-only">Regulatory records</dt>
               <dd>
-                <Link href="/manufacturing-quality#quality-system" className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-cyan-100 hover:underline hover:underline-offset-4">
-                  ISO 13485 Quality System <ArrowIcon />
+                <Link href="#regulatory-milestones" className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-cyan-100 hover:underline hover:underline-offset-4">
+                  View Regulatory Milestones <ArrowIcon />
                 </Link>
               </dd>
             </div>
@@ -105,14 +178,76 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="site-section-compact bg-white" aria-labelledby="factory-title">
+      <section id="engineering" className="site-section-compact scroll-mt-28 bg-white" aria-labelledby="engineering-title">
+        <div className="site-container">
+          <h2 id="engineering-title" className="text-3xl font-semibold tracking-tight sm:text-4xl">Engineering &amp; R&amp;D</h2>
+          <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {engineeringCapabilities.map((capability) => (
+              <article key={capability.title} className="rounded-xl border border-line bg-canvas p-4 sm:p-5">
+                <h3 className="text-lg font-semibold tracking-tight">{capability.title}</h3>
+                <p className="mt-2 text-sm leading-6 text-copy">{capability.description}</p>
+              </article>
+            ))}
+          </div>
+
+          <div className="mt-6 grid gap-2 rounded-xl border border-brand-200 bg-brand-50 p-4 sm:p-5 lg:grid-cols-[0.75fr_1.25fr] lg:items-center lg:gap-6">
+            <div>
+              <h3 className="text-xl font-semibold tracking-tight">PulseMatrix™ Signal Platform</h3>
+              <p className="mt-1 text-sm leading-6 text-copy">Three engineering focus areas for SpO₂ signal acquisition and interpretation.</p>
+            </div>
+            <ul className="divide-y divide-brand-200">
+              {technologyDirections.map((direction) => (
+                <li key={direction.href}>
+                  <Link href={direction.href} className="flex min-h-11 items-center justify-between gap-3 py-2 text-sm font-semibold leading-6 text-brand-800 hover:underline hover:underline-offset-4">
+                    {direction.label} <ArrowIcon />
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section id="quality-compliance" className="site-section-compact scroll-mt-28 border-y border-line" aria-labelledby="regulatory-milestones">
+        <div className="site-container">
+          <h2 id="regulatory-milestones" className="scroll-mt-28 text-3xl font-semibold tracking-tight sm:text-4xl">Regulatory &amp; Quality Milestones</h2>
+          <ol className="mt-5 divide-y divide-line overflow-hidden rounded-2xl border border-line bg-white">
+            {regulatoryMilestones.map((milestone) => (
+              <li key={milestone.number} className="grid items-start gap-x-6 gap-y-1 px-4 py-4 sm:grid-cols-[7rem_minmax(0,1fr)] sm:px-6 lg:grid-cols-[7rem_minmax(0,1fr)_12rem] lg:items-center">
+                <time dateTime={milestone.date} className="text-sm font-semibold text-brand-800">{milestone.month}</time>
+                <div>
+                  <h3 className="text-base font-semibold leading-6">{milestone.title}</h3>
+                  <p className="mt-1 text-sm leading-6 text-copy">{milestone.scope}</p>
+                </div>
+                <Link
+                  href={"/manufacturing-quality#" + milestone.anchor}
+                  aria-label={"View " + milestone.title + ", " + milestone.number}
+                  className="inline-flex min-h-11 w-fit items-center gap-2 text-sm font-semibold text-brand-800 underline decoration-brand-300 underline-offset-4 hover:decoration-current sm:col-start-2 lg:col-start-3"
+                >
+                  {milestone.number} <ArrowIcon />
+                </Link>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      <section id="manufacturing-facility" className="site-section-compact scroll-mt-28 bg-white" aria-labelledby="factory-title">
         <div className="site-container grid items-center gap-6 lg:grid-cols-2 lg:gap-12">
           <div>
-            <h2 id="factory-title" className="text-3xl font-semibold tracking-tight sm:text-4xl">Manufacturing in Shenzhen</h2>
-            <p className="mt-3 max-w-xl leading-7 text-copy">
-              Our Shenzhen facility handles in-house production and quality control. Fingertip pulse oximeters are calibrated with a Fluke simulator.
-            </p>
-            <ul className="mt-4 grid gap-x-6 gap-y-2 border-y border-line py-4 text-sm leading-6 text-copy sm:grid-cols-2">
+            <h2 id="factory-title" className="text-3xl font-semibold tracking-tight sm:text-4xl">Shenzhen Manufacturing Facility</h2>
+            <dl className="mt-5 grid grid-cols-2 gap-4 border-y border-line py-4 sm:gap-6">
+              <div>
+                <dt className="text-sm text-copy">Manufacturing site</dt>
+                <dd className="mt-1 text-2xl font-semibold tracking-tight sm:text-3xl">2,000㎡</dd>
+              </div>
+              <div>
+                <dt className="text-sm text-copy">Monthly capacity</dt>
+                <dd className="mt-1 text-2xl font-semibold tracking-tight sm:text-3xl">300,000 <span className="text-sm font-medium">units</span></dd>
+              </div>
+            </dl>
+
+            <ul className="mt-4 grid gap-x-6 gap-y-2 text-sm leading-6 text-copy sm:grid-cols-2">
               {productionSteps.map((step) => (
                 <li key={step} className="flex items-baseline gap-2">
                   <span aria-hidden="true" className="h-1.5 w-1.5 shrink-0 rounded-full bg-brand-500" />
@@ -120,10 +255,19 @@ export default function AboutPage() {
                 </li>
               ))}
             </ul>
-            <Link href="/manufacturing-quality#manufacturing-operations" className="mt-2 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-brand-800 hover:underline hover:underline-offset-4">
-              View Manufacturing Operations <ArrowIcon />
-            </Link>
+
+            <div className="mt-5 border-t border-line pt-4">
+              <p className="text-sm font-semibold">Registered and production address</p>
+              <address className="mt-1 text-sm leading-6 text-copy not-italic">
+                {address.streetAddress}<br />
+                {address.addressLocality}, {address.addressRegion} {address.postalCode}, China
+              </address>
+              <Link href="/manufacturing-quality#china-blood-pressure-documentation" className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-brand-800 hover:underline hover:underline-offset-4">
+                View the Registration Record <ArrowIcon />
+              </Link>
+            </div>
           </div>
+
           <figure className="overflow-hidden rounded-2xl border border-line bg-canvas">
             <div className="relative aspect-[3/2] sm:aspect-[16/10]">
               <Image
@@ -139,85 +283,19 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section id="quality-compliance" className="site-section-compact scroll-mt-24 border-y border-line" aria-labelledby="quality-title">
-        <div className="site-container">
-          <h2 id="quality-title" className="text-3xl font-semibold tracking-tight sm:text-4xl">Quality &amp; Regulatory Documents</h2>
-          <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:gap-5">
-            <article className="flex flex-col rounded-2xl border border-line bg-white p-5 sm:p-6">
-              <h3 className="text-xl font-semibold tracking-tight">Quality System</h3>
-              <p className="mt-2 text-sm leading-6 text-copy">
-                Review the ISO 13485 certificate for YimiLife’s quality management system.
-              </p>
-              <div className="mt-auto pt-2">
-                <Link href="/manufacturing-quality#quality-system" className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-brand-800 hover:underline hover:underline-offset-4">
-                  View ISO 13485 Certificate <ArrowIcon />
-                </Link>
-              </div>
-            </article>
-            <article className="flex flex-col rounded-2xl border border-line bg-white p-5 sm:p-6">
-              <h3 className="text-xl font-semibold tracking-tight">Regulatory Documents</h3>
-              <p className="mt-2 text-sm leading-6 text-copy">
-                25+ FDA / MDR / NMPA certified models. Check the applicable documents for your product and target market.
-              </p>
-              <div className="mt-auto pt-2">
-                <Link href="/manufacturing-quality#credential-documents" className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-brand-800 hover:underline hover:underline-offset-4">
-                  Find Documents by Product and Market <ArrowIcon />
-                </Link>
-              </div>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <section className="site-section-compact bg-white" aria-labelledby="technology-title">
-        <div className="site-container grid items-start gap-5 lg:grid-cols-[0.85fr_1.15fr] lg:gap-12">
+      <section className="site-section-compact border-t border-brand-100 bg-brand-50" aria-labelledby="inquiry-title">
+        <div className="site-container flex flex-col items-start gap-5 lg:flex-row lg:items-center lg:justify-between">
           <div>
-            <h2 id="technology-title" className="text-3xl font-semibold tracking-tight sm:text-4xl">PulseMatrix™ Signal Platform</h2>
-            <p className="mt-3 max-w-lg leading-7 text-copy">
-              YimiLife’s SpO₂ signal platform supports fingertip and wearable pulse oximeter development.
-            </p>
+            <h2 id="inquiry-title" className="text-2xl font-semibold tracking-tight sm:text-3xl">Talk to YimiLife</h2>
+            <p className="mt-2 text-sm text-copy">B2B inquiries <a href={"mailto:" + companyProfile.email} className="font-semibold text-brand-800 underline underline-offset-4">{companyProfile.email}</a></p>
           </div>
-          <ul className="divide-y divide-line rounded-2xl border border-line bg-canvas px-4 sm:px-6">
-            {technologyDirections.map((direction) => (
-              <li key={direction.href}>
-                <Link href={direction.href} className="flex min-h-12 items-center justify-between gap-3 py-3 text-sm font-semibold leading-6 text-brand-800 hover:underline hover:underline-offset-4 sm:text-base">
-                  {direction.label} <ArrowIcon />
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
-
-      <section className="site-section-compact border-y border-brand-100 bg-brand-50" aria-labelledby="project-title">
-        <div className="site-container grid items-center gap-5 lg:grid-cols-[1.05fr_0.95fr] lg:gap-12">
-          <div>
-            <h2 id="project-title" className="text-3xl font-semibold tracking-tight sm:text-4xl">An OEM Project in Practice</h2>
-            <p className="mt-3 max-w-xl leading-7 text-copy">
-              A private-label pulse oximeter buyer requested a blue housing, branded packaging and the shorter spring from the black reference model.
-            </p>
-            <Link href="/oem-odm" className="mt-2 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-brand-800 hover:underline hover:underline-offset-4">
-              Explore OEM/ODM Services <ArrowIcon />
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+            <Link href="/oem-odm" className="button-secondary">Explore OEM/ODM Services</Link>
+            <Link href="/manufacturing-quality#quality-system" className="button-secondary">View Quality Documents</Link>
+            <Link href="/contact#project-inquiry" className="button-primary gap-2">
+              Start a Project Inquiry <ArrowIcon />
             </Link>
           </div>
-          <article className="rounded-2xl border border-brand-200 bg-white p-5 sm:p-6">
-            <h3 className="text-lg font-semibold">Buyer’s written approval</h3>
-            <p className="mt-2 text-sm leading-6 text-copy sm:text-base sm:leading-7">
-              The buyer reviewed the project documents and gave written approval to start mass production.
-            </p>
-            <Link href="/case-studies#buyer-email-excerpts" className="mt-2 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-brand-800 hover:underline hover:underline-offset-4">
-              Read the Buyer Email Excerpts <ArrowIcon />
-            </Link>
-          </article>
-        </div>
-      </section>
-
-      <section className="site-section-compact bg-white" aria-labelledby="inquiry-title">
-        <div className="site-container flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:justify-between sm:gap-6">
-          <h2 id="inquiry-title" className="text-2xl font-semibold tracking-tight sm:text-3xl">Discuss Your OEM/ODM Project</h2>
-          <Link href="/contact#project-inquiry" className="button-primary shrink-0 gap-2">
-            Start a Project Inquiry <ArrowIcon />
-          </Link>
         </div>
       </section>
     </main>

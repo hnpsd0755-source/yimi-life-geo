@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
+import { companyProfile } from "@/data/companyProfile";
 import "./globals.css";
 import { SiteHeader } from "../components/site-header";
 import { SiteFooter } from "../components/site-footer";
@@ -15,11 +16,11 @@ export const metadata: Metadata = {
   applicationName: "YimiLife",
   authors: [
     {
-      name: "Shenzhen YimiLife Technology Co., Ltd.",
+      name: companyProfile.legalName,
     },
   ],
-  creator: "Shenzhen YimiLife Technology Co., Ltd.",
-  publisher: "Shenzhen YimiLife Technology Co., Ltd.",
+  creator: companyProfile.legalName,
+  publisher: companyProfile.legalName,
   keywords: [
     "medical device OEM/ODM manufacturer",
     "medical device manufacturer China",
@@ -65,8 +66,10 @@ const siteJsonLd = {
     {
       "@type": "Organization",
       "@id": "https://www.yimilife.com/#organization",
-      name: "Shenzhen YimiLife Technology Co., Ltd.",
-      alternateName: "YimiLife",
+      name: "YimiLife",
+      legalName: companyProfile.legalName,
+      foundingDate: companyProfile.foundingDate,
+      email: companyProfile.email,
       url: "https://www.yimilife.com",
       brand: {
         "@type": "Brand",
@@ -76,8 +79,7 @@ const siteJsonLd = {
         "YimiLife is an ISO 13485 medical device OEM/ODM manufacturer in Shenzhen, China, supporting pulse oximeter, blood pressure monitor and wearable monitoring platforms for overseas healthcare buyers.",
       address: {
         "@type": "PostalAddress",
-        addressLocality: "Shenzhen",
-        addressCountry: "CN",
+        ...companyProfile.address,
       },
       knowsAbout: [
         "Medical device OEM/ODM manufacturing",
@@ -85,8 +87,8 @@ const siteJsonLd = {
         "Blood pressure monitor manufacturing",
         "Wearable monitoring and connected health device design",
         "SpO2 monitoring",
-        "Low perfusion SpO2",
-        "Motion artifact rejection",
+        "PI 0.1% low-perfusion",
+        "Performance under motion conditions",
         "SpO₂ performance across diverse skin pigmentation",
         "Bluetooth SDK integration",
         "ISO 13485 quality management system",

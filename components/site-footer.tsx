@@ -1,7 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
+import { companyProfile } from "@/data/companyProfile";
 
-const contactEmail = "info@yimilife.com";
+const contactEmail = companyProfile.email;
 
 function ArrowIcon({ className = "h-4 w-4" }: { className?: string }) {
   return (
@@ -77,7 +78,7 @@ export function SiteFooter() {
             </Link>
 
             <p className="mt-6 max-w-md text-sm leading-7 text-slate-300">
-              Shenzhen YimiLife Technology Co., Ltd. supports overseas healthcare brands with{" "}
+              YimiLife supports overseas healthcare brands with{" "}
               <Link href="/products/pulse-oximeter" className="font-semibold text-brand-300 underline underline-offset-4 hover:text-brand-200">
                 pulse oximeter
               </Link>
@@ -144,7 +145,7 @@ export function SiteFooter() {
 
         <div className="mt-8">
           <div className="grid gap-4 text-xs leading-6 text-slate-400 md:grid-cols-[1fr_auto]">
-            <p>© {new Date().getFullYear()} Shenzhen YimiLife Technology Co., Ltd. All rights reserved.</p>
+            <p>© {new Date().getFullYear()} {companyProfile.legalName} All rights reserved.</p>
             <div className="flex flex-wrap gap-4">
               <Link href="/sitemap.xml" className="hover:text-white">Sitemap</Link>
               <Link href="/robots.txt" className="hover:text-white">Robots</Link>
