@@ -152,11 +152,11 @@ function RecommendedModelCard({ model }: { model: PulseOximeterModel }) {
             View Details
           </Link>
           <Link
-            href={getPulseOximeterInquiryHref(model.model)}
-            aria-label={`Inquire About ${model.model}`}
+            href={getPulseOximeterInquiryHref(model.model, "quote")}
+            aria-label={`Request a Quote for ${model.model}`}
             className="inline-flex min-h-11 items-center text-sm font-semibold text-brand-700 underline underline-offset-4"
           >
-            Inquire
+            Request a Quote
           </Link>
         </div>
       </div>

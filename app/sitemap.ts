@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { bloodPressureMonitorModels, getBloodPressureMonitorDetailHref } from "@/data/bloodPressureMonitorModels";
 import { getPulseOximeterDetailHref, pulseOximeterModels } from "@/data/pulseOximeterModels";
+import { getBuyingGuideHref, pulseOximeterBuyingGuides } from "@/data/pulseOximeterBuyingGuides";
 
 import { siteUrl } from "@/data/siteUrl";
 
@@ -87,6 +88,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     })),
     ...bloodPressureMonitorModels.map(({ model }) => ({
       url: siteUrl(getBloodPressureMonitorDetailHref(model)),
+    })),
+    ...pulseOximeterBuyingGuides.map(({ slug }) => ({
+      url: siteUrl(getBuyingGuideHref(slug)),
     })),
     ...[
       "/products",

@@ -2,6 +2,7 @@ import { siteUrl } from "@/data/siteUrl";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { getBuyingGuideHref, pulseOximeterGuideSlugs } from "@/data/pulseOximeterBuyingGuides";
 import type { ReactNode } from "react";
 import { QualitySystemDocuments, RegulatoryDocuments } from "./RegulatoryDocuments";
 
@@ -193,6 +194,9 @@ export default function ManufacturingQualityPage() {
             <h2 className="text-2xl font-semibold tracking-tight text-slate-950">
               Manufacturing in Shenzhen
             </h2>
+            <Link href={getBuyingGuideHref(pulseOximeterGuideSlugs.manufacturing)} className="inline-flex min-h-11 items-center text-sm font-semibold text-brand-800 underline underline-offset-4">
+              Review the Fingertip Pulse Oximeter Manufacturing Process
+            </Link>
             <dl className="mt-5 grid grid-cols-2 gap-4 border-t border-slate-200 pt-5">
               <div>
                 <dt className="text-sm text-slate-600">Manufacturing site</dt>

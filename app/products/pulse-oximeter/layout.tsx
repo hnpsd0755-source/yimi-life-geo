@@ -2,19 +2,18 @@ import { siteUrl } from "@/data/siteUrl";
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 
+const title = "Fingertip Pulse Oximeter Manufacturer | YimiLife";
+const description = "Compare private-label fingertip pulse oximeters, optional Bluetooth configurations and model documents. Request an OEM quote from YimiLife.";
+
 export const metadata: Metadata = {
-  title:
-    "Pulse Oximeter OEM Manufacturer | YimiLife",
-  description:
-    "YimiLife supports pulse oximeter OEM projects for overseas brands with fingertip and handheld models, private-label customization, production verification and certified model experience.",
+  title,
+  description,
   alternates: {
     canonical: siteUrl("/products/pulse-oximeter"),
   },
   openGraph: {
-    title:
-      "Pulse Oximeter OEM Manufacturer | YimiLife",
-    description:
-      "YimiLife supports pulse oximeter OEM projects for overseas brands with fingertip and handheld models, private-label customization, production verification and certified model experience.",
+    title,
+    description,
     url: siteUrl("/products/pulse-oximeter"),
     siteName: "YimiLife",
     type: "website",

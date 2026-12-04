@@ -1,24 +1,20 @@
-import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 
 import { PulseOximeterSelector } from "@/components/products/pulse-oximeter/PulseOximeterSelector";
 import { expandedProjectWorkflowHref } from "@/data/oemWorkflowNavigation";
-import { getPulseOximeterInquiryHref, pulseOximeterModels } from "@/data/pulseOximeterModels";
+import { getPulseOximeterDetailHref, getPulseOximeterInquiryHref, pulseOximeterModels } from "@/data/pulseOximeterModels";
+import { getBuyingGuideHref, pulseOximeterGuideSlugs } from "@/data/pulseOximeterBuyingGuides";
 import { pulseOximeterImages } from "@/data/pulseOximeterImages";
 import { fingertipDimensions, fingertipTechnicalSpecifications } from "./_data/fingertip-specifications";
-
-export const metadata: Metadata = {
-  title: "Pulse Oximeter OEM/ODM Manufacturer | YimiLife",
-  description:
-    "Explore YimiLife fingertip pulse oximeter models, configurations and OEM/ODM options for healthcare brands and distributors.",
-};
 
 const heroFamilyImages = [
   { model: "YM403", image: pulseOximeterImages.YM403 },
   { model: "YM503", image: pulseOximeterImages.YM503 },
   { model: "YM201", image: pulseOximeterImages.YM201 },
 ].filter((item) => item.image);
+
+const optionalBluetoothModels = pulseOximeterModels.filter(({ bluetooth }) => bluetooth === "Optional");
 
 const technologyPoints = [
   {
@@ -69,20 +65,18 @@ function HeroSection() {
     <section className="bg-white">
       <div className="site-container grid gap-8 py-14 lg:grid-cols-[1.02fr_0.98fr] lg:items-center lg:py-16">
         <div>
-          <SectionLabel>Pulse Oximeters</SectionLabel>
-          <h1 className="mt-4 text-4xl font-semibold tracking-tight text-slate-950 md:text-6xl">
-            Fingertip Pulse Oximeter Manufacturer
+          <h1 className="text-4xl font-semibold tracking-tight text-balance text-slate-950 md:text-6xl">
+            Private-Label Fingertip Pulse Oximeters
           </h1>
           <p className="mt-6 max-w-2xl text-lg leading-8 text-slate-600">
-            Compare YimiLife models by user group, display and features for
-            distribution or private-label projects.
+            Choose a fingertip pulse oximeter for your brand. Share your target market and estimated first order for a model recommendation and quote.
           </p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-            <Link href="#pulse-oximeter-models" className="button-primary">
-              Find a Model
+            <Link href={getPulseOximeterInquiryHref(undefined, "quote")} className="button-primary">
+              Request a Private-Label Quote
             </Link>
-            <Link href="/manufacturing-quality#manufacturing-operations" className="button-secondary">
-              View Manufacturing &amp; Quality
+            <Link href="#pulse-oximeter-models" className="button-secondary">
+              Compare Models
             </Link>
           </div>
         </div>
@@ -127,6 +121,38 @@ function HeroSection() {
         </div>
       </div>
     </section>
+  );
+}
+
+function BuyerResourcesSection() {
+  const linkClass = "inline-flex min-h-11 items-center text-sm font-semibold text-brand-800 underline underline-offset-4 hover:text-brand-950";
+  return (
+    <div className="site-section-compact site-container grid gap-6 lg:grid-cols-[1.15fr_0.85fr]">
+      <section id="bluetooth-pulse-oximeters" aria-labelledby="bluetooth-models-title" className="scroll-mt-28 rounded-xl border border-line bg-white p-5 sm:p-6">
+        <h2 id="bluetooth-models-title" className="text-2xl font-semibold tracking-tight text-ink">
+          Fingertip Models With Optional Bluetooth
+        </h2>
+        <p className="mt-2 max-w-2xl text-sm leading-6 text-copy">
+          Compare models with optional Bluetooth Low Energy (BLE). Select a model to review its display and other features, and include BLE in your quote request if you need it.
+        </p>
+        <ul role="list" className="mt-3 flex flex-wrap gap-2">
+          {optionalBluetoothModels.map(({ model }) => (
+            <li key={model}>
+              <Link href={getPulseOximeterDetailHref(model)} className="inline-flex min-h-11 items-center rounded-lg border border-line px-3 text-sm font-semibold text-brand-800 hover:border-brand-500">
+                {model}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </section>
+      <section aria-labelledby="sourcing-guides-title" className="rounded-xl border border-line bg-canvas p-5 sm:p-6">
+        <h2 id="sourcing-guides-title" className="text-2xl font-semibold tracking-tight text-ink">Buying Guides</h2>
+        <ul role="list" className="mt-3 divide-y divide-line">
+          <li><Link href={getBuyingGuideHref(pulseOximeterGuideSlugs.fda)} className={linkClass}>Verify FDA 510(k) Clearance for a Model</Link></li>
+          <li><Link href={getBuyingGuideHref(pulseOximeterGuideSlugs.manufacturing)} className={linkClass}>Review the Pulse Oximeter Manufacturing Process</Link></li>
+        </ul>
+      </section>
+    </div>
   );
 }
 
@@ -204,18 +230,17 @@ function FinalCtaSection() {
     <section className="site-section bg-slate-950">
       <div className="site-container text-center">
         <h2 className="mx-auto max-w-3xl text-3xl font-semibold tracking-tight text-white md:text-5xl">
-          Ready to Select Your Pulse Oximeter Platform?
+          Get a Private-Label Pulse Oximeter Quote
         </h2>
         <p className="mx-auto mt-5 max-w-2xl text-lg leading-8 text-slate-300">
-          Share your target market, preferred models and any specification or
-          sample requirements with YimiLife.
+          Tell us your target market and estimated order quantity. We can quote your selected model or recommend suitable options.
         </p>
         <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
-          <Link href={getPulseOximeterInquiryHref(undefined, "sample")} className="button-primary-inverse">
-            Request a Sample
+          <Link href={getPulseOximeterInquiryHref(undefined, "quote")} className="button-primary-inverse">
+            Request a Private-Label Quote
           </Link>
-          <Link href={expandedProjectWorkflowHref} scroll={false} className="button-secondary-inverse">
-            Review the OEM/ODM Process
+          <Link href={getPulseOximeterInquiryHref(undefined, "sample")} className="button-secondary-inverse">
+            Request a Sample
           </Link>
         </div>
         <div id="fingertip-ordering" className="mx-auto mt-7 max-w-2xl scroll-mt-28 border-t border-white/15 pt-5">
@@ -239,6 +264,9 @@ function FinalCtaSection() {
           >
             Review Production Calibration &amp; Quality
           </Link>
+          <Link href={expandedProjectWorkflowHref} scroll={false} className="inline-flex min-h-11 items-center text-sm font-semibold text-cyan-200 underline underline-offset-4 hover:text-white">
+            Review the OEM Customization Process
+          </Link>
         </div>
       </div>
     </section>
@@ -250,6 +278,7 @@ export default function PulseOximeterProductPage() {
     <main className="bg-white">
       <HeroSection />
       <PulseOximeterSelector specifications={<FingertipSpecifications />} />
+      <BuyerResourcesSection />
       <TechnologyPreviewSection />
       <FinalCtaSection />
     </main>

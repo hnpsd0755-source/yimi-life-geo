@@ -1,4 +1,5 @@
 import { siteUrl } from "@/data/siteUrl";
+import { getBuyingGuideHref, pulseOximeterBuyingGuides } from "@/data/pulseOximeterBuyingGuides";
 import type { Metadata } from "next";
 import { InsightsFeed } from "./InsightsFeed";
 
@@ -19,9 +20,15 @@ export default function InsightsPage() {
           </h1>
           <p className="mt-2 text-base leading-6 text-copy">For medical device brands and distributors.</p>
         </div>
-        <p className="mt-4 text-sm text-copy">Articles in preparation</p>
       </section>
-      <InsightsFeed />
+      <InsightsFeed publishedGuides={pulseOximeterBuyingGuides.map(({ slug, title, description, image }) => ({
+        title,
+        description,
+        href: getBuyingGuideHref(slug),
+        image: image.src,
+        imageAlt: image.alt,
+        containImage: image.fit === "contain",
+      }))} />
     </main>
   );
 }

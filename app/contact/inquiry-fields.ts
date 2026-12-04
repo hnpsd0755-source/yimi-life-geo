@@ -1,6 +1,7 @@
 import { productInquiries } from "@/data/productInquiries";
 
 export const pulseOximeterCategory = "Pulse Oximeter";
+export const privateLabelQuoteType = "private-label-quote";
 
 export const productCategories: readonly string[] = [
   pulseOximeterCategory,
@@ -22,3 +23,12 @@ export const inquiryFields = {
   shipDate: { label: "Target Ship Date", maxLength: 100, required: false },
   customization: { label: "Customization Needs", maxLength: 2000, required: false },
 };
+
+export function isInquiryFieldRequired(field: keyof typeof inquiryFields, isPrivateLabelQuote: boolean) {
+  if (isPrivateLabelQuote) {
+    if (field === "market" || field === "quantity") return true;
+    if (field === "request") return false;
+  }
+
+  return inquiryFields[field].required;
+}

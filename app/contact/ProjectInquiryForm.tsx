@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import { inquiryFields, productCategories } from "./inquiry-fields";
+import { inquiryFields, isInquiryFieldRequired, privateLabelQuoteType, productCategories } from "./inquiry-fields";
 
 const fieldClass = "min-w-0 rounded-lg border border-line bg-white px-3 py-2.5 text-sm text-ink focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-brand-600";
 const labelClass = "grid min-w-0 gap-1.5 text-sm font-semibold text-ink";
@@ -15,10 +15,12 @@ export function ProjectInquiryForm({
   selectedInterest,
   selectedCategory,
   initialRequest,
+  isPrivateLabelQuote = false,
 }: {
   selectedInterest?: string;
   selectedCategory?: string;
   initialRequest?: string;
+  isPrivateLabelQuote?: boolean;
 }) {
   const [status, setStatus] = useState<SubmissionStatus>({ kind: "idle" });
   const submitting = useRef(false);
@@ -74,6 +76,7 @@ export function ProjectInquiryForm({
       className="mt-6 rounded-2xl border border-line bg-white p-4 sm:mt-8 sm:p-7"
     >
       <fieldset disabled={status.kind === "submitting"} className="min-w-0">
+        {isPrivateLabelQuote && <input type="hidden" name="inquiryType" value={privateLabelQuoteType} />}
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <label className={labelClass}>
             Full Name *
@@ -88,39 +91,52 @@ export function ProjectInquiryForm({
             <input name="company" required maxLength={inquiryFields.company.maxLength} autoComplete="organization" className={fieldClass} />
           </label>
           <label className={labelClass}>
-            Target Market
-            <input name="market" maxLength={inquiryFields.market.maxLength} placeholder="e.g. Germany" className={fieldClass} />
+            {isPrivateLabelQuote ? "Target Market *" : "Target Market"}
+            <input name="market" required={isInquiryFieldRequired("market", isPrivateLabelQuote)} maxLength={inquiryFields.market.maxLength} placeholder="e.g. Germany" className={fieldClass} />
           </label>
+          {isPrivateLabelQuote ? (
+            <>
+              <input type="hidden" name="category" value={selectedCategory} />
+              <label className={labelClass}>
+                Estimated First-Order Quantity *
+                <input name="quantity" required={isInquiryFieldRequired("quantity", isPrivateLabelQuote)} maxLength={inquiryFields.quantity.maxLength} placeholder="e.g. 1,000 units" className={fieldClass} />
+              </label>
+            </>
+          ) : (
+            <label className={labelClass}>
+              Product Category *
+              <select name="category" required defaultValue={selectedCategory ?? ""} className={fieldClass}>
+                <option value="">Select a product category</option>
+                {productCategories.map((category) => (
+                  <option key={category} value={category}>{category}</option>
+                ))}
+              </select>
+            </label>
+          )}
           <label className={labelClass}>
-            Product Category *
-            <select name="category" required defaultValue={selectedCategory ?? ""} className={fieldClass}>
-              <option value="">Select a product category</option>
-              {productCategories.map((category) => (
-                <option key={category} value={category}>{category}</option>
-              ))}
-            </select>
-          </label>
-          <label className={labelClass}>
-            Models of Interest
-            <input name="models" defaultValue={selectedInterest} maxLength={inquiryFields.models.maxLength} className={fieldClass} />
+            {isPrivateLabelQuote ? "Models of Interest (optional)" : "Models of Interest"}
+            <input name="models" defaultValue={selectedInterest} maxLength={inquiryFields.models.maxLength} aria-describedby={isPrivateLabelQuote ? "quote-model-help" : undefined} className={fieldClass} />
+            {isPrivateLabelQuote && <span id="quote-model-help" className="text-xs font-normal text-copy">Leave blank if you would like us to recommend a model.</span>}
           </label>
         </div>
 
         <label className={`${labelClass} mt-4`}>
-          What Do You Need From Us? *
-          <textarea name="request" required rows={3} maxLength={inquiryFields.request.maxLength} defaultValue={initialRequest} placeholder="Quote, samples, specifications or another request." className={fieldClass} />
+          {isPrivateLabelQuote ? "Project Notes (optional)" : "What Do You Need From Us? *"}
+          <textarea name="request" required={isInquiryFieldRequired("request", isPrivateLabelQuote)} rows={3} maxLength={inquiryFields.request.maxLength} defaultValue={initialRequest} placeholder={isPrivateLabelQuote ? "e.g. Bluetooth option, branded packaging or market documents." : "Quote, samples, specifications or another request."} className={fieldClass} />
         </label>
 
         <details className="group mt-4 border-y border-line">
           <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-3 text-sm font-semibold text-brand-800 [&::-webkit-details-marker]:hidden">
-            Add quantity, timing or customization
+            {isPrivateLabelQuote ? "Add timing or customization" : "Add quantity, timing or customization"}
             <span aria-hidden="true" className="size-2 shrink-0 -translate-y-0.5 rotate-45 border-r border-b border-current group-open:translate-y-0.5 group-open:rotate-225" />
           </summary>
           <div className="grid grid-cols-1 gap-4 pb-4 sm:grid-cols-2">
-            <label className={labelClass}>
-              Expected Quantity
-              <input name="quantity" maxLength={inquiryFields.quantity.maxLength} className={fieldClass} />
-            </label>
+            {!isPrivateLabelQuote && (
+              <label className={labelClass}>
+                Expected Quantity
+                <input name="quantity" maxLength={inquiryFields.quantity.maxLength} className={fieldClass} />
+              </label>
+            )}
             <label className={labelClass}>
               Target Ship Date
               <input name="shipDate" maxLength={inquiryFields.shipDate.maxLength} className={fieldClass} />
@@ -141,13 +157,13 @@ export function ProjectInquiryForm({
           type="submit"
           className="button-primary mt-5 w-full cursor-pointer disabled:cursor-wait disabled:opacity-60 sm:w-auto"
         >
-          {status.kind === "submitting" ? "Submitting..." : "Submit Inquiry"}
+          {status.kind === "submitting" ? "Submitting..." : isPrivateLabelQuote ? "Submit Quote Request" : "Submit Inquiry"}
         </button>
       </fieldset>
 
       {status.kind === "success" && (
         <p ref={feedback} role="status" tabIndex={-1} className="mt-4 rounded-lg bg-brand-50 p-3 text-sm text-brand-800">
-          Your inquiry was submitted. We will follow up by email.
+          {isPrivateLabelQuote ? "Your quote request was submitted. We will follow up by email." : "Your inquiry was submitted. We will follow up by email."}
         </p>
       )}
       {status.kind === "error" && (

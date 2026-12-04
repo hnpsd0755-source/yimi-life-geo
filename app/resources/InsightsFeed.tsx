@@ -12,18 +12,30 @@ const categories = {
 
 type Category = keyof typeof categories;
 
-const topics: readonly {
+export type PublishedGuideCard = {
+  title: string;
+  description: string;
+  href: string;
+  image: string;
+  imageAlt: string;
+  containImage: boolean;
+};
+
+type InsightTopic = {
   category: Category;
   title: string;
   image: string;
   sectionStart?: boolean;
   containImage?: boolean;
   imageAlt?: string;
+  href?: string;
+  description?: string;
   related?: { href: string; label: string };
-}[] = [
+};
+
+const upcomingTopics: readonly InsightTopic[] = [
   {
     category: "buying-guides",
-    sectionStart: true,
     title: "Pulse Oximeter MOQ, Samples and Lead Times",
     image: "/oem-odm/process-sample-ai-v5.webp",
     related: { href: "/manufacturing-quality#ordering-terms", label: "View Fingertip Ordering Terms" },
@@ -66,8 +78,16 @@ const topics: readonly {
 
 const filters = [["all", "All Topics"], ...Object.entries(categories)] as const;
 
-export function InsightsFeed() {
+export function InsightsFeed({ publishedGuides }: { publishedGuides: readonly PublishedGuideCard[] }) {
   const [selected, setSelected] = useState<string>("all");
+  const topics: readonly InsightTopic[] = [
+    ...publishedGuides.map((guide, index) => ({
+      ...guide,
+      category: "buying-guides" as const,
+      sectionStart: index === 0,
+    })),
+    ...upcomingTopics,
+  ];
   const visibleTopics = selected === "all" ? topics : topics.filter(({ category }) => category === selected);
 
   return (
@@ -89,7 +109,7 @@ export function InsightsFeed() {
 
       <p className="sr-only" role="status">{visibleTopics.length} topics shown</p>
       <ul id="insights-topics" role="list" aria-label="Insights topics" className="mt-6 grid gap-x-6 gap-y-7 sm:grid-cols-2 lg:grid-cols-3">
-        {visibleTopics.map(({ category, containImage, image, imageAlt, sectionStart, title, related }) => (
+        {visibleTopics.map(({ category, containImage, image, imageAlt, sectionStart, title, href, description, related }) => (
           <li key={title} id={sectionStart ? category : undefined} className="min-w-0 scroll-mt-28 border-b border-line pb-5">
             <article>
               <div className="relative aspect-[16/9] overflow-hidden rounded-xl bg-canvas">
@@ -102,7 +122,10 @@ export function InsightsFeed() {
                 />
               </div>
               <p className="mt-3 text-xs font-semibold tracking-wide text-brand-800">{categories[category]}</p>
-              <h2 className="mt-1.5 text-lg leading-snug font-semibold text-pretty sm:text-xl">{title}</h2>
+              <h2 className="mt-1.5 text-lg leading-snug font-semibold text-pretty sm:text-xl">
+                {href ? <Link href={href} className="hover:text-brand-800 hover:underline underline-offset-4">{title}</Link> : title}
+              </h2>
+              {description && <p className="mt-2 text-sm leading-6 text-copy">{description}</p>}
               {related && (
                 <Link href={related.href} className="mt-1 inline-flex min-h-11 items-center text-sm font-semibold text-brand-800 underline underline-offset-4">
                   {related.label}

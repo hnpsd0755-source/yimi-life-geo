@@ -51,6 +51,15 @@ export default async function ContactPage({ searchParams }: PageProps<"/contact"
     product === "pulse-oximeter" || pulseInterest ? pulseOximeterCategory : undefined
   );
   const isSampleRequest = request === "sample" && selectedCategory === pulseOximeterCategory;
+  const isPrivateLabelQuote = request === "quote" && selectedCategory === pulseOximeterCategory;
+  const title = isPrivateLabelQuote
+    ? "Request a Private-Label Pulse Oximeter Quote"
+    : isSampleRequest ? "Request a Pulse Oximeter Sample" : "OEM/ODM Inquiry";
+  const introduction = isPrivateLabelQuote
+    ? "Share your target market and estimated first order. We can quote your chosen model or recommend options with an indicative quote."
+    : isSampleRequest
+      ? "Tell us which model you want to evaluate. We will confirm sample availability and timing by email."
+      : "Tell us what you need. We will follow up by email.";
 
   return (
     <main className="bg-canvas text-ink">
@@ -61,12 +70,10 @@ export default async function ContactPage({ searchParams }: PageProps<"/contact"
       <section id="project-inquiry" className="site-container scroll-mt-24 py-9 sm:py-12" aria-labelledby="inquiry-title">
         <div className="mx-auto max-w-[46rem]">
           <h1 id="inquiry-title" className="text-3xl font-semibold tracking-tight sm:text-5xl">
-            {isSampleRequest ? "Request a Pulse Oximeter Sample" : "OEM/ODM Inquiry"}
+            {title}
           </h1>
           <p className="mt-3 text-sm leading-6 text-copy sm:text-base">
-            {isSampleRequest
-              ? "Tell us which model you want to evaluate. We will confirm sample availability and timing by email."
-              : "Tell us what you need. We will follow up by email."}
+            {introduction}
           </p>
           {isSampleRequest && !selectedInterest && (
             <Link href="/products/pulse-oximeter#pulse-oximeter-models" className="mt-2 inline-flex min-h-11 items-center text-sm font-semibold text-brand-800 underline underline-offset-4">
@@ -74,10 +81,11 @@ export default async function ContactPage({ searchParams }: PageProps<"/contact"
             </Link>
           )}
           <ProjectInquiryForm
-            key={JSON.stringify([selectedCategory, selectedInterest, isSampleRequest])}
+            key={JSON.stringify([selectedCategory, selectedInterest, isSampleRequest, isPrivateLabelQuote])}
             selectedInterest={selectedInterest}
             selectedCategory={selectedCategory}
             initialRequest={isSampleRequest ? "I'd like to request a sample." : undefined}
+            isPrivateLabelQuote={isPrivateLabelQuote}
           />
         </div>
       </section>

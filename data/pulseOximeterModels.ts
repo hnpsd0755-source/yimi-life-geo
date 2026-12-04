@@ -375,7 +375,7 @@ export function getPulseOximeterDetailHref(modelCode: string) {
   return `/products/pulse-oximeter/${modelCode.toLowerCase()}`;
 }
 
-export function getPulseOximeterInquiryHref(selection?: string, request?: "sample") {
+export function getPulseOximeterInquiryHref(selection?: string, request?: "sample" | "quote") {
   const query = new URLSearchParams();
   if (selection) query.set("interest", selection);
   else query.set("product", "pulse-oximeter");

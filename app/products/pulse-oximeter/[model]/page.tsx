@@ -85,11 +85,11 @@ export default async function PulseOximeterModelPage({ params }: ModelPageProps)
                 ))}
               </dl>
               <div className="mt-5 flex flex-wrap gap-2">
-                <Link href={getPulseOximeterInquiryHref(model, "sample")} className="button-primary">
-                  Request a Sample
+                <Link href={getPulseOximeterInquiryHref(model, "quote")} className="button-primary">
+                  Request a Private-Label Quote
                 </Link>
-                <Link href={getPulseOximeterInquiryHref(model)} className="button-secondary">
-                  Inquire About {model}
+                <Link href={getPulseOximeterInquiryHref(model, "sample")} className="button-secondary">
+                  Request a Sample
                 </Link>
               </div>
             </div>

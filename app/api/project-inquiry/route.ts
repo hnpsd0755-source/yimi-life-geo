@@ -1,4 +1,4 @@
-import { inquiryFields, productCategories } from "../../contact/inquiry-fields";
+import { inquiryFields, isInquiryFieldRequired, privateLabelQuoteType, productCategories, pulseOximeterCategory } from "../../contact/inquiry-fields";
 
 const maxBodyBytes = 32 * 1024;
 const inquiryRecipient = "info@yimilife.com";
@@ -40,21 +40,25 @@ export async function POST(request: Request) {
   if (!body || typeof body !== "object") return invalid();
 
   const values = body as Record<string, unknown>;
-  const { submissionId } = values;
+  const { submissionId, inquiryType } = values;
   if (typeof submissionId !== "string" || !submissionIdPattern.test(submissionId) || values.website) {
     return invalid();
   }
 
-  const lines: string[] = [];
+  const isPrivateLabelQuote = inquiryType === privateLabelQuoteType;
+  if (inquiryType !== undefined && !isPrivateLabelQuote) return invalid();
+
+  const lines: string[] = isPrivateLabelQuote ? ["Request Type:\nPrivate-label pulse oximeter quote"] : [];
   let replyTo = "";
-  for (const [key, field] of Object.entries(inquiryFields)) {
+  for (const key of Object.keys(inquiryFields) as (keyof typeof inquiryFields)[]) {
+    const field = inquiryFields[key];
     const raw = values[key];
     if (raw !== undefined && typeof raw !== "string") return invalid();
     const value = raw?.trim() ?? "";
-    if (value.length > field.maxLength || (field.required && !value)) return invalid();
+    if (value.length > field.maxLength || (isInquiryFieldRequired(key, isPrivateLabelQuote) && !value)) return invalid();
     if (!value) continue;
 
-    if (key === "category" && !productCategories.includes(value)) return invalid();
+    if (key === "category" && (!productCategories.includes(value) || (isPrivateLabelQuote && value !== pulseOximeterCategory))) return invalid();
     if (key === "email") {
       if (!emailPattern.test(value)) return invalid();
       replyTo = value;
@@ -83,7 +87,7 @@ export async function POST(request: Request) {
       from,
       to: [inquiryRecipient],
       reply_to: replyTo,
-      subject: "New inquiry from the YimiLife website",
+      subject: isPrivateLabelQuote ? "New YimiLife private-label pulse oximeter quote request" : "New inquiry from the YimiLife website",
       text: lines.join("\n\n"),
     }),
     signal: AbortSignal.timeout(8000),
