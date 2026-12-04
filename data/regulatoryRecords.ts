@@ -49,6 +49,31 @@ export const regulatoryMilestones = [
   },
 ];
 
+export const historicalRegulatoryMilestones = [
+  {
+    date: "2019-10-18",
+    month: "October 2019",
+    title: "U.S. FDA 510(k) decision",
+    scope: "The decision letter lists pulse oximeter models YM101, YM201 and YM301.",
+    number: "K191430",
+    sourceUrl: "https://www.accessdata.fda.gov/cdrh_docs/pdf19/K191430.pdf",
+  },
+  {
+    date: "2020-03-20",
+    month: "March 2020",
+    title: "EC Certificate under the Medical Devices Directive",
+    scope: "TÜV SÜD Product Service GmbH certified the quality assurance system for pulse oximeters under Directive 93/42/EEC, Annex II, excluding section 4.",
+    number: "G1 104553 0001 Rev. 00",
+  },
+  {
+    date: "2020-03-20",
+    month: "March 2020",
+    title: "EN ISO 13485:2016 quality system certificate",
+    scope: "TÜV SÜD Product Service GmbH certified the quality system for pulse oximeter design, development, production and distribution.",
+    number: "Q5 104553 0002 Rev. 00",
+  },
+];
+
 export const fdaK240092ModelNames = new Set([
   "YM101", "YM102", "YM103", "YM104", "YM201", "YM301", "YM202", "YM302",
   "YM111", "YM112", "YM113", "YM114", "YM211", "YM212", "YM314", "YM601",

@@ -1,4 +1,4 @@
-import { regulatoryMilestones } from "@/data/regulatoryRecords";
+import { historicalRegulatoryMilestones, regulatoryMilestones } from "@/data/regulatoryRecords";
 import { siteUrl } from "@/data/siteUrl";
 import type { Metadata } from "next";
 import Image from "next/image";
@@ -180,6 +180,34 @@ export default function AboutPage() {
               </li>
             ))}
           </ol>
+
+          <section className="mt-6 rounded-xl border border-line bg-white/60 px-4 py-4 sm:px-6" aria-labelledby="earlier-regulatory-records">
+            <h3 id="earlier-regulatory-records" className="scroll-mt-28 text-lg font-semibold tracking-tight">
+              Earlier Regulatory &amp; Quality Records
+            </h3>
+            <ol className="mt-2 divide-y divide-line">
+              {historicalRegulatoryMilestones.map(({ date, month, title, scope, number, sourceUrl }) => (
+                <li key={number} className="grid gap-x-6 gap-y-1 py-3 last:pb-0 sm:grid-cols-[7rem_minmax(0,1fr)]">
+                  <time dateTime={date} className="text-sm font-semibold leading-6 text-brand-800">{month}</time>
+                  <div className="min-w-0">
+                    <h4 className="text-sm font-semibold leading-6">{title}</h4>
+                    <p className="text-sm leading-6 text-copy">{scope}</p>
+                    {sourceUrl ? (
+                      <a
+                        href={sourceUrl}
+                        aria-label={`Read FDA decision letter ${number} (PDF)`}
+                        className="inline-flex min-h-11 w-fit items-center gap-2 text-sm font-semibold text-brand-800 underline decoration-brand-300 underline-offset-4 hover:decoration-current"
+                      >
+                        {number} <ArrowIcon />
+                      </a>
+                    ) : (
+                      <p className="mt-1 text-sm font-medium text-copy">{number}</p>
+                    )}
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </section>
         </div>
       </section>
 
