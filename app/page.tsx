@@ -45,7 +45,7 @@ const productFamilies = [
   {
     title: "Wearable Monitoring Devices",
     description: "Explore the YW01 wrist pulse oximeter and wearable temperature patch.",
-    image: "/products/wearable/yw01.webp",
+    image: "/products/wearable/yw01-silicone-sensor.webp",
     imageAlt: "YW01 wrist pulse oximeter with its external finger sensor",
     href: "/products/wearable-monitoring",
     cta: "View Wearable Devices",
@@ -68,7 +68,7 @@ const heroModels = [
   },
   {
     label: "YW01 Wrist Oximeter",
-    image: "/products/wearable/yw01.webp",
+    image: "/products/wearable/yw01-silicone-sensor.webp",
     alt: "YW01 wrist pulse oximeter with its external finger sensor",
     sizes: "(min-width: 640px) 290px, 44vw",
   },

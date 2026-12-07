@@ -3,8 +3,9 @@
 import Image from "next/image";
 import { useState } from "react";
 
-export function ModelPhotoGallery({ model, photos }: {
+export function ModelPhotoGallery({ model, photos, compact = false }: {
   model: string;
+  compact?: boolean;
   photos: readonly { label: string; src: string }[];
 }) {
   const [selected, setSelected] = useState(0);
@@ -12,7 +13,7 @@ export function ModelPhotoGallery({ model, photos }: {
 
   return (
     <div className="min-w-0">
-      <div className="relative flex aspect-[4/3] items-center justify-center overflow-hidden rounded-2xl border border-line bg-white">
+      <div className={compact ? "relative aspect-[16/9] overflow-hidden rounded-xl bg-canvas" : "relative flex aspect-[4/3] items-center justify-center overflow-hidden rounded-2xl border border-line bg-white"}>
         {photo ? (
           <Image
             src={photo.src}
@@ -20,14 +21,14 @@ export function ModelPhotoGallery({ model, photos }: {
             fill
             preload={selected === 0}
             sizes="(min-width: 1024px) 540px, calc(100vw - 48px)"
-            className="object-contain p-4 sm:p-6"
+            className={compact ? "object-contain p-2 mix-blend-multiply" : "object-contain p-4 sm:p-6"}
           />
         ) : (
           <p className="px-4 text-sm text-copy">Photo pending for {model}.</p>
         )}
       </div>
       {photos.length > 1 && (
-        <div role="group" aria-label="Product photos" className="mt-3 flex flex-wrap gap-2">
+        <div role="group" aria-label={compact ? `${model} appearance options` : "Product photos"} className="mt-3 flex flex-wrap gap-2">
           {photos.map(({ label, src }, index) => (
             <button
               key={src}

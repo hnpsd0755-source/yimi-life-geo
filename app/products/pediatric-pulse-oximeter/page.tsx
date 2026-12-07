@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
-import { pulseOximeterImages } from "@/data/pulseOximeterImages";
+import { ModelPhotoGallery } from "@/components/products/pulse-oximeter/ModelPhotoGallery";
+import { pediatricPulseOximeterDesigns, pulseOximeterImages } from "@/data/pulseOximeterImages";
 import { getPulseOximeterDetailHref, getPulseOximeterInquiryHref } from "@/data/pulseOximeterModels";
 import { siteUrl } from "@/data/siteUrl";
 
@@ -16,10 +16,7 @@ export const metadata: Metadata = {
   openGraph: { title, description, url: canonical, type: "website", images: [pulseOximeterImages.YM601] },
 };
 
-const designs = [
-  { model: "YM601", name: "Panda design" },
-  { model: "YM603", name: "Elephant design" },
-] as const;
+const models = ["YM601", "YM603"] as const;
 
 export default function PediatricPulseOximeterPage() {
   return (
@@ -31,7 +28,7 @@ export default function PediatricPulseOximeterPage() {
           </Link>
           <h1 className="mt-2 text-4xl font-semibold tracking-tight text-balance sm:text-5xl">Pediatric Fingertip Pulse Oximeters</h1>
           <p className="mt-4 max-w-2xl text-base leading-7 text-copy">
-            Compare the YM601 panda and YM603 elephant designs for your private-label fingertip oximeter order.
+            Compare pediatric fingertip oximeter designs for your private-label order. Select a photo to see the designs for each model.
           </p>
           <div className="mt-5">
             <Link href={getPulseOximeterInquiryHref("YM06 Child", "quote")} className="button-primary">Request a Private-Label Quote</Link>
@@ -42,18 +39,15 @@ export default function PediatricPulseOximeterPage() {
       <section className="site-container py-8 sm:py-10" aria-labelledby="pediatric-models">
         <h2 id="pediatric-models" className="text-2xl font-semibold tracking-tight sm:text-3xl">Compare YM601 and YM603</h2>
         <p className="mt-2 text-sm leading-6 text-copy">
-          Both designs have a 0.96-inch TFT display and an optional buzzer. Review the selected model’s documentation for the intended user group and destination market.
+          Both models have a 0.96-inch TFT display and an optional buzzer. Review the selected model’s documentation for the intended user group and destination market.
         </p>
         <div className="mt-5 grid gap-4 sm:grid-cols-2 sm:gap-6">
-          {designs.map(({ model, name }) => (
-            <article key={model} className="overflow-hidden rounded-xl border border-line">
-              <div className="relative aspect-[16/9] bg-canvas">
-                <Image src={pulseOximeterImages[model]} alt={`${model} fingertip pulse oximeter in the ${name.toLowerCase()}`} fill loading={model === "YM601" ? "eager" : "lazy"} sizes="(min-width: 1280px) 600px, (min-width: 640px) 45vw, 90vw" className="object-contain mix-blend-multiply" />
-              </div>
-              <div className="p-4 sm:p-5">
-                <h3 className="text-xl font-semibold">{model}</h3>
-                <p className="mt-1 text-sm text-copy">{name}</p>
-                <div className="mt-4 flex flex-wrap gap-3">
+          {models.map((model) => (
+            <article key={model} className="flex flex-col rounded-xl border border-line p-4 sm:p-5">
+              <h3 className="mb-3 text-xl font-semibold">{model}</h3>
+              <ModelPhotoGallery model={model} photos={pediatricPulseOximeterDesigns[model]} compact />
+              <div className="mt-auto pt-4">
+                <div className="flex flex-wrap gap-3">
                   <Link href={getPulseOximeterDetailHref(model)} className="button-secondary">View {model} Details</Link>
                   <Link href={getPulseOximeterInquiryHref(model, "quote")} className="button-primary">Quote {model}</Link>
                 </div>

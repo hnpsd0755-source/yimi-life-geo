@@ -64,7 +64,7 @@ const upcomingTopics: readonly InsightTopic[] = [
   {
     category: "product-insights",
     title: "How the YW01 Wrist Pulse Oximeter Works with Its External Finger Sensor",
-    image: "/products/wearable/yw01.webp",
+    image: "/products/wearable/yw01-silicone-sensor.webp",
     containImage: true,
     imageAlt: "YW01 wrist pulse oximeter with its external finger sensor",
     related: { href: "/products/wearable-monitoring/yw01", label: "View YW01 Specifications" },

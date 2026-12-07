@@ -41,7 +41,7 @@ export default function WearableMonitoringPage() {
       <ProductPageHero
         title="Wearable Monitoring Devices"
         description="Explore YW01 wrist pulse oximetry and the wearable temperature patch for OEM/ODM projects."
-        image={{ src: "/products/wearable/yw01.webp", alt: "YW01 wrist pulse oximeter with its external finger sensor" }}
+        image={{ src: "/products/wearable/yw01-silicone-sensor.webp", alt: "YW01 wrist pulse oximeter with its external finger sensor" }}
       >
         <a href="#lineup" className="button-primary">Explore Devices</a>
         <Link href={getProductInquiryHref("wearable-monitoring")} className="button-secondary">Discuss a Project</Link>
@@ -69,7 +69,7 @@ export default function WearableMonitoringPage() {
             </dl>
             <div className="mt-5 flex flex-wrap gap-3">
               <Link href="/products/wearable-monitoring/yw01" className="button-secondary">View YW01 Details</Link>
-              <Link href={getProductInquiryHref("wearable-monitoring", "YW01")} className="button-primary">Ask About YW01</Link>
+              <Link href={getProductInquiryHref("wearable-monitoring", "YW01")} className="button-primary">Request a YW01 Quote</Link>
             </div>
           </article>
 
