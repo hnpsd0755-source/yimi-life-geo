@@ -49,7 +49,7 @@ const productFamilies = [
     imageAlt: "YW01 wrist pulse oximeter with its external finger sensor",
     href: "/products/wearable-monitoring",
     cta: "View Wearable Devices",
-    relatedLink: { label: "Wearable temperature patch", href: "/products/wearable-monitoring#temperature-patch" },
+    relatedLink: { label: "Wearable temperature patch", href: "/products/wearable-temperature-patch" },
   },
 ];
 

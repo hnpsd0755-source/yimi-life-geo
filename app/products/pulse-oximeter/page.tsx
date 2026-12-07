@@ -273,12 +273,31 @@ function FinalCtaSection() {
   );
 }
 
+function MorePulseOximeterProducts() {
+  return (
+    <section className="site-section-compact site-container" aria-labelledby="more-oximeter-title">
+      <h2 id="more-oximeter-title" className="text-2xl font-semibold tracking-tight text-ink">More Pulse Oximeter Products</h2>
+      <div className="mt-4 grid gap-3 sm:grid-cols-2">
+        <Link href="/products/pediatric-pulse-oximeter" className="block rounded-xl border border-line p-4 hover:border-brand-500 sm:p-5">
+          <span className="block font-semibold text-brand-800">Pediatric Fingertip Pulse Oximeters</span>
+          <span className="mt-1 block text-sm text-copy">Compare YM601 and YM603</span>
+        </Link>
+        <Link id="handheld-section" href="/products/handheld-pulse-oximeter" className="block scroll-mt-28 rounded-xl border border-line p-4 hover:border-brand-500 sm:p-5">
+          <span className="block font-semibold text-brand-800">Handheld Pulse Oximeters</span>
+          <span className="mt-1 block text-sm text-copy">Compare YH01 and YH02</span>
+        </Link>
+      </div>
+    </section>
+  );
+}
+
 export default function PulseOximeterProductPage() {
   return (
     <main className="bg-white">
       <HeroSection />
       <PulseOximeterSelector specifications={<FingertipSpecifications />} />
       <BuyerResourcesSection />
+      <MorePulseOximeterProducts />
       <TechnologyPreviewSection />
       <FinalCtaSection />
     </main>

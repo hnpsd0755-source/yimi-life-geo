@@ -94,7 +94,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
     })),
     ...[
       "/products",
+      "/products/pediatric-pulse-oximeter",
+      "/products/handheld-pulse-oximeter",
       "/products/wearable-monitoring/yw01",
+      "/products/wearable-temperature-patch",
       "/technology/low-perfusion-spo2",
       "/technology/motion-artifact-rejection",
       "/technology/skin-tone-fairness",

@@ -2,6 +2,7 @@ import { siteUrl } from "@/data/siteUrl";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { findProductInquiry } from "@/data/productInquiries";
+import { handheldPulseOximeterInterest, handheldPulseOximeterModels } from "@/data/handheldPulseOximeters";
 import { pulseOximeterModels } from "@/data/pulseOximeterModels";
 import { pulseOximeterCategory } from "./inquiry-fields";
 import { ProjectInquiryForm } from "./ProjectInquiryForm";
@@ -39,9 +40,11 @@ export default async function ContactPage({ searchParams }: PageProps<"/contact"
   const inquiry = typeof product === "string"
     ? findProductInquiry(legacyWearable ? "wearable-monitoring" : product)
     : undefined;
+  const isHandheldInterest = interest === handheldPulseOximeterInterest ||
+    handheldPulseOximeterModels.some(({ model }) => model === interest);
   const pulseInterest =
-    typeof interest === "string" &&
-    pulseOximeterModels.some((model) => model.model === interest || model.appearanceSeries === interest)
+    typeof interest === "string" && (isHandheldInterest ||
+      pulseOximeterModels.some(({ model, appearanceSeries }) => model === interest || appearanceSeries === interest))
       ? interest
       : undefined;
   const selectedInterest = inquiry
@@ -51,7 +54,7 @@ export default async function ContactPage({ searchParams }: PageProps<"/contact"
     product === "pulse-oximeter" || pulseInterest ? pulseOximeterCategory : undefined
   );
   const isSampleRequest = request === "sample" && selectedCategory === pulseOximeterCategory;
-  const isPrivateLabelQuote = request === "quote" && selectedCategory === pulseOximeterCategory;
+  const isPrivateLabelQuote = request === "quote" && selectedCategory === pulseOximeterCategory && !isHandheldInterest;
   const title = isPrivateLabelQuote
     ? "Request a Private-Label Pulse Oximeter Quote"
     : isSampleRequest ? "Request a Pulse Oximeter Sample" : "OEM/ODM Inquiry";

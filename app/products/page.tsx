@@ -39,7 +39,7 @@ const catalogProducts = [
     direction: "Project Review",
     image: "/homepage/P2/products/handheld-oximeter/handheld-oximeter-02.jpg",
     imageAlt: "YimiLife handheld pulse oximeter product format",
-    href: "/products/pulse-oximeter#handheld-section",
+    href: "/products/handheld-pulse-oximeter",
   },
   {
     name: "Blood Pressure Monitor",

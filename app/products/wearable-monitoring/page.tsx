@@ -76,12 +76,10 @@ export default function WearableMonitoringPage() {
           <article id="temperature-patch" className="flex scroll-mt-28 flex-col items-start rounded-xl border border-brand-200 bg-brand-50 p-5 sm:p-6">
             <h3 className="text-2xl font-semibold tracking-tight">Wearable Temperature Patch</h3>
             <p className="mt-2 max-w-md text-sm leading-6 text-copy">Ask about the wearable format and product information for your intended use and market.</p>
-            <Link
-              href={getProductInquiryHref("wearable-monitoring", "Wearable Temperature Patch")}
-              className="button-secondary mt-5"
-            >
-              Ask About Temperature Patch
-            </Link>
+            <div className="mt-5 flex flex-wrap gap-3">
+              <Link href="/products/wearable-temperature-patch" className="button-secondary">View Product Details</Link>
+              <Link href={getProductInquiryHref("wearable-monitoring", "Wearable Temperature Patch")} className="button-primary">Ask About Temperature Patch</Link>
+            </div>
           </article>
         </div>
         <div className="mt-5">
@@ -90,7 +88,7 @@ export default function WearableMonitoringPage() {
             columns={["Product", "Measurement", "Format"]}
             rows={[
               { key: "yw01", label: <Link href="/products/wearable-monitoring/yw01" className="text-brand-800 underline underline-offset-4">YW01</Link>, values: ["SpO₂ and pulse rate", "Wrist unit with external finger sensor"] },
-              { key: "temperature-patch", label: <a href="#temperature-patch" className="text-brand-800 underline underline-offset-4">Temperature Patch</a>, values: ["Temperature", "Wearable patch"] },
+              { key: "temperature-patch", label: <Link href="/products/wearable-temperature-patch" className="text-brand-800 underline underline-offset-4">Temperature Patch</Link>, values: ["Temperature", "Wearable patch"] },
             ]}
           />
         </div>

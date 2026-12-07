@@ -151,8 +151,8 @@ const productMapping = [
   {
     family: "Handheld Pulse Oximeters",
     relevance:
-      "External-probe signal stability and extended SpO2 monitoring configuration for YH01 / YH02 handheld directions.",
-    href: "/products/pulse-oximeter#handheld-section",
+      "YH01 and YH02 handheld models use an external SpO₂ sensor and offer a choice of LED or TFT display.",
+    href: "/products/handheld-pulse-oximeter",
   },
   {
     family: "YW01 Wrist Pulse Oximeter",
