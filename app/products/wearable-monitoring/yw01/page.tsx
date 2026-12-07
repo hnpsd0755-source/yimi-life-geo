@@ -33,6 +33,7 @@ export default function YW01DetailPage() {
       >
         <Link href={getProductInquiryHref("wearable-monitoring", "YW01")} className="button-primary">Request a YW01 Quote</Link>
         <a href="#specification-title" className="button-secondary">View Specifications</a>
+        <Link href="/products/wearable-monitoring#wearable-pulse-oximeters" className="inline-flex min-h-11 items-center text-sm font-semibold text-brand-800 underline underline-offset-4">View Wearable Pulse Oximeters</Link>
       </ProductPageHero>
       <section className="site-section-compact site-container" aria-labelledby="yw01-sensors">
         <h2 id="yw01-sensors" className="text-3xl font-semibold tracking-tight">External Finger Sensor Designs</h2>
@@ -72,7 +73,6 @@ export default function YW01DetailPage() {
             <Link href="/manufacturing-quality#model-documentation" className="inline-flex min-h-11 items-center text-sm font-semibold text-brand-800 underline underline-offset-4">View Document Library</Link>
             <Link href="/oem-odm#bluetooth-sdk" className="inline-flex min-h-11 items-center text-sm font-semibold text-brand-800 underline underline-offset-4">View ODM Connectivity</Link>
             <Link href="/technology#wearable-applications" className="inline-flex min-h-11 items-center text-sm font-semibold text-brand-800 underline underline-offset-4">Explore Wearable Engineering</Link>
-            <Link href="/products/wearable-monitoring#lineup" className="inline-flex min-h-11 items-center text-sm font-semibold text-brand-800 underline underline-offset-4">Compare Wearable Products</Link>
           </div>
         </div>
       </section>

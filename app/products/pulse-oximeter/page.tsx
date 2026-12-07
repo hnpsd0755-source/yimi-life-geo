@@ -24,7 +24,7 @@ const pulseOximeterProductTypes = [
   },
   {
     title: "Wearable Pulse Oximeters",
-    href: "/products/wearable-monitoring/yw01",
+    href: "/products/wearable-monitoring#wearable-pulse-oximeters",
     image: "/products/wearable/yw01-silicone-sensor.webp",
     alt: "YW01 wrist pulse oximeter with its silicone finger sensor",
   },

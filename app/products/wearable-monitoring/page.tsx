@@ -10,7 +10,7 @@ import { getProductInquiryHref } from "@/data/productInquiries";
 
 const canonical = siteUrl("/products/wearable-monitoring");
 const title = "Wearable Monitoring Devices | YimiLife OEM/ODM";
-const description = "Explore the YW01 wrist pulse oximeter and wearable temperature patch for OEM/ODM projects. View YW01 specifications and request product information.";
+const description = "Explore YimiLife wearable monitoring products for OEM/ODM projects, including the YW01 wrist pulse oximeter, YS01 infant foot-worn pulse oximeter and wearable temperature patch.";
 
 export const metadata: Metadata = {
   title,
@@ -40,16 +40,16 @@ export default function WearableMonitoringPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbs) }} />
       <ProductPageHero
         title="Wearable Monitoring Devices"
-        description="Explore YW01 wrist pulse oximetry and the wearable temperature patch for OEM/ODM projects."
+        description="Explore YW01 wrist and YS01 infant foot-worn pulse oximeters, plus the wearable temperature patch."
         image={{ src: "/products/wearable/yw01-silicone-sensor.webp", alt: "YW01 wrist pulse oximeter with its external finger sensor" }}
       >
         <a href="#lineup" className="button-primary">Explore Devices</a>
         <Link href={getProductInquiryHref("wearable-monitoring")} className="button-secondary">Discuss a Project</Link>
       </ProductPageHero>
 
-      <section id="lineup" className="site-section-compact site-container scroll-mt-24" aria-labelledby="wearable-lineup-title">
-        <h2 id="wearable-lineup-title" className="text-3xl font-semibold tracking-tight sm:text-4xl">Wearable Products</h2>
-        <div className="mt-5 grid gap-4 md:grid-cols-[1.2fr_0.8fr] lg:gap-5">
+      <section id="lineup" className="site-section-compact site-container scroll-mt-24" aria-labelledby="wearable-pulse-oximeters">
+        <h2 id="wearable-pulse-oximeters" className="scroll-mt-28 text-3xl font-semibold tracking-tight sm:text-4xl">Wearable Pulse Oximeters</h2>
+        <div className="mt-5 grid gap-4 md:grid-cols-2 lg:gap-5">
           <article id="yw01" className="scroll-mt-28 rounded-xl border border-line p-5 sm:p-6">
             <h3 className="text-2xl font-semibold tracking-tight">YW01 Wrist Pulse Oximeter</h3>
             <p className="mt-2 text-sm leading-6 text-copy">Wrist-worn SpO₂ and pulse rate monitoring with an external finger sensor.</p>
@@ -73,24 +73,35 @@ export default function WearableMonitoringPage() {
             </div>
           </article>
 
-          <article id="temperature-patch" className="flex scroll-mt-28 flex-col items-start rounded-xl border border-brand-200 bg-brand-50 p-5 sm:p-6">
-            <h3 className="text-2xl font-semibold tracking-tight">Wearable Temperature Patch</h3>
-            <p className="mt-2 max-w-md text-sm leading-6 text-copy">Ask about the wearable format and product information for your intended use and market.</p>
-            <div className="mt-5 flex flex-wrap gap-3">
-              <Link href="/products/wearable-temperature-patch" className="button-secondary">View Product Details</Link>
-              <Link href={getProductInquiryHref("wearable-monitoring", "Wearable Temperature Patch")} className="button-primary">Ask About Temperature Patch</Link>
+          <article id="ys01" className="flex scroll-mt-28 flex-col items-start rounded-xl border border-line p-5 sm:p-6">
+            <h3 className="text-2xl font-semibold tracking-tight">YS01 Infant Foot-Worn Pulse Oximeter</h3>
+            <p className="mt-2 text-sm leading-6 text-copy">Request model specifications and documentation for your target market.</p>
+            <div className="mt-auto pt-5">
+              <Link href={getProductInquiryHref("wearable-monitoring", "YS01")} className="button-primary">Ask About YS01</Link>
             </div>
           </article>
         </div>
+
         <div className="mt-5">
           <ProductComparisonTable
-            title="Wearable monitoring product comparison"
+            title="Wearable pulse oximeter comparison"
             columns={["Product", "Measurement", "Format"]}
             rows={[
               { key: "yw01", label: <Link href="/products/wearable-monitoring/yw01" className="text-brand-800 underline underline-offset-4">YW01</Link>, values: ["SpO₂ and pulse rate", "Wrist unit with external finger sensor"] },
-              { key: "temperature-patch", label: <Link href="/products/wearable-temperature-patch" className="text-brand-800 underline underline-offset-4">Temperature Patch</Link>, values: ["Temperature", "Wearable patch"] },
+              { key: "ys01", label: <a href="#ys01" className="text-brand-800 underline underline-offset-4">YS01</a>, values: ["SpO₂", "Infant foot-worn unit"] },
             ]}
           />
+        </div>
+      </section>
+
+      <section id="temperature-patch" className="site-container scroll-mt-28 pb-8 sm:pb-12" aria-labelledby="temperature-patch-title">
+        <div className="rounded-xl border border-brand-200 bg-brand-50 p-5 sm:p-6">
+          <h2 id="temperature-patch-title" className="text-2xl font-semibold tracking-tight">Wearable Temperature Patch</h2>
+          <p className="mt-2 max-w-md text-sm leading-6 text-copy">Ask about product information for your intended use and market.</p>
+          <div className="mt-4 flex flex-wrap gap-3">
+            <Link href="/products/wearable-temperature-patch" className="button-secondary">View Product Details</Link>
+            <Link href={getProductInquiryHref("wearable-monitoring", "Wearable Temperature Patch")} className="button-primary">Ask About Temperature Patch</Link>
+          </div>
         </div>
       </section>
 

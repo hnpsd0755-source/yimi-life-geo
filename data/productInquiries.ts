@@ -7,7 +7,7 @@ export const productInquiries = {
   },
   "wearable-monitoring": {
     label: "Wearable Monitoring Devices",
-    interests: ["YW01", "Wearable Temperature Patch"],
+    interests: ["YW01", "YS01", "Wearable Temperature Patch"],
   },
   nebulizers: {
     label: "Nebulizers",
