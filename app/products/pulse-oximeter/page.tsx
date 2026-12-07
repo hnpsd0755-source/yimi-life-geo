@@ -2,17 +2,33 @@ import Image from "next/image";
 import Link from "next/link";
 
 import { PulseOximeterSelector } from "@/components/products/pulse-oximeter/PulseOximeterSelector";
+import { handheldPulseOximeterModels } from "@/data/handheldPulseOximeters";
 import { expandedProjectWorkflowHref } from "@/data/oemWorkflowNavigation";
 import { getPulseOximeterDetailHref, getPulseOximeterInquiryHref, pulseOximeterModels } from "@/data/pulseOximeterModels";
 import { getBuyingGuideHref, pulseOximeterGuideSlugs } from "@/data/pulseOximeterBuyingGuides";
 import { pulseOximeterImages } from "@/data/pulseOximeterImages";
 import { fingertipDimensions, fingertipTechnicalSpecifications } from "./_data/fingertip-specifications";
 
-const heroFamilyImages = [
-  { model: "YM403", image: pulseOximeterImages.YM403 },
-  { model: "YM503", image: pulseOximeterImages.YM503 },
-  { model: "YM201", image: pulseOximeterImages.YM201 },
-].filter((item) => item.image);
+const pulseOximeterProductTypes = [
+  {
+    title: "Fingertip Pulse Oximeters",
+    href: "#pulse-oximeter-models",
+    image: pulseOximeterImages.YM403,
+    alt: "YM403 fingertip pulse oximeter",
+  },
+  {
+    title: "Handheld Pulse Oximeters",
+    href: "/products/handheld-pulse-oximeter",
+    image: handheldPulseOximeterModels[0].image,
+    alt: "YH01 handheld pulse oximeter with its external finger sensor",
+  },
+  {
+    title: "Wearable Pulse Oximeters",
+    href: "/products/wearable-monitoring/yw01",
+    image: "/products/wearable/yw01-silicone-sensor.webp",
+    alt: "YW01 wrist pulse oximeter with its silicone finger sensor",
+  },
+];
 
 const optionalBluetoothModels = pulseOximeterModels.filter(({ bluetooth }) => bluetooth === "Optional");
 
@@ -81,44 +97,30 @@ function HeroSection() {
           </div>
         </div>
 
-        <div className="rounded-[2rem] border border-slate-200 bg-slate-50 p-5 shadow-sm">
-          <div className="grid gap-3 rounded-[1.5rem] bg-white p-4 sm:grid-cols-3">
-            {heroFamilyImages.map((item, index) => (
-              <div
-                key={item.model}
-                className={`relative aspect-[4/3] overflow-hidden rounded-2xl border border-slate-100 bg-slate-50 ${
-                  index === 0 ? "sm:col-span-1" : ""
-                }`}
-              >
+        <nav aria-label="Pulse oximeter product types" className="grid gap-3 rounded-2xl border border-slate-200 bg-slate-50 p-3 sm:grid-cols-3 sm:p-4">
+          {pulseOximeterProductTypes.map(({ title, href, image, alt }) => (
+            <Link
+              key={href}
+              href={href}
+              className="group flex min-w-0 items-center gap-3 rounded-xl border border-slate-200 bg-white p-2 transition-colors hover:border-brand-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-700 sm:flex-col sm:items-stretch sm:p-2.5"
+            >
+              <div className="relative size-20 shrink-0 overflow-hidden rounded-lg bg-slate-50 sm:aspect-[4/3] sm:h-auto sm:w-full">
                 <Image
-                  src={item.image}
-                  alt={`${item.model} fingertip pulse oximeter`}
+                  src={image}
+                  alt={alt}
                   fill
-                  priority={index === 0}
-                  sizes="(min-width: 1024px) 180px, 33vw"
-                  className="object-contain p-4"
+                  loading="eager"
+                  sizes="(min-width: 1280px) 160px, (min-width: 1024px) 15vw, (min-width: 640px) 27vw, 80px"
+                  className="object-contain p-1.5 mix-blend-multiply"
                 />
-                <span className="absolute left-3 top-3 rounded-full bg-white px-2.5 py-1 text-xs font-semibold text-brand-700 shadow-sm">
-                  {item.model}
-                </span>
               </div>
-            ))}
-          </div>
-          <div className="mt-5 grid gap-3 sm:grid-cols-3">
-            {[
-              `${pulseOximeterModels.length} Configurable Models`,
-              "7 Appearance Series",
-              "OEM/ODM Product Platforms",
-            ].map((item) => (
-              <div
-                key={item}
-                className="rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm font-semibold text-slate-700"
-              >
-                {item}
+              <div className="flex flex-1 items-center justify-between gap-2 px-1 text-sm font-semibold leading-5 text-slate-900 group-hover:text-brand-800 sm:items-start sm:pb-1">
+                <span>{title}</span>
+                <ArrowIcon className="h-4 w-4 shrink-0 text-brand-700 sm:mt-0.5" />
               </div>
-            ))}
-          </div>
-        </div>
+            </Link>
+          ))}
+        </nav>
       </div>
     </section>
   );
