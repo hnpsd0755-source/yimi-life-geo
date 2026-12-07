@@ -76,7 +76,8 @@ export default function WearableMonitoringPage() {
           <article id="ys01" className="flex scroll-mt-28 flex-col items-start rounded-xl border border-line p-5 sm:p-6">
             <h3 className="text-2xl font-semibold tracking-tight">YS01 Infant Foot-Worn Pulse Oximeter</h3>
             <p className="mt-2 text-sm leading-6 text-copy">Request model specifications and documentation for your target market.</p>
-            <div className="mt-auto pt-5">
+            <div className="mt-auto flex flex-wrap gap-3 pt-5">
+              <Link href="/products/wearable-monitoring/ys01" className="button-secondary">View YS01 Details</Link>
               <Link href={getProductInquiryHref("wearable-monitoring", "YS01")} className="button-primary">Ask About YS01</Link>
             </div>
           </article>
@@ -88,7 +89,7 @@ export default function WearableMonitoringPage() {
             columns={["Product", "Measurement", "Format"]}
             rows={[
               { key: "yw01", label: <Link href="/products/wearable-monitoring/yw01" className="text-brand-800 underline underline-offset-4">YW01</Link>, values: ["SpO₂ and pulse rate", "Wrist unit with external finger sensor"] },
-              { key: "ys01", label: <a href="#ys01" className="text-brand-800 underline underline-offset-4">YS01</a>, values: ["SpO₂", "Infant foot-worn unit"] },
+              { key: "ys01", label: <Link href="/products/wearable-monitoring/ys01" className="text-brand-800 underline underline-offset-4">YS01</Link>, values: ["SpO₂", "Infant foot-worn unit"] },
             ]}
           />
         </div>

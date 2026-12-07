@@ -97,6 +97,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       "/products/pediatric-pulse-oximeter",
       "/products/handheld-pulse-oximeter",
       "/products/wearable-monitoring/yw01",
+      "/products/wearable-monitoring/ys01",
       "/products/wearable-temperature-patch",
       "/technology/low-perfusion-spo2",
       "/technology/motion-artifact-rejection",
