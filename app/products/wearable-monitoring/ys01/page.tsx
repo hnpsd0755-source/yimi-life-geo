@@ -6,8 +6,8 @@ import { ProductSpecifications } from "@/components/products/ProductSpecificatio
 import { getProductInquiryHref } from "@/data/productInquiries";
 import { siteUrl } from "@/data/siteUrl";
 
-const title = "YS01 Infant Foot-Worn Pulse Oximeter";
-const description = "Explore the YimiLife YS01 infant foot-worn pulse oximeter and request model information for your OEM/ODM project.";
+const title = "YS01 Infant Pulse Oximeter";
+const description = "The YimiLife YS01 is a foot-worn infant pulse oximeter for SpO₂ measurement. Request specifications and documentation for your target market.";
 const canonical = siteUrl("/products/wearable-monitoring/ys01");
 const inquiryHref = getProductInquiryHref("wearable-monitoring", "YS01");
 
@@ -30,15 +30,23 @@ const specifications = [
   },
 ] as const;
 
-const referenceUrl = "https://www.viatomtech.com/po7-babyo2";
-const referenceImage = "https://static.wixstatic.com/media/6391ef_524b1dc2bad949b696d918bb64fd6412~mv2.png";
+const referenceUrl = "https://owletcare.com/products/owlet-dream-sock";
+const referenceNetworkUrl = "https://support.owletcare.com/hc/en-us/articles/22581181687565-Dream-with-Health-Notifications-Network-Requirements";
+const referenceImage = "https://owletcare.com/cdn/shop/files/US_DreamSock_1_Mint.png?v=1755537468&width=720&format=webp";
 const referenceSpecs = [
   {
-    title: "Viatom BabyO2 S2 Hardware",
+    title: "Sensor & Charging",
     rows: [
-      ["Wearable unit dimensions", "49 × 27 × 14 mm"],
-      ["Charge time", "2–3 hours"],
-      ["On-device storage", "4 sessions, up to 10 hours each"],
+      ["Sensor battery life", "Up to 16 hours when new"],
+      ["Full charge time", "90 minutes"],
+      ["Charging method", "Wireless charging on the base station"],
+    ],
+  },
+  {
+    title: "Connectivity",
+    rows: [
+      ["Sensor to base station", "Bluetooth Low Energy (BLE) 4.2"],
+      ["Base station network", "2.4 GHz Wi-Fi"],
     ],
   },
 ] as const;
@@ -50,15 +58,15 @@ export default function YS01DetailPage() {
     <main className="bg-white text-ink">
       <ProductPageHero
         title={title}
-        description="An infant foot-worn pulse oximeter from YimiLife. Request model information for your OEM/ODM project."
+        description="A foot-worn pulse oximeter for measuring oxygen saturation (SpO₂) in infants. Request specifications for your OEM/ODM project."
         media={
           showReviewReference ? (
             <figure className="overflow-hidden rounded-2xl border border-line bg-canvas">
               <figcaption className="border-b border-line px-4 py-3 text-sm font-semibold text-ink">
-                Competitor photo for layout review. <a href={referenceUrl} className="text-brand-800 underline underline-offset-4">Viatom BabyO2 S2</a>
+                Competitor photo for layout review. <a href={referenceUrl} className="text-brand-800 underline underline-offset-4">Owlet Dream Sock</a>
               </figcaption>
               <div className="relative aspect-[16/10] bg-white">
-                <Image src={referenceImage} alt="Viatom BabyO2 S2 reference product" fill unoptimized loading="eager" className="object-contain p-4" />
+                <Image src={referenceImage} alt="Owlet Dream Sock in Mint, competitor reference product" fill unoptimized loading="eager" className="object-contain p-4" />
               </div>
             </figure>
           ) : (
@@ -80,9 +88,9 @@ export default function YS01DetailPage() {
           <section className="mt-6 rounded-xl border border-line bg-canvas p-4 sm:p-5" aria-labelledby="competitor-reference-title">
             <h3 id="competitor-reference-title" className="text-lg font-semibold tracking-tight">Competitor Specifications for Layout Review</h3>
             <p className="my-3 text-sm text-copy">
-              These figures apply to the Viatom reference model. <a href={referenceUrl} className="font-semibold text-brand-800 underline underline-offset-4">View the manufacturer’s specification</a>.
+              These figures apply to Owlet Dream Sock. See Owlet’s <a href={referenceUrl} className="font-semibold text-brand-800 underline underline-offset-4">product specifications</a> and <a href={referenceNetworkUrl} className="font-semibold text-brand-800 underline underline-offset-4">network requirements</a>.
             </p>
-            <ProductSpecifications id="reference-specifications" title="Viatom BabyO2 S2 Reference" groups={referenceSpecs} expanded />
+            <ProductSpecifications id="reference-specifications" title="Owlet Dream Sock Reference" groups={referenceSpecs} expanded />
           </section>
         )}
       </section>

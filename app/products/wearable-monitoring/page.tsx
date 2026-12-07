@@ -10,7 +10,7 @@ import { getProductInquiryHref } from "@/data/productInquiries";
 
 const canonical = siteUrl("/products/wearable-monitoring");
 const title = "Wearable Monitoring Devices | YimiLife OEM/ODM";
-const description = "Explore YimiLife wearable monitoring products for OEM/ODM projects, including the YW01 wrist pulse oximeter, YS01 infant foot-worn pulse oximeter and wearable temperature patch.";
+const description = "Explore YimiLife wearable monitoring products for OEM/ODM projects, including the YW01 wrist pulse oximeter, the YS01 infant pulse oximeter and the wearable temperature patch.";
 
 export const metadata: Metadata = {
   title,
@@ -40,7 +40,7 @@ export default function WearableMonitoringPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbs) }} />
       <ProductPageHero
         title="Wearable Monitoring Devices"
-        description="Explore YW01 wrist and YS01 infant foot-worn pulse oximeters, plus the wearable temperature patch."
+        description="Explore the YW01 wrist pulse oximeter, YS01 infant pulse oximeter and wearable temperature patch."
         image={{ src: "/products/wearable/yw01-silicone-sensor.webp", alt: "YW01 wrist pulse oximeter with its external finger sensor" }}
       >
         <a href="#lineup" className="button-primary">Explore Devices</a>
@@ -74,8 +74,8 @@ export default function WearableMonitoringPage() {
           </article>
 
           <article id="ys01" className="flex scroll-mt-28 flex-col items-start rounded-xl border border-line p-5 sm:p-6">
-            <h3 className="text-2xl font-semibold tracking-tight">YS01 Infant Foot-Worn Pulse Oximeter</h3>
-            <p className="mt-2 text-sm leading-6 text-copy">Request model specifications and documentation for your target market.</p>
+            <h3 className="text-2xl font-semibold tracking-tight">YS01 Infant Pulse Oximeter</h3>
+            <p className="mt-2 text-sm leading-6 text-copy">Foot-worn design for measuring oxygen saturation (SpO₂) in infants.</p>
             <div className="mt-auto flex flex-wrap gap-3 pt-5">
               <Link href="/products/wearable-monitoring/ys01" className="button-secondary">View YS01 Details</Link>
               <Link href={getProductInquiryHref("wearable-monitoring", "YS01")} className="button-primary">Ask About YS01</Link>
