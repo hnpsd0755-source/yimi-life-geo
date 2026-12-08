@@ -203,10 +203,15 @@ export function PulseOximeterSelector({ specifications }: { specifications: Reac
 
   return (
     <section id="pulse-oximeter-models" aria-labelledby="pulse-oximeter-models-title" className="site-section-compact scroll-mt-28 bg-slate-50">
-      <div className="site-container">
-        <h2 id="pulse-oximeter-models-title" className="text-2xl font-semibold tracking-tight text-slate-950 md:text-3xl">
-          Pulse Oximeter Model Finder
-        </h2>
+      <div id="fingertip-portfolio" className="site-container scroll-mt-28">
+        <div className="flex flex-wrap items-center justify-between gap-x-6">
+          <h2 id="pulse-oximeter-models-title" className="text-2xl font-semibold tracking-tight text-slate-950 md:text-3xl">
+            Fingertip Pulse Oximeter Model Finder
+          </h2>
+          <Link href="/products/pediatric-pulse-oximeter" className="inline-flex min-h-11 items-center text-sm font-semibold text-brand-800 underline underline-offset-4">
+            Compare Pediatric Models
+          </Link>
+        </div>
         <details id="fingertip-specifications" className="mt-4 max-w-2xl scroll-mt-28 rounded-xl border border-line bg-white">
           <summary id="fingertip-specification-title" className="cursor-pointer px-4 py-3 text-sm font-semibold text-brand-800">
             Product Specifications

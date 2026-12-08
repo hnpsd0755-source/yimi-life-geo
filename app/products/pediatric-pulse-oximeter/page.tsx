@@ -23,7 +23,7 @@ export default function PediatricPulseOximeterPage() {
     <main className="bg-white text-ink">
       <section className="border-b border-line bg-canvas">
         <div className="site-container py-9 sm:py-12">
-          <Link href="/products/pulse-oximeter" className="inline-flex min-h-11 items-center text-sm font-semibold text-brand-800 underline underline-offset-4">
+          <Link href="/products/pulse-oximeter#pulse-oximeter-models" className="inline-flex min-h-11 items-center text-sm font-semibold text-brand-800 underline underline-offset-4">
             Fingertip Pulse Oximeters
           </Link>
           <h1 className="mt-2 text-4xl font-semibold tracking-tight text-balance sm:text-5xl">Pediatric Fingertip Pulse Oximeters</h1>
