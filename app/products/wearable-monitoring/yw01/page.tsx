@@ -1,10 +1,8 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { ProductPageHero } from "@/components/products/ProductPageHero";
-import { ProductSpecifications } from "@/components/products/ProductSpecifications";
-import { getPulseOximeterInquiryHref } from "@/data/pulseOximeterModels";
 import { yw01Specs } from "../specifications";
+import { WearableProductDetail } from "../WearableProductDetail";
 
 const title = "YW01 Wrist Pulse Oximeter | YimiLife";
 const description = "Review the YimiLife YW01 wrist pulse oximeter with an external finger sensor, OLED display and Bluetooth 5.3 BLE. See specifications and OEM/ODM inquiry options.";
@@ -25,16 +23,13 @@ export const metadata: Metadata = {
 
 export default function YW01DetailPage() {
   return (
-    <main className="bg-white text-ink">
-      <ProductPageHero
-        title="YW01 Wrist Pulse Oximeter"
-        description="Wrist-worn SpO₂ and pulse rate monitoring with an external finger sensor, an OLED display and Bluetooth 5.3 BLE."
-        image={{ src: image, alt: "YimiLife YW01 wrist pulse oximeter and external finger sensor" }}
-      >
-        <Link href={getPulseOximeterInquiryHref("YW01")} className="button-primary">Request a YW01 Quote</Link>
-        <a href="#specification-title" className="button-secondary">View Specifications</a>
-        <Link href="/products/wearable-monitoring#wearable-pulse-oximeters" className="inline-flex min-h-11 items-center text-sm font-semibold text-brand-800 underline underline-offset-4">View Wearable Pulse Oximeters</Link>
-      </ProductPageHero>
+    <WearableProductDetail
+      model="YW01"
+      title="YW01 Wrist Pulse Oximeter"
+      description="Wrist-worn SpO₂ and pulse rate monitoring with an external finger sensor, an OLED display and Bluetooth 5.3 BLE."
+      specifications={yw01Specs}
+      photo={{ src: image, alt: "YimiLife YW01 wrist pulse oximeter and external finger sensor" }}
+    >
       <section className="site-section-compact site-container" aria-labelledby="yw01-sensors">
         <h2 id="yw01-sensors" className="text-3xl font-semibold tracking-tight">External Finger Sensor Designs</h2>
         <p className="mt-2 max-w-2xl text-sm leading-6 text-copy">The wrist unit connects to an external finger sensor through its USB-C port. Confirm the sensor type and what comes with the unit when requesting a quote.</p>
@@ -61,10 +56,6 @@ export default function YW01DetailPage() {
           </div>
         </div>
       </section>
-      <section className="site-section-compact site-container" aria-labelledby="specification-title">
-        <h2 id="specification-title" className="mb-4 scroll-mt-28 text-3xl font-semibold tracking-tight">Product Specifications</h2>
-        <ProductSpecifications id="technical-specifications" title="YW01 Specification" groups={yw01Specs} expanded />
-      </section>
       <section className="border-y border-line bg-canvas" aria-labelledby="model-documents">
         <div className="site-container py-7">
           <h2 id="model-documents" className="text-xl font-semibold tracking-tight">Model Documentation &amp; Integration</h2>
@@ -76,6 +67,6 @@ export default function YW01DetailPage() {
           </div>
         </div>
       </section>
-    </main>
+    </WearableProductDetail>
   );
 }
