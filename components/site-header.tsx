@@ -60,6 +60,10 @@ const productLinks = [
     href: "/products/blood-pressure-monitor",
   },
   {
+    label: "Clinical Thermometers",
+    href: "/products/wearable-temperature-patch",
+  },
+  {
     label: "Nebulizers",
     href: "/products/nebulizers",
   },
