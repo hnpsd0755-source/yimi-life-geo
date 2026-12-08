@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { getProductInquiryHref, wearableTemperaturePatchInterest } from "@/data/productInquiries";
+import { clinicalThermometersCategory, getProductInquiryHref, wearableTemperaturePatchInterest } from "@/data/productInquiries";
 import { siteUrl } from "@/data/siteUrl";
 
 const title = "Wearable Temperature Patch | YimiLife";
@@ -21,9 +21,11 @@ export default function WearableTemperaturePatchPage() {
     <main className="bg-white text-ink">
       <section className="border-b border-line bg-canvas">
         <div className="site-container py-10 sm:py-14">
-          <Link href="/#products" className="inline-flex min-h-11 items-center text-sm font-semibold text-brand-800 underline underline-offset-4">
-            All Products
-          </Link>
+          <div className="flex flex-wrap items-center gap-x-2 text-sm">
+            <Link href="/#products" className="inline-flex min-h-11 items-center font-semibold text-brand-800 underline underline-offset-4">All Products</Link>
+            <span aria-hidden="true" className="text-copy">/</span>
+            <span className="font-medium text-copy">{clinicalThermometersCategory}</span>
+          </div>
           <h1 className="mt-2 text-4xl font-semibold tracking-tight text-balance sm:text-5xl">Wearable Temperature Patch</h1>
           <p className="mt-4 max-w-2xl text-base leading-7 text-copy">
             A patch-format product for temperature monitoring. Discuss specifications, documentation and OEM/ODM requirements for your market.

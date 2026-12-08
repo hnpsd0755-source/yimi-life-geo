@@ -1,11 +1,12 @@
 import Image from "next/image";
 import Link from "next/link";
+import { clinicalThermometersCategory, wearableTemperaturePatchInterest } from "@/data/productInquiries";
 
 const categories = [
   {
-    label: "Wearable Temperature Patch",
+    label: clinicalThermometersCategory,
     href: "/products/wearable-temperature-patch",
-    detail: "Patch-format temperature monitoring",
+    detail: wearableTemperaturePatchInterest,
   },
   {
     label: "Nebulizers",

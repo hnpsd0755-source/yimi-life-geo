@@ -1,6 +1,7 @@
 import { siteUrl } from "@/data/siteUrl";
 import type { Metadata } from "next";
 import Link from "next/link";
+import { clinicalThermometersCategory, wearableTemperaturePatchInterest } from "@/data/productInquiries";
 import type { ReactNode } from "react";
 
 type Tone = "cyan" | "amber" | "emerald" | "slate";
@@ -74,8 +75,8 @@ const productFamilies = [
     tone: "amber" as Tone,
   },
   {
-    title: "Wearable Temperature Patch",
-    status: "Wearable temperature monitoring",
+    title: clinicalThermometersCategory,
+    status: wearableTemperaturePatchInterest,
     text: "Explore the patch-format temperature monitoring product for OEM/ODM projects.",
     details: ["Patch format", "Specification inquiry", "OEM/ODM project review"],
     href: "/products/wearable-temperature-patch",

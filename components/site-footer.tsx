@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { companyProfile } from "@/data/companyProfile";
+import { clinicalThermometersCategory } from "@/data/productInquiries";
 
 const contactEmail = companyProfile.email;
 
@@ -38,7 +39,7 @@ const footerColumns = [
     links: [
       ["Pulse Oximeters", "/products/pulse-oximeter"],
       ["Blood Pressure Monitors", "/products/blood-pressure-monitor"],
-      ["Wearable Temperature Patch", "/products/wearable-temperature-patch"],
+      [clinicalThermometersCategory, "/products/wearable-temperature-patch"],
       ["Nebulizers", "/products/nebulizers"],
       ["SpO₂ & Blood Pressure Modules", "/products/monitoring-modules"],
     ],
@@ -64,7 +65,7 @@ const footerColumns = [
 const trustItems = [
   "ISO 13485 Quality Management System",
   "B2B OEM/ODM Project Support",
-  "Pulse Oximeters · Blood Pressure Monitors · Wearable Monitoring Devices",
+  `Pulse Oximeters · Blood Pressure Monitors · ${clinicalThermometersCategory}`,
 ];
 
 export function SiteFooter() {

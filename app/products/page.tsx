@@ -1,3 +1,4 @@
+import { clinicalThermometersCategory, wearableTemperaturePatchInterest } from "@/data/productInquiries";
 import { siteUrl } from "@/data/siteUrl";
 import type { Metadata } from "next";
 import Image from "next/image";
@@ -6,7 +7,7 @@ import Link from "next/link";
 export const metadata: Metadata = {
   title: "Medical Device Products | YimiLife",
   description:
-    "Browse YimiLife medical device product families for B2B OEM/ODM projects, including fingertip, handheld and wearable pulse oximeters, blood pressure monitors and the wearable temperature patch.",
+    "Browse YimiLife medical device product families for B2B OEM/ODM projects, including fingertip, handheld and wearable pulse oximeters, blood pressure monitors and clinical thermometers.",
   alternates: {
     canonical: siteUrl("/products"),
   },
@@ -163,7 +164,7 @@ export default function ProductsPage() {
               YimiLife product catalog
             </h1>
             <p className="mt-5 text-sm font-semibold uppercase tracking-[0.12em] text-brand-100">
-              Pulse oximeters · blood pressure monitors · temperature monitoring
+              Pulse oximeters · blood pressure monitors · {clinicalThermometersCategory}
             </p>
           </div>
         </div>
@@ -176,7 +177,10 @@ export default function ProductsPage() {
           ))}
         </div>
         <Link href="/products/wearable-temperature-patch" className="mt-6 inline-flex min-h-11 items-center gap-2 rounded-lg bg-white px-4 text-sm font-semibold text-brand-700 ring-1 ring-slate-200 hover:underline">
-          Wearable Temperature Patch
+          <span className="py-2">
+            <span className="block">{clinicalThermometersCategory}</span>
+            <span className="block font-normal text-copy">{wearableTemperaturePatchInterest}</span>
+          </span>
           <ArrowIcon />
         </Link>
       </section>

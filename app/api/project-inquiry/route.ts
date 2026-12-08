@@ -1,3 +1,4 @@
+import { clinicalThermometersCategory } from "@/data/productInquiries";
 import { inquiryFields, isInquiryFieldRequired, privateLabelQuoteType, productCategories, pulseOximeterCategory } from "../../contact/inquiry-fields";
 
 const maxBodyBytes = 32 * 1024;
@@ -54,7 +55,10 @@ export async function POST(request: Request) {
     const field = inquiryFields[key];
     const raw = values[key];
     if (raw !== undefined && typeof raw !== "string") return invalid();
-    const value = raw?.trim() ?? "";
+    const trimmed = raw?.trim() ?? "";
+    const value = key === "category" && trimmed === "Wearable Temperature Devices"
+      ? clinicalThermometersCategory
+      : trimmed;
     if (value.length > field.maxLength || (isInquiryFieldRequired(key, isPrivateLabelQuote) && !value)) return invalid();
     if (!value) continue;
 

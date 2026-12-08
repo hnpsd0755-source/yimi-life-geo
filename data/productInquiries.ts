@@ -1,6 +1,7 @@
 import { bloodPressureMonitorModels } from "./bloodPressureMonitorModels";
 
 export const wearablePulseOximeterModels = ["YW01", "YS01"] as const;
+export const clinicalThermometersCategory = "Clinical Thermometers";
 export const wearableTemperaturePatchInterest = "Wearable Temperature Patch";
 
 export const productInquiries = {
@@ -9,7 +10,7 @@ export const productInquiries = {
     interests: bloodPressureMonitorModels.map(({ model }) => model),
   },
   "wearable-temperature-patch": {
-    label: "Wearable Temperature Devices",
+    label: clinicalThermometersCategory,
     interests: [wearableTemperaturePatchInterest],
   },
   nebulizers: {
