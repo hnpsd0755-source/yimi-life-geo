@@ -6,7 +6,7 @@ import Link from "next/link";
 export const metadata: Metadata = {
   title: "Medical Device Products | YimiLife",
   description:
-    "Browse YimiLife medical device product families for B2B OEM/ODM projects, including fingertip pulse oximeters, handheld pulse oximeters, blood pressure monitors and wearable monitoring devices.",
+    "Browse YimiLife medical device product families for B2B OEM/ODM projects, including fingertip, handheld and wearable pulse oximeters, blood pressure monitors and the wearable temperature patch.",
   alternates: {
     canonical: siteUrl("/products"),
   },
@@ -52,13 +52,13 @@ const catalogProducts = [
     href: "/products/blood-pressure-monitor",
   },
   {
-    name: "Wearable Monitoring Devices",
-    code: "Wearable SpO2 project direction",
-    family: "Wearable Monitoring",
-    format: "Wearable",
+    name: "Wearable Pulse Oximeters",
+    code: "YW01 / YS01",
+    family: "Pulse Oximeter",
+    format: "Wrist-worn / infant foot-worn",
     direction: "Project Review",
-    image: "/homepage/P2/selected/product-wearable-monitoring.jpg",
-    imageAlt: "YimiLife wearable monitoring device product direction",
+    image: "/products/wearable/yw01-silicone-sensor.webp",
+    imageAlt: "YW01 wrist pulse oximeter with external finger sensor",
     href: "/products/wearable-monitoring",
   },
 ];
@@ -163,7 +163,7 @@ export default function ProductsPage() {
               YimiLife product catalog
             </h1>
             <p className="mt-5 text-sm font-semibold uppercase tracking-[0.12em] text-brand-100">
-              Pulse oximeters · blood pressure monitors · wearable monitoring devices
+              Pulse oximeters · blood pressure monitors · temperature monitoring
             </p>
           </div>
         </div>
@@ -175,6 +175,10 @@ export default function ProductsPage() {
             <ProductTile key={item.name} item={item} />
           ))}
         </div>
+        <Link href="/products/wearable-temperature-patch" className="mt-6 inline-flex min-h-11 items-center gap-2 rounded-lg bg-white px-4 text-sm font-semibold text-brand-700 ring-1 ring-slate-200 hover:underline">
+          Wearable Temperature Patch
+          <ArrowIcon />
+        </Link>
       </section>
 
       <section className="site-container pb-16 lg:pb-24">

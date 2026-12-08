@@ -3,13 +3,13 @@ import Image from "next/image";
 import Link from "next/link";
 import { ProductPageHero } from "@/components/products/ProductPageHero";
 import { ProductSpecifications } from "@/components/products/ProductSpecifications";
-import { getProductInquiryHref } from "@/data/productInquiries";
+import { getPulseOximeterInquiryHref } from "@/data/pulseOximeterModels";
 import { siteUrl } from "@/data/siteUrl";
 
 const title = "YS01 Infant Pulse Oximeter";
 const description = "The YimiLife YS01 is a foot-worn infant pulse oximeter for SpO₂ measurement. Request specifications and documentation for your target market.";
 const canonical = siteUrl("/products/wearable-monitoring/ys01");
-const inquiryHref = getProductInquiryHref("wearable-monitoring", "YS01");
+const inquiryHref = getPulseOximeterInquiryHref("YS01");
 
 export const metadata: Metadata = {
   title: `${title} | YimiLife`,

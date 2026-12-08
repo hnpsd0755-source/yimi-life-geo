@@ -3,6 +3,11 @@ import Link from "next/link";
 
 const categories = [
   {
+    label: "Wearable Temperature Patch",
+    href: "/products/wearable-temperature-patch",
+    detail: "Patch-format temperature monitoring",
+  },
+  {
     label: "Nebulizers",
     href: "/products/nebulizers",
     detail: "Device and accessory views",
@@ -17,7 +22,7 @@ const categories = [
 
 export function AdditionalProductLinks() {
   return (
-    <ul role="list" className="mt-5 grid gap-3 sm:grid-cols-2 lg:gap-6">
+    <ul role="list" className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3 lg:gap-5">
       {categories.map(({ label, href, detail, image }) => (
         <li key={href} className="min-w-0">
           <Link

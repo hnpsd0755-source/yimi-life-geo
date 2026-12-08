@@ -3,7 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ProductPageHero } from "@/components/products/ProductPageHero";
 import { ProductSpecifications } from "@/components/products/ProductSpecifications";
-import { getProductInquiryHref } from "@/data/productInquiries";
+import { getPulseOximeterInquiryHref } from "@/data/pulseOximeterModels";
 import { yw01Specs } from "../specifications";
 
 const title = "YW01 Wrist Pulse Oximeter | YimiLife";
@@ -31,7 +31,7 @@ export default function YW01DetailPage() {
         description="Wrist-worn SpO₂ and pulse rate monitoring with an external finger sensor, an OLED display and Bluetooth 5.3 BLE."
         image={{ src: image, alt: "YimiLife YW01 wrist pulse oximeter and external finger sensor" }}
       >
-        <Link href={getProductInquiryHref("wearable-monitoring", "YW01")} className="button-primary">Request a YW01 Quote</Link>
+        <Link href={getPulseOximeterInquiryHref("YW01")} className="button-primary">Request a YW01 Quote</Link>
         <a href="#specification-title" className="button-secondary">View Specifications</a>
         <Link href="/products/wearable-monitoring#wearable-pulse-oximeters" className="inline-flex min-h-11 items-center text-sm font-semibold text-brand-800 underline underline-offset-4">View Wearable Pulse Oximeters</Link>
       </ProductPageHero>

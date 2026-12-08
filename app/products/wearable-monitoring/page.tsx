@@ -6,11 +6,12 @@ import { ProcurementFaq } from "@/components/products/ProcurementFaq";
 import { ProductComparisonTable } from "@/components/products/ProductComparisonTable";
 import { ProductPageHero } from "@/components/products/ProductPageHero";
 import { ProductSpecifications } from "@/components/products/ProductSpecifications";
-import { getProductInquiryHref } from "@/data/productInquiries";
+import { getPulseOximeterInquiryHref } from "@/data/pulseOximeterModels";
 
 const canonical = siteUrl("/products/wearable-monitoring");
-const title = "Wearable Monitoring Devices | YimiLife OEM/ODM";
-const description = "Explore YimiLife wearable monitoring products for OEM/ODM projects, including the YW01 wrist pulse oximeter, the YS01 infant pulse oximeter and the wearable temperature patch.";
+const pulseOximeterPath = "/products/pulse-oximeter";
+const title = "Wearable Pulse Oximeters | YimiLife OEM/ODM";
+const description = "Compare the YW01 wrist pulse oximeter and YS01 infant foot-worn pulse oximeter for your OEM/ODM project. Review model specifications and request product information.";
 
 export const metadata: Metadata = {
   title,
@@ -24,31 +25,32 @@ const breadcrumbs = {
   "@type": "BreadcrumbList",
   itemListElement: [
     { "@type": "ListItem", position: 1, name: "Home", item: siteOrigin },
-    { "@type": "ListItem", position: 2, name: "Wearable Monitoring Devices", item: canonical },
+    { "@type": "ListItem", position: 2, name: "Pulse Oximeters", item: siteUrl(pulseOximeterPath) },
+    { "@type": "ListItem", position: 3, name: "Wearable Pulse Oximeters", item: canonical },
   ],
 };
 
 const purchasingFaq = [
   { question: "What does the YW01 measure?", answer: "The YW01 uses an external finger sensor to measure SpO₂ and pulse rate. The wrist unit has an OLED display, local storage and Bluetooth 5.3 BLE." },
-  { question: "What is the difference between the YW01 and the temperature patch?", answer: "The YW01 is a wrist pulse oximeter for SpO₂ and pulse rate. The wearable temperature patch is a separate product for temperature monitoring. Request its specifications for your intended use." },
+  { question: "How are the YW01 and YS01 worn?", answer: "The YW01 is worn on the wrist and uses a separate finger sensor. The YS01 is a foot-worn pulse oximeter for infants." },
   { question: "Can we review wearable system integration and market documents?", answer: "Share the model, intended use, data needs and destination market. Bluetooth data scope, integration deliverables and applicable model documents are reviewed for the project." },
 ];
 
-export default function WearableMonitoringPage() {
+export default function WearablePulseOximetersPage() {
   return (
     <main className="bg-white text-ink">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbs) }} />
       <ProductPageHero
-        title="Wearable Monitoring Devices"
-        description="Explore the YW01 wrist pulse oximeter, YS01 infant pulse oximeter and wearable temperature patch."
+        title="Wearable Pulse Oximeters"
+        description="Compare the YW01 wrist pulse oximeter and YS01 infant foot-worn pulse oximeter for your OEM/ODM project."
         image={{ src: "/products/wearable/yw01-silicone-sensor.webp", alt: "YW01 wrist pulse oximeter with its external finger sensor" }}
       >
-        <a href="#lineup" className="button-primary">Explore Devices</a>
-        <Link href={getProductInquiryHref("wearable-monitoring")} className="button-secondary">Discuss a Project</Link>
+        <a href="#lineup" className="button-primary">Compare Models</a>
+        <Link href={pulseOximeterPath} className="button-secondary">All Pulse Oximeters</Link>
       </ProductPageHero>
 
       <section id="lineup" className="site-section-compact site-container scroll-mt-24" aria-labelledby="wearable-pulse-oximeters">
-        <h2 id="wearable-pulse-oximeters" className="scroll-mt-28 text-3xl font-semibold tracking-tight sm:text-4xl">Wearable Pulse Oximeters</h2>
+        <h2 id="wearable-pulse-oximeters" className="scroll-mt-28 text-3xl font-semibold tracking-tight sm:text-4xl">Compare Wearable Models</h2>
         <div className="mt-5 grid gap-4 md:grid-cols-2 lg:gap-5">
           <article id="yw01" className="scroll-mt-28 rounded-xl border border-line p-5 sm:p-6">
             <h3 className="text-2xl font-semibold tracking-tight">YW01 Wrist Pulse Oximeter</h3>
@@ -69,7 +71,7 @@ export default function WearableMonitoringPage() {
             </dl>
             <div className="mt-5 flex flex-wrap gap-3">
               <Link href="/products/wearable-monitoring/yw01" className="button-secondary">View YW01 Details</Link>
-              <Link href={getProductInquiryHref("wearable-monitoring", "YW01")} className="button-primary">Request a YW01 Quote</Link>
+              <Link href={getPulseOximeterInquiryHref("YW01")} className="button-primary">Request a YW01 Quote</Link>
             </div>
           </article>
 
@@ -78,7 +80,7 @@ export default function WearableMonitoringPage() {
             <p className="mt-2 text-sm leading-6 text-copy">Foot-worn design for measuring oxygen saturation (SpO₂) in infants.</p>
             <div className="mt-auto flex flex-wrap gap-3 pt-5">
               <Link href="/products/wearable-monitoring/ys01" className="button-secondary">View YS01 Details</Link>
-              <Link href={getProductInquiryHref("wearable-monitoring", "YS01")} className="button-primary">Ask About YS01</Link>
+              <Link href={getPulseOximeterInquiryHref("YS01")} className="button-primary">Ask About YS01</Link>
             </div>
           </article>
         </div>
@@ -92,17 +94,6 @@ export default function WearableMonitoringPage() {
               { key: "ys01", label: <Link href="/products/wearable-monitoring/ys01" className="text-brand-800 underline underline-offset-4">YS01</Link>, values: ["SpO₂", "Infant foot-worn unit"] },
             ]}
           />
-        </div>
-      </section>
-
-      <section id="temperature-patch" className="site-container scroll-mt-28 pb-8 sm:pb-12" aria-labelledby="temperature-patch-title">
-        <div className="rounded-xl border border-brand-200 bg-brand-50 p-5 sm:p-6">
-          <h2 id="temperature-patch-title" className="text-2xl font-semibold tracking-tight">Wearable Temperature Patch</h2>
-          <p className="mt-2 max-w-md text-sm leading-6 text-copy">Ask about product information for your intended use and market.</p>
-          <div className="mt-4 flex flex-wrap gap-3">
-            <Link href="/products/wearable-temperature-patch" className="button-secondary">View Product Details</Link>
-            <Link href={getProductInquiryHref("wearable-monitoring", "Wearable Temperature Patch")} className="button-primary">Ask About Temperature Patch</Link>
-          </div>
         </div>
       </section>
 
@@ -132,10 +123,16 @@ export default function WearableMonitoringPage() {
 
       <section id="cta" className="scroll-mt-24 bg-brand-50">
         <div className="site-container flex flex-wrap items-center justify-between gap-4 py-7">
-          <h2 className="text-xl font-semibold tracking-tight sm:text-2xl">Discuss a Wearable Monitoring Project</h2>
-          <Link href={getProductInquiryHref("wearable-monitoring")} className="button-primary">Start an Inquiry</Link>
+          <h2 className="text-xl font-semibold tracking-tight sm:text-2xl">Discuss a Wearable Pulse Oximeter Project</h2>
+          <Link href={getPulseOximeterInquiryHref()} className="button-primary">Start an Inquiry</Link>
         </div>
       </section>
+
+      <div id="temperature-patch" className="site-container scroll-mt-28 py-4">
+        <Link href="/products/wearable-temperature-patch" className="inline-flex min-h-11 items-center text-sm font-semibold text-brand-800 underline underline-offset-4">
+          Looking for the Wearable Temperature Patch?
+        </Link>
+      </div>
     </main>
   );
 }

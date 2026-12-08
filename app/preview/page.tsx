@@ -58,7 +58,7 @@ const productFamilies = [
   {
     title: "Pulse Oximeters",
     status: "Mature core line",
-    text: "Fingertip and handheld SpO2 product directions for private-label and OEM/ODM projects.",
+    text: "Fingertip, handheld and wearable pulse oximeters for private-label and OEM/ODM projects.",
     details: ["YM model list", "AAA battery source", "Handheld YH01 / YH02"],
     href: "/products/pulse-oximeter",
     cta: "View pulse oximeters",
@@ -74,12 +74,12 @@ const productFamilies = [
     tone: "amber" as Tone,
   },
   {
-    title: "Wearable Monitoring",
-    status: "Wearable product platform support",
-    text: "YW01 wrist pulse oximeter support for Bluetooth-connected wearable OEM projects.",
-    details: ["YW01", "Bluetooth 5.3 BLE", "300 mAh battery"],
-    href: "/products/wearable-monitoring",
-    cta: "Discuss wearable projects",
+    title: "Wearable Temperature Patch",
+    status: "Wearable temperature monitoring",
+    text: "Explore the patch-format temperature monitoring product for OEM/ODM projects.",
+    details: ["Patch format", "Specification inquiry", "OEM/ODM project review"],
+    href: "/products/wearable-temperature-patch",
+    cta: "View temperature patch",
     tone: "emerald" as Tone,
   },
 ];

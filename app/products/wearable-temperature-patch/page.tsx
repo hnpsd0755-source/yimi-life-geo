@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { getProductInquiryHref } from "@/data/productInquiries";
+import { getProductInquiryHref, wearableTemperaturePatchInterest } from "@/data/productInquiries";
 import { siteUrl } from "@/data/siteUrl";
 
 const title = "Wearable Temperature Patch | YimiLife";
@@ -14,15 +14,15 @@ export const metadata: Metadata = {
   openGraph: { title, description, url: canonical, type: "website" },
 };
 
-const inquiryHref = getProductInquiryHref("wearable-monitoring", "Wearable Temperature Patch");
+const inquiryHref = getProductInquiryHref("wearable-temperature-patch", wearableTemperaturePatchInterest);
 
 export default function WearableTemperaturePatchPage() {
   return (
     <main className="bg-white text-ink">
       <section className="border-b border-line bg-canvas">
         <div className="site-container py-10 sm:py-14">
-          <Link href="/products/wearable-monitoring#lineup" className="inline-flex min-h-11 items-center text-sm font-semibold text-brand-800 underline underline-offset-4">
-            Wearable Monitoring Devices
+          <Link href="/#products" className="inline-flex min-h-11 items-center text-sm font-semibold text-brand-800 underline underline-offset-4">
+            All Products
           </Link>
           <h1 className="mt-2 text-4xl font-semibold tracking-tight text-balance sm:text-5xl">Wearable Temperature Patch</h1>
           <p className="mt-4 max-w-2xl text-base leading-7 text-copy">

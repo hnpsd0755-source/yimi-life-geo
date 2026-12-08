@@ -1,7 +1,7 @@
 import { siteUrl } from "@/data/siteUrl";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { findProductInquiry } from "@/data/productInquiries";
+import { findProductInquiry, wearablePulseOximeterModels, wearableTemperaturePatchInterest } from "@/data/productInquiries";
 import { handheldPulseOximeterInterest, handheldPulseOximeterModels } from "@/data/handheldPulseOximeters";
 import { pulseOximeterModels } from "@/data/pulseOximeterModels";
 import { pulseOximeterCategory } from "./inquiry-fields";
@@ -36,22 +36,24 @@ const jsonLd = {
 
 export default async function ContactPage({ searchParams }: PageProps<"/contact">) {
   const { product, interest, request } = await searchParams;
-  const legacyWearable = product === "yw01-wearable-pulse-oximeter";
-  const inquiry = typeof product === "string"
-    ? findProductInquiry(legacyWearable ? "wearable-monitoring" : product)
-    : undefined;
+  const isLegacyWearable = product === "wearable-monitoring" || product === "yw01-wearable-pulse-oximeter";
+  const inquiryKey = isLegacyWearable && interest === wearableTemperaturePatchInterest
+    ? "wearable-temperature-patch"
+    : product;
+  const inquiry = typeof inquiryKey === "string" ? findProductInquiry(inquiryKey) : undefined;
   const isHandheldInterest = interest === handheldPulseOximeterInterest ||
     handheldPulseOximeterModels.some(({ model }) => model === interest);
   const pulseInterest =
     typeof interest === "string" && (isHandheldInterest ||
+      wearablePulseOximeterModels.some((model) => model === interest) ||
       pulseOximeterModels.some(({ model, appearanceSeries }) => model === interest || appearanceSeries === interest))
       ? interest
-      : undefined;
+      : product === "yw01-wearable-pulse-oximeter" ? "YW01" : undefined;
   const selectedInterest = inquiry
-    ? inquiry.interests.find((item) => item === interest) ?? (legacyWearable ? "YW01" : undefined)
+    ? inquiry.interests.find((item) => item === interest)
     : pulseInterest;
   const selectedCategory = inquiry?.label ?? (
-    product === "pulse-oximeter" || pulseInterest ? pulseOximeterCategory : undefined
+    product === "pulse-oximeter" || isLegacyWearable || pulseInterest ? pulseOximeterCategory : undefined
   );
   const isSampleRequest = request === "sample" && selectedCategory === pulseOximeterCategory;
   const isPrivateLabelQuote = request === "quote" && selectedCategory === pulseOximeterCategory && !isHandheldInterest;

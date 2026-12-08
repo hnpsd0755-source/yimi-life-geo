@@ -27,7 +27,7 @@ export const metadata: Metadata = {
 const productFamilies = [
   {
     title: "Pulse Oximeters",
-    description: "Compare fingertip models by display, form factor and features.",
+    description: "Explore fingertip, handheld and wearable pulse oximeters.",
     image: pulseOximeterImages.YM503,
     imageAlt: "YM503 fingertip pulse oximeter",
     href: "/products/pulse-oximeter",
@@ -41,15 +41,6 @@ const productFamilies = [
     imageAlt: "YP7101 upper-arm blood pressure monitor",
     href: "/products/blood-pressure-monitor",
     cta: "View Blood Pressure Monitors",
-  },
-  {
-    title: "Wearable Monitoring Devices",
-    description: "Explore the YW01 wrist pulse oximeter and wearable temperature patch.",
-    image: "/products/wearable/yw01-silicone-sensor.webp",
-    imageAlt: "YW01 wrist pulse oximeter with its external finger sensor",
-    href: "/products/wearable-monitoring",
-    cta: "View Wearable Devices",
-    relatedLink: { label: "Wearable temperature patch", href: "/products/wearable-temperature-patch" },
   },
 ];
 
@@ -140,12 +131,12 @@ function HeroProducts() {
 function ProductCard({ item }: { item: (typeof productFamilies)[number] }) {
   return (
     <article className="flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-white shadow-sm">
-      <div className="relative aspect-[16/9] border-b border-line bg-white">
+      <div className="relative aspect-[16/9] border-b border-line bg-white lg:aspect-[2/1]">
         <Image
           src={item.image}
           alt={item.imageAlt}
           fill
-          sizes="(min-width: 1024px) 390px, (min-width: 640px) 44vw, 90vw"
+          sizes="(min-width: 1280px) 600px, (min-width: 640px) 46vw, 90vw"
           className="object-contain p-3"
         />
       </div>
@@ -206,7 +197,7 @@ export default function HomePage() {
           <h2 id="product-families" className="scroll-mt-24 text-3xl font-semibold tracking-tight sm:text-4xl">
             Product Portfolio
           </h2>
-          <div className="mt-6 grid items-stretch gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-5">
+          <div className="mt-6 grid items-stretch gap-4 sm:grid-cols-2 lg:gap-5">
             {productFamilies.map((item) => <ProductCard key={item.href} item={item} />)}
           </div>
           <AdditionalProductLinks />

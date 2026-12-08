@@ -48,16 +48,16 @@ function ChevronIcon() {
 
 const productLinks = [
   {
+    label: "All Products",
+    href: "/#products",
+  },
+  {
     label: "Pulse Oximeters",
     href: "/products/pulse-oximeter",
   },
   {
     label: "Blood Pressure Monitors",
     href: "/products/blood-pressure-monitor",
-  },
-  {
-    label: "Wearable Monitoring",
-    href: "/products/wearable-monitoring",
   },
   {
     label: "Nebulizers",
@@ -76,6 +76,15 @@ function isPathActive(pathname: string, href: string) {
 
   if (hash) {
     return false;
+  }
+
+  if (
+    path === "/products/pulse-oximeter" &&
+    ["/products/handheld-pulse-oximeter", "/products/pediatric-pulse-oximeter", "/products/wearable-monitoring"].some(
+      (category) => pathname === category || pathname.startsWith(`${category}/`),
+    )
+  ) {
+    return true;
   }
 
   return path === "/" ? pathname === "/" : pathname === path || pathname.startsWith(`${path}/`);

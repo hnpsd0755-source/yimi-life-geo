@@ -38,7 +38,7 @@ const footerColumns = [
     links: [
       ["Pulse Oximeters", "/products/pulse-oximeter"],
       ["Blood Pressure Monitors", "/products/blood-pressure-monitor"],
-      ["Wearable Monitoring", "/products/wearable-monitoring"],
+      ["Wearable Temperature Patch", "/products/wearable-temperature-patch"],
       ["Nebulizers", "/products/nebulizers"],
       ["SpO₂ & Blood Pressure Modules", "/products/monitoring-modules"],
     ],
