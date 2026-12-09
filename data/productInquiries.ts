@@ -1,4 +1,5 @@
 import { bloodPressureMonitorModels } from "./bloodPressureMonitorModels";
+import { nebulizerModels } from "./nebulizerModels";
 
 export const wearablePulseOximeterModels = ["YW01", "YS01"] as const;
 export const clinicalThermometersCategory = "Clinical Thermometers";
@@ -15,7 +16,7 @@ export const productInquiries = {
   },
   nebulizers: {
     label: "Nebulizers",
-    interests: [],
+    interests: nebulizerModels.map(({ id }) => id),
   },
   "monitoring-modules": {
     label: "SpO₂ & Blood Pressure Modules",

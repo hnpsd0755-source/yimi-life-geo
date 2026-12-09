@@ -1,0 +1,107 @@
+"use client";
+
+import { useState } from "react";
+import Image from "next/image";
+import Link from "next/link";
+import { nebulizerDesigns, nebulizerModels, nebulizerPowerOptions } from "@/data/nebulizerModels";
+import { getProductInquiryHref } from "@/data/productInquiries";
+
+type DesignCode = (typeof nebulizerDesigns)[number]["code"];
+type PowerCode = (typeof nebulizerPowerOptions)[number]["code"];
+
+const optionClass = "block h-full overflow-hidden rounded-xl border border-line bg-white text-ink transition-colors hover:border-brand-600 peer-checked:border-brand-700 peer-checked:ring-1 peer-checked:ring-brand-700 peer-focus-visible:outline-2 peer-focus-visible:outline-offset-4 peer-focus-visible:outline-brand-700";
+
+export function NebulizerModelSelector() {
+  const [designCode, setDesignCode] = useState<DesignCode>();
+  const [powerCode, setPowerCode] = useState<PowerCode>();
+  const model = nebulizerModels.find(({ design, power }) => design.code === designCode && power.code === powerCode);
+
+  return (
+    <section id="choose-nebulizer-model" className="scroll-mt-28 border-b border-line bg-canvas" aria-labelledby="choose-nebulizer-title">
+      <div className="site-container site-section-compact">
+        <h2 id="choose-nebulizer-title" className="text-3xl font-semibold tracking-tight sm:text-4xl">Choose Your Model</h2>
+        <div className="mt-5 grid gap-5 md:grid-cols-[1.2fr_0.8fr]">
+          <fieldset className="min-w-0">
+            <legend className="mb-2.5 text-sm font-semibold">Device Design</legend>
+            <div className="grid grid-cols-2 gap-3 sm:gap-4">
+              {nebulizerDesigns.map((design) => (
+                <label key={design.code} className="block cursor-pointer">
+                  <input
+                    type="radio"
+                    name="nebulizer-design"
+                    value={design.code}
+                    aria-labelledby={`nebulizer-design-${design.code}-label`}
+                    checked={designCode === design.code}
+                    onChange={() => setDesignCode(design.code)}
+                    className="peer sr-only"
+                  />
+                  <span className={optionClass}>
+                    <span className="relative flex aspect-[4/3] items-center justify-center bg-slate-50">
+                      {design.image ? (
+                        <Image
+                          src={design.image.src}
+                          alt={design.image.alt}
+                          fill
+                          sizes="(min-width: 1280px) 330px, (min-width: 768px) 28vw, 44vw"
+                          className="object-contain mix-blend-multiply"
+                        />
+                      ) : (
+                        <span className="px-2 text-center text-xs text-copy sm:text-sm">Photo pending</span>
+                      )}
+                    </span>
+                    <span id={`nebulizer-design-${design.code}-label`} className="flex min-h-11 items-center px-3 py-2 text-sm font-semibold sm:px-4">{design.label}</span>
+                  </span>
+                </label>
+              ))}
+            </div>
+          </fieldset>
+
+          <div className="flex min-w-0 flex-col gap-4">
+            <fieldset className="min-w-0">
+              <legend className="mb-2.5 text-sm font-semibold">Power Supply</legend>
+              <div className="grid grid-cols-2 gap-3 sm:gap-4">
+                {nebulizerPowerOptions.map((power) => (
+                  <label key={power.code} className="block cursor-pointer">
+                    <input
+                      type="radio"
+                      name="nebulizer-power"
+                      value={power.code}
+                      checked={powerCode === power.code}
+                      onChange={() => setPowerCode(power.code)}
+                      className="peer sr-only"
+                    />
+                    <span className={optionClass}>
+                      <span className="flex min-h-11 items-center justify-center px-2 py-2 text-center text-xs font-semibold sm:text-sm">
+                        {power.label}
+                      </span>
+                    </span>
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+
+            <div className="flex grow flex-col justify-center rounded-xl border border-line bg-white p-4 sm:p-5">
+              <div role="status">
+                <p className="text-sm font-medium text-copy">Selected Model</p>
+                {model ? (
+                  <>
+                    <p className="mt-1 text-2xl font-semibold tracking-tight">{model.id}</p>
+                    <p className="mt-1.5 text-sm leading-6 text-copy">{model.design.label} · {model.power.label}</p>
+                    <p className="text-sm leading-6 text-copy">{model.design.dimensions} (L × W × H)</p>
+                  </>
+                ) : (
+                  <p className="mt-1.5 text-sm leading-6 text-copy">Select a design and power supply to see the model number.</p>
+                )}
+              </div>
+              {model && (
+                <Link href={getProductInquiryHref("nebulizers", model.id)} className="button-primary mt-4 self-start">
+                  Inquire About {model.id}
+                </Link>
+              )}
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
