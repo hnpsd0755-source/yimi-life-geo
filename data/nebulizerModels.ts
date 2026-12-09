@@ -15,7 +15,7 @@ export const nebulizerDesigns = [
   },
   {
     code: "B",
-    label: "Design B2",
+    label: "Design B",
     dimensions: "170 × 148 × 109 mm",
     image: null,
   },
