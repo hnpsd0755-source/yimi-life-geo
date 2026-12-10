@@ -97,6 +97,28 @@ export function NebulizerModelSelector() {
             </div>
           </div>
         </div>
+        <details id="nebulizer-underside-views" className="group mt-5 max-w-2xl scroll-mt-28 overflow-hidden rounded-xl border border-line bg-white">
+          <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-3 px-4 py-3 text-sm font-semibold text-brand-800 hover:bg-canvas focus-visible:outline-2 focus-visible:outline-inset focus-visible:outline-brand-700 [&::-webkit-details-marker]:hidden">
+            View Underside Photos
+            <span aria-hidden="true" className="size-2 -translate-y-0.5 rotate-45 border-r border-b border-current group-open:translate-y-0.5 group-open:rotate-225" />
+          </summary>
+          <div className="grid grid-cols-2 gap-3 border-t border-line p-3 sm:gap-4 sm:p-4">
+            {nebulizerDesigns.map(({ code, label, underside }) => (
+              <figure key={code} className="overflow-hidden rounded-lg border border-line">
+                <div className="relative aspect-square bg-slate-50">
+                  <Image
+                    src={underside.src}
+                    alt={underside.alt}
+                    fill
+                    sizes="(min-width: 768px) 315px, 42vw"
+                    className="object-contain mix-blend-multiply"
+                  />
+                </div>
+                <figcaption className="border-t border-line px-3 py-2 text-sm font-semibold">{label}</figcaption>
+              </figure>
+            ))}
+          </div>
+        </details>
       </div>
     </section>
   );

@@ -12,6 +12,10 @@ export const nebulizerDesigns = [
       src: "/products/nebulizers/yn10-a-main.webp",
       alt: "YN10 Design A compressor nebulizer, three-quarter view",
     },
+    underside: {
+      src: "/products/nebulizers/yn10-a-underside.webp",
+      alt: "Underside of the YN10 Design A compressor nebulizer",
+    },
   },
   {
     code: "B",
@@ -20,6 +24,10 @@ export const nebulizerDesigns = [
     image: {
       src: "/products/nebulizers/yn10-b-main.webp",
       alt: "YN10 Design B compressor nebulizer with a gray lower housing",
+    },
+    underside: {
+      src: "/products/nebulizers/yn10-b-underside.webp",
+      alt: "Underside of the YN10 Design B compressor nebulizer",
     },
   },
 ] as const;
