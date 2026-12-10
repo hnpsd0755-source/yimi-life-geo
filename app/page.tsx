@@ -32,7 +32,6 @@ const productFamilies = [
     imageAlt: "YM503 fingertip pulse oximeter",
     href: "/products/pulse-oximeter",
     cta: "View Pulse Oximeters",
-    relatedLink: { label: "PulseMatrix™ · PI 0.1% low-perfusion", href: "/technology#low-perfusion" },
   },
   {
     title: "Blood Pressure Monitors",
@@ -143,14 +142,6 @@ function ProductCard({ item }: { item: (typeof productFamilies)[number] }) {
       <div className="flex flex-1 flex-col p-5 sm:p-6">
         <h3 className="text-xl font-semibold tracking-tight sm:text-2xl">{item.title}</h3>
         <p className="mt-2 text-sm leading-6 text-copy">{item.description}</p>
-        {item.relatedLink && (
-          <Link
-            href={item.relatedLink.href}
-            className="mt-1 inline-flex min-h-11 w-fit items-center text-sm font-medium text-brand-800 underline decoration-brand-300 underline-offset-4 hover:decoration-current"
-          >
-            {item.relatedLink.label}
-          </Link>
-        )}
         <div className="mt-auto pt-2">
           <Link
             href={item.href}
