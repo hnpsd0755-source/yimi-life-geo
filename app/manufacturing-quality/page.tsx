@@ -54,9 +54,7 @@ function Badge({ children }: { children: ReactNode }) {
 type Workstation = {
   title: string;
   review: string;
-  deviceShape: string;
-  displayShape: string;
-  photo?: { src: string; alt: string };
+  photo: { src: string; alt: string };
 };
 
 const workstations: Workstation[] = [
@@ -67,8 +65,6 @@ const workstations: Workstation[] = [
       alt: "Technician testing a fingertip pulse oximeter with a simulator on the production line",
     },
     review: "Review simulated SpO₂ and pulse rate checks for the selected model.",
-    deviceShape: "h-12 w-[4.5rem] -rotate-12 rounded-2xl",
-    displayShape: "h-4 w-8 rounded",
   },
   {
     title: "Blood Pressure Monitor",
@@ -77,14 +73,6 @@ const workstations: Workstation[] = [
       alt: "Technician testing a digital blood pressure monitor with a pressure simulator",
     },
     review: "Ask about cuff pressure readings and inflation and deflation checks.",
-    deviceShape: "h-16 w-16 rounded-2xl",
-    displayShape: "h-7 w-9 rounded",
-  },
-  {
-    title: "Thermometer",
-    review: "Ask which temperature points and reference device apply to the product.",
-    deviceShape: "h-8 w-20 -rotate-12 rounded-full",
-    displayShape: "h-3 w-7 rounded-sm",
   },
 ];
 
@@ -101,40 +89,17 @@ function ProductionTesting() {
       <p className="mt-3 max-w-2xl text-sm leading-7 text-slate-600">
         100% calibrated with Fluke simulator or test device.
       </p>
-      <div className="mt-5 grid gap-5 md:grid-cols-3">
-        {workstations.map(({ title, review, deviceShape, displayShape, photo }) => (
+      <div className="mt-5 grid gap-5 md:grid-cols-2">
+        {workstations.map(({ title, review, photo }) => (
           <figure key={title} className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
             <div className="relative aspect-[3/2] overflow-hidden border-b border-slate-200 bg-slate-50">
-              {photo ? (
-                <Image
-                  src={photo.src}
-                  alt={photo.alt}
-                  fill
-                  sizes="(min-width: 1280px) 400px, (min-width: 768px) 33vw, 100vw"
-                  className="object-cover"
-                />
-              ) : (
-                <>
-                  <span className="absolute left-3 top-3 rounded-md bg-white px-2.5 py-1 text-xs font-medium text-slate-600 ring-1 ring-slate-200">
-                    Illustration
-                  </span>
-                  <div aria-hidden="true" className="absolute inset-x-[8%] bottom-[21%] grid grid-cols-[1fr_auto_1fr] items-end justify-items-center gap-2 border-b-2 border-slate-300 pb-3">
-                    <div className="flex h-16 w-full max-w-24 flex-col justify-between rounded-xl border border-slate-300 bg-white p-2 shadow-sm">
-                      <div className="grid h-6 w-12 place-items-center rounded bg-cyan-100">
-                        <span className="h-1.5 w-7 rounded-full bg-cyan-500" />
-                      </div>
-                      <div className="flex justify-end gap-1.5">
-                        <span className="size-2 rounded-full bg-slate-400" />
-                        <span className="size-2 rounded-full bg-slate-300" />
-                      </div>
-                    </div>
-                    <span className="mb-4 w-4 border-t-2 border-dashed border-slate-400 sm:w-6" />
-                    <div className={`grid max-w-full place-items-center border border-slate-300 bg-white shadow-sm ${deviceShape}`}>
-                      <span className={`bg-cyan-100 ${displayShape}`} />
-                    </div>
-                  </div>
-                </>
-              )}
+              <Image
+                src={photo.src}
+                alt={photo.alt}
+                fill
+                sizes="(min-width: 1280px) 600px, (min-width: 768px) 50vw, 100vw"
+                className="object-cover"
+              />
             </div>
             <figcaption className="px-4 py-3 text-sm text-slate-950">
               <span className="block font-semibold">{title}</span>
