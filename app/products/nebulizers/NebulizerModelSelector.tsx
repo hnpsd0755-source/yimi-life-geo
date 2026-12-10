@@ -36,18 +36,14 @@ export function NebulizerModelSelector() {
                     className="peer sr-only"
                   />
                   <span className={optionClass}>
-                    <span className="relative flex aspect-[4/3] items-center justify-center bg-slate-50">
-                      {design.image ? (
-                        <Image
-                          src={design.image.src}
-                          alt={design.image.alt}
-                          fill
-                          sizes="(min-width: 1280px) 330px, (min-width: 768px) 28vw, 44vw"
-                          className="object-contain mix-blend-multiply"
-                        />
-                      ) : (
-                        <span className="px-2 text-center text-xs text-copy sm:text-sm">Photo pending</span>
-                      )}
+                    <span className="relative flex aspect-[6/5] items-center justify-center bg-slate-50">
+                      <Image
+                        src={design.image.src}
+                        alt={design.image.alt}
+                        fill
+                        sizes="(min-width: 1280px) 330px, (min-width: 768px) 28vw, 44vw"
+                        className="object-cover mix-blend-multiply"
+                      />
                     </span>
                     <span id={`nebulizer-design-${design.code}-label`} className="flex min-h-11 items-center px-3 py-2 text-sm font-semibold sm:px-4">{design.label}</span>
                   </span>

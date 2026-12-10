@@ -9,15 +9,18 @@ export const nebulizerDesigns = [
     label: "Design A",
     dimensions: "170 × 142 × 106 mm",
     image: {
-      src: "/products/nebulizers/device.webp",
-      alt: "YN10 Design A compressor nebulizer, front and side view",
+      src: "/products/nebulizers/yn10-a-main.webp",
+      alt: "YN10 Design A compressor nebulizer, three-quarter view",
     },
   },
   {
     code: "B",
     label: "Design B",
     dimensions: "170 × 148 × 109 mm",
-    image: null,
+    image: {
+      src: "/products/nebulizers/yn10-b-main.webp",
+      alt: "YN10 Design B compressor nebulizer with a gray lower housing",
+    },
   },
 ] as const;
 
