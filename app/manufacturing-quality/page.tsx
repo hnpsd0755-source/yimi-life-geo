@@ -62,12 +62,20 @@ type Workstation = {
 const workstations: Workstation[] = [
   {
     title: "Pulse Oximeter",
+    photo: {
+      src: "/manufacturing-quality/test-workstations/pulse-oximeter.webp",
+      alt: "Technician testing a fingertip pulse oximeter with a simulator on the production line",
+    },
     review: "Review simulated SpO₂ and pulse rate checks for the selected model.",
     deviceShape: "h-12 w-[4.5rem] -rotate-12 rounded-2xl",
     displayShape: "h-4 w-8 rounded",
   },
   {
     title: "Blood Pressure Monitor",
+    photo: {
+      src: "/manufacturing-quality/test-workstations/blood-pressure-monitor.webp",
+      alt: "Technician testing a digital blood pressure monitor with a pressure simulator",
+    },
     review: "Ask about cuff pressure readings and inflation and deflation checks.",
     deviceShape: "h-16 w-16 rounded-2xl",
     displayShape: "h-7 w-9 rounded",
