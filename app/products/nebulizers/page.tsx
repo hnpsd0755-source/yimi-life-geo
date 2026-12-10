@@ -2,11 +2,12 @@ import { siteUrl } from "@/data/siteUrl";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ProductPageHero } from "@/components/products/ProductPageHero";
-import { NebulizerModelSelector } from "./NebulizerModelSelector";
+import { getProductInquiryHref } from "@/data/productInquiries";
+import { NebulizerDesignComparison } from "./NebulizerDesignComparison";
 
 const canonical = siteUrl("/products/nebulizers");
 const title = "YN10 Series Compressor Nebulizers | YimiLife";
-const description = "Explore YimiLife's YN10 compressor nebulizer models, aerosol performance, power options and included accessories for private-label inquiries.";
+const description = "Compare two YN10 compressor nebulizer designs, two power options and shared aerosol specifications from YimiLife.";
 
 export const metadata: Metadata = {
   title,
@@ -49,17 +50,18 @@ export default function NebulizersPage() {
     <main className="bg-white text-ink">
       <ProductPageHero
         title="YN10 Series Compressor Nebulizers"
-        description="Compare YN10 compressor nebulizer configurations, aerosol performance and included accessories for your private-label project."
+        description="Two housing designs, each available in AC 220 V / 50 Hz and AC 120 V / 60 Hz. Both share the same aerosol performance, operating specifications and included accessories."
         image={{ src: "/products/nebulizers/setup.webp", alt: "YN10 compressor nebulizer with an air tube and medication cup" }}
       >
-        <Link href="#choose-nebulizer-model" className="button-primary">Choose Your Model</Link>
-        <Link href="#nebulizer-specifications" className="button-secondary">View Specifications</Link>
+        <Link href={getProductInquiryHref("nebulizers")} className="button-primary">Request a Quote</Link>
+        <Link href="#nebulizer-designs" className="button-secondary">Compare Designs</Link>
       </ProductPageHero>
 
-      <NebulizerModelSelector />
+      <NebulizerDesignComparison />
 
       <section id="nebulizer-specifications" className="site-container site-section-compact scroll-mt-28" aria-labelledby="nebulizer-specifications-title">
-        <h2 id="nebulizer-specifications-title" className="text-3xl font-semibold tracking-tight sm:text-4xl">Specifications</h2>
+        <h2 id="nebulizer-specifications-title" className="text-3xl font-semibold tracking-tight sm:text-4xl">Shared Specifications</h2>
+        <p className="mt-2 text-sm leading-6 text-copy sm:text-base">These specifications apply to both designs and both power options.</p>
         <div className="mt-5 grid items-start gap-5 lg:grid-cols-2">
           <div className="overflow-hidden rounded-xl border border-line">
             <table className="w-full table-fixed text-left text-sm leading-6" aria-describedby="nebulizer-bench-note">
@@ -114,6 +116,7 @@ export default function NebulizersPage() {
       <section className="border-t border-line bg-canvas" aria-labelledby="nebulizer-box-title">
         <div className="site-container site-section-compact">
           <h2 id="nebulizer-box-title" className="text-3xl font-semibold tracking-tight sm:text-4xl">What’s in the Box</h2>
+          <p className="mt-2 text-sm leading-6 text-copy sm:text-base">The same standard accessories are included with both designs.</p>
           <ul className="mt-5 grid gap-px overflow-hidden rounded-xl border border-line bg-line sm:grid-cols-2">
             {boxContents.map(({ name, quantity, description }) => (
               <li key={name} className="bg-white p-4 sm:p-5">
