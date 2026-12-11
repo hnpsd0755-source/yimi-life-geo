@@ -223,6 +223,15 @@ export default function ManufacturingQualityPage() {
             </div>
           </div>
         </div>
+
+        <Image
+          src="/manufacturing-quality/production-floor-overview.png"
+          alt="Two views of staff at YimiLife assembly line workstations in Shenzhen"
+          width={1672}
+          height={941}
+          sizes="(min-width: 1280px) 1216px, (min-width: 1024px) calc(100vw - 64px), calc(100vw - 48px)"
+          className="mt-5 h-auto w-full rounded-2xl border border-slate-200"
+        />
       </section>
 
       <ProductionTesting />
