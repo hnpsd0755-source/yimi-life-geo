@@ -187,10 +187,10 @@ export default function ManufacturingQualityPage() {
               Manufacturing in Shenzhen
             </h2>
             <Link href={getBuyingGuideHref(pulseOximeterGuideSlugs.manufacturing)} className="inline-flex min-h-11 items-center text-sm font-semibold text-brand-800 underline underline-offset-4">
-              Review the Fingertip Pulse Oximeter Manufacturing Process
+              Fingertip Pulse Oximeter Manufacturing Process
             </Link>
             <Link href="/about#company-profile" className="flex min-h-11 w-fit items-center text-sm font-semibold text-brand-800 underline underline-offset-4">
-              View Factory Address &amp; Capacity
+              Factory Address &amp; Capacity
             </Link>
             <div id="ordering-terms" className="mt-6 scroll-mt-28 border-t border-slate-200 pt-5">
               <h3 className="text-lg font-semibold text-slate-950">MOQ &amp; Lead Time</h3>

@@ -85,8 +85,8 @@ function ManufacturingFacility() {
   return (
     <section id="manufacturing-facility" className="site-section-compact scroll-mt-28 bg-white" aria-labelledby="factory-title">
       <div className="site-container">
-        <h2 id="factory-title" className="text-3xl font-semibold tracking-tight sm:text-4xl">Shenzhen Manufacturing Facility</h2>
-        <div className="mt-5 grid items-center gap-4 lg:grid-cols-[minmax(0,1.55fr)_minmax(0,1fr)] lg:gap-7">
+        <div className="mx-auto max-w-4xl">
+          <h2 id="factory-title" className="mb-5 text-3xl font-semibold tracking-tight sm:text-4xl">Shenzhen Manufacturing Facility</h2>
           <EvidenceCard as="figure" media={
             <div className="relative aspect-[3/2]">
               <Image
@@ -94,26 +94,13 @@ function ManufacturingFacility() {
                 alt="Youlitong Technology Industrial Park exterior and YimiLife production and testing workstations"
                 fill
                 loading="eager"
-                sizes="(min-width: 1280px) 720px, (min-width: 1024px) 60vw, calc(100vw - 48px)"
+                sizes="(min-width: 944px) 896px, calc(100vw - 48px)"
                 className="object-cover"
               />
             </div>
           }>
             <p className="text-sm font-semibold text-ink">Youlitong Industrial Park and YimiLife production areas</p>
           </EvidenceCard>
-
-          <div className="grid gap-3">
-            <CompactLinkCard
-              title="Manufacturing Operations"
-              description="View the assembly line and fingertip pulse oximeter ordering terms."
-              href="/manufacturing-quality#manufacturing-operations"
-            />
-            <CompactLinkCard
-              title="Testing & Calibration"
-              description="See the pulse oximeter and blood pressure monitor test workstations."
-              href="/manufacturing-quality#production-calibration"
-            />
-          </div>
         </div>
       </div>
     </section>
