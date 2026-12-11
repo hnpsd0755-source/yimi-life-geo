@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { ProductCard } from "@/components/cards/ProductCard";
 import { useMemo, useState, type ReactNode } from "react";
 
 import {
@@ -129,38 +130,23 @@ function RecommendedModelCard({ model }: { model: PulseOximeterModel }) {
   const image = getImageForModel(model);
 
   return (
-    <article className="grid grid-cols-[5rem_minmax(0,1fr)] items-start gap-3 rounded-xl border border-slate-200 bg-white p-3">
-      <div className="relative flex aspect-square items-center justify-center rounded-lg bg-slate-50">
-        {image ? (
-          <Image src={image} alt={`${model.model} fingertip pulse oximeter`} fill sizes="80px" className="object-contain p-1" />
-        ) : (
-          <span className="px-1 text-center text-xs text-slate-600">Photo pending</span>
-        )}
-      </div>
-      <div className="min-w-0">
-        <h4 className="text-sm font-semibold text-slate-950">{model.model}</h4>
-        <p className="mt-1 text-xs leading-5 text-slate-600">{model.displaySize ?? model.displayType}</p>
-        <p className="text-xs leading-5 text-slate-600">
-          {model.bluetooth === "Optional" ? "BLE optional" : "No BLE"} · {getSoundLabel(model.sound)}
-        </p>
-        <div className="flex flex-wrap gap-x-4">
-          <Link
-            href={getPulseOximeterDetailHref(model.model)}
-            aria-label={`View details for ${model.model}`}
-            className="inline-flex min-h-11 items-center text-sm font-semibold text-brand-800 underline underline-offset-4"
-          >
-            View Details
-          </Link>
-          <Link
-            href={getPulseOximeterInquiryHref(model.model, "quote")}
-            aria-label={`Request a Quote for ${model.model}`}
-            className="inline-flex min-h-11 items-center text-sm font-semibold text-brand-700 underline underline-offset-4"
-          >
-            Request a Quote
-          </Link>
-        </div>
-      </div>
-    </article>
+    <ProductCard
+      title={model.model}
+      heading="h4"
+      compact
+      image={image ? { src: image, alt: `${model.model} fingertip pulse oximeter`, sizes: "72px" } : undefined}
+      media={image ? undefined : <span className="grid aspect-square place-items-center rounded-lg bg-canvas px-1 text-center text-xs text-copy">Photo pending</span>}
+      description={
+        <>
+          <p>{model.displaySize ?? model.displayType}</p>
+          <p>{model.bluetooth === "Optional" ? "BLE optional" : "No BLE"} · {getSoundLabel(model.sound)}</p>
+        </>
+      }
+      href={getPulseOximeterDetailHref(model.model)}
+      linkLabel="View Details"
+      linkAriaLabel={`View details for ${model.model}`}
+      inquiry={{ href: getPulseOximeterInquiryHref(model.model, "quote"), label: "Request a Quote", ariaLabel: `Request a Quote for ${model.model}` }}
+    />
   );
 }
 

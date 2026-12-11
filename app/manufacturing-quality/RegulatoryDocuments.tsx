@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { EvidenceCard } from "@/components/cards/EvidenceCard";
 import { useState } from "react";
 import { fdaK240092ModelNames } from "@/data/regulatoryRecords";
 import { getPulseOximeterDetailHref, pulseOximeterModels } from "@/data/pulseOximeterModels";
@@ -143,8 +144,10 @@ function DocumentCard({
   const pdf = `${documentDirectory}/${document.fileName}.pdf`;
 
   return (
-    <article id={document.id} className="scroll-mt-28 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm xl:p-6">
-      <div className="grid grid-cols-[5rem_minmax(0,1fr)] items-start gap-4 sm:grid-cols-[8rem_minmax(0,1fr)] xl:grid-cols-[9rem_minmax(0,1fr)] xl:gap-6">
+    <EvidenceCard
+      id={document.id}
+      document
+      media={
         <a
           href={pdf}
           target="_blank"
@@ -157,76 +160,79 @@ function DocumentCard({
             alt={`Document preview of ${document.title} ${document.number}, issued by ${document.issuer}`}
             width={document.imageWidth}
             height={720}
-            sizes="(min-width: 1280px) 144px, (min-width: 640px) 128px, 80px"
+            sizes="(min-width: 640px) 128px, 80px"
             className="max-h-full w-full object-contain"
           />
         </a>
-
-        <div className="min-w-0">
-          {marketLabel && (
-            <p className="text-xs font-medium text-slate-600">{marketLabel}</p>
+      }
+      details={
+        <>
+          <p className="text-sm leading-6 text-slate-700">
+            {document.scope}
+          </p>
+          {document.catalogModels && document.catalogModels.length > 0 && (
+            <details className="mt-3 rounded-lg border border-slate-200 bg-slate-50">
+              <summary className="cursor-pointer px-3 py-2.5 text-sm font-semibold text-slate-900">
+                FDA-listed models with product pages
+              </summary>
+              <ul className="flex flex-wrap gap-x-4 border-t border-slate-200 px-3 text-sm">
+                {document.catalogModels.map((model) => (
+                  <li key={model}>
+                    <Link href={getPulseOximeterDetailHref(model)} className="inline-flex min-h-11 items-center font-semibold text-brand-800 underline underline-offset-4">
+                      {model}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </details>
           )}
-          <p className="mt-1 break-words text-sm font-semibold text-brand-800">{document.number}</p>
-          <h3 className="mt-1 text-lg font-semibold leading-snug tracking-tight text-slate-950 sm:text-xl">
-            {document.title}
-          </h3>
-          <dl className="mt-3 space-y-1.5 text-sm leading-5 text-slate-600">
-            <div>
-              <dt className="sr-only">Issuer</dt>
-              <dd>{document.issuer}</dd>
-            </div>
-            <div>
-              <dt className="inline font-medium text-slate-700">{document.dateLabel}: </dt>
-              <dd className="inline">{document.date}</dd>
-            </div>
-          </dl>
-        </div>
-      </div>
-
-      <p className="mt-4 border-t border-slate-100 pt-3 text-sm leading-6 text-slate-700">
-        {document.scope}
-      </p>
-      {document.catalogModels && document.catalogModels.length > 0 && (
-        <details className="mt-3 rounded-lg border border-slate-200 bg-slate-50">
-          <summary className="cursor-pointer px-3 py-2.5 text-sm font-semibold text-slate-900">
-            FDA-listed models with product pages
-          </summary>
-          <ul className="flex flex-wrap gap-x-4 border-t border-slate-200 px-3 text-sm">
-            {document.catalogModels.map((model) => (
-              <li key={model}>
-                <Link href={getPulseOximeterDetailHref(model)} className="inline-flex min-h-11 items-center font-semibold text-brand-800 underline underline-offset-4">
-                  {model}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </details>
-      )}
-      <div className="mt-2 flex flex-wrap items-center gap-x-5">
-        <a
-          href={pdf}
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label={`Open original ${document.title} (PDF, new tab)`}
-          className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-brand-800 underline underline-offset-4"
-        >
-          View Original PDF
-          <span className="text-xs font-normal text-slate-600">
-            {document.pages} {document.pages === 1 ? "page" : "pages"}
-          </span>
-        </a>
-        {document.reference && (
-          <a
-            href={document.reference.href}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex min-h-11 items-center text-sm font-semibold text-brand-800 underline underline-offset-4"
-          >
-            {document.reference.label}
-          </a>
+          <div className="mt-2 flex flex-wrap items-center gap-x-5">
+            <a
+              href={pdf}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`Open original ${document.title} (PDF, new tab)`}
+              className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-brand-800 underline underline-offset-4"
+            >
+              View Original PDF
+              <span className="text-xs font-normal text-slate-600">
+                {document.pages} {document.pages === 1 ? "page" : "pages"}
+              </span>
+            </a>
+            {document.reference && (
+              <a
+                href={document.reference.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-11 items-center text-sm font-semibold text-brand-800 underline underline-offset-4"
+              >
+                {document.reference.label}
+              </a>
+            )}
+          </div>
+        </>
+      }
+    >
+      <div className="min-w-0">
+        {marketLabel && (
+          <p className="text-xs font-medium text-slate-600">{marketLabel}</p>
         )}
+        <p className="mt-1 break-words text-sm font-semibold text-brand-800">{document.number}</p>
+        <h3 className="mt-1 text-lg font-semibold leading-snug tracking-tight text-slate-950 sm:text-xl">
+          {document.title}
+        </h3>
+        <dl className="mt-3 space-y-1.5 text-sm leading-5 text-slate-600">
+          <div>
+            <dt className="sr-only">Issuer</dt>
+            <dd>{document.issuer}</dd>
+          </div>
+          <div>
+            <dt className="inline font-medium text-slate-700">{document.dateLabel}: </dt>
+            <dd className="inline">{document.date}</dd>
+          </div>
+        </dl>
       </div>
-    </article>
+    </EvidenceCard>
   );
 }
 

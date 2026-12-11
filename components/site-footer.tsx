@@ -1,9 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
-import { companyProfile } from "@/data/companyProfile";
-import { clinicalThermometersCategory } from "@/data/productInquiries";
-
-const contactEmail = companyProfile.email;
+import { companyProfile, companyTelephoneHref } from "@/data/companyProfile";
+import { spo2ModulesCategory } from "@/data/spo2Modules";
+import { clinicalThermometersCategory, clinicalThermometersHref } from "@/data/thermometerModels";
 
 function ArrowIcon({ className = "h-4 w-4" }: { className?: string }) {
   return (
@@ -19,29 +18,15 @@ function ArrowIcon({ className = "h-4 w-4" }: { className?: string }) {
   );
 }
 
-function LogoMark() {
-  return (
-    <span className="inline-flex rounded-lg bg-white px-3 py-2">
-      <Image
-        src="/homepage/P2/Yimilife-logo.png"
-        alt="YimiLife"
-        width={176}
-        height={38}
-        className="h-9 w-auto object-contain"
-      />
-    </span>
-  );
-}
-
 const footerColumns = [
   {
     title: "Products",
     links: [
       ["Pulse Oximeters", "/products/pulse-oximeter"],
       ["Blood Pressure Monitors", "/products/blood-pressure-monitor"],
-      [clinicalThermometersCategory, "/products/wearable-temperature-patch"],
+      [clinicalThermometersCategory, clinicalThermometersHref],
       ["Nebulizers", "/products/nebulizers"],
-      ["SpO₂ & Blood Pressure Modules", "/products/monitoring-modules"],
+      [spo2ModulesCategory, "/products/monitoring-modules"],
     ],
   },
   {
@@ -74,8 +59,18 @@ export function SiteFooter() {
       <div className="site-container py-16 lg:py-20">
         <div className="grid gap-12 xl:grid-cols-[0.9fr_1.6fr]">
           <div>
-            <Link href="/" className="inline-flex items-center gap-3" aria-label="YimiLife homepage">
-              <LogoMark />
+            <Link href="/" className="inline-flex flex-col items-start gap-2" aria-label="YimiLife homepage">
+              <span className="rounded-md bg-white px-2 py-1">
+                <Image
+                  src="/homepage/P2/Yimilife-logo.png"
+                  alt="YimiLife"
+                  width={3041}
+                  height={649}
+                  sizes="148px"
+                  className="h-auto w-[148px]"
+                />
+              </span>
+              <p className="text-xs font-medium text-slate-400">Medical Device OEM/ODM Manufacturer</p>
             </Link>
 
             <p className="mt-6 max-w-md text-sm leading-7 text-slate-300">
@@ -99,7 +94,17 @@ export function SiteFooter() {
               ))}
             </div>
 
-            <div className="mt-8 flex flex-col gap-3 2xl:flex-row">
+            <div className="mt-8 flex flex-wrap items-baseline gap-x-4 gap-y-2 text-sm text-slate-300">
+              <p className="font-semibold text-white">{companyProfile.contactName}</p>
+              <a href={companyTelephoneHref} className="underline underline-offset-4 hover:text-white">
+                {companyProfile.telephone}
+              </a>
+              <a href={"mailto:" + companyProfile.email} className="break-all underline underline-offset-4 hover:text-white">
+                {companyProfile.email}
+              </a>
+            </div>
+
+            <div className="mt-4">
               <Link
                 href="/contact"
                 className="button-primary"
@@ -107,13 +112,6 @@ export function SiteFooter() {
                 Submit Project Requirements
                 <ArrowIcon className="ml-2 h-4 w-4" />
               </Link>
-
-              <a
-                href={`mailto:${contactEmail}`}
-                className="button-secondary-inverse"
-              >
-                {contactEmail}
-              </a>
             </div>
           </div>
 
@@ -153,7 +151,7 @@ export function SiteFooter() {
           </div>
 
           <p className="mt-4 max-w-4xl text-xs leading-6 text-slate-500">
-            Fluke testing equipment references on this website refer to pulse oximeter production-line calibration and verification workflows under defined product and verification conditions. They are not clinical validation claims or guarantees of clinical accuracy for every product configuration.
+            Fluke Index 2 references on this website refer to pulse oximeter production-line calibration and verification workflows under defined product and verification conditions. They are not clinical validation claims or guarantees of clinical accuracy for every product configuration.
           </p>
         </div>
       </div>

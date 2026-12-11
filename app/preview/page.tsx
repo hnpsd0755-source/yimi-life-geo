@@ -1,7 +1,7 @@
-import { companyProfile } from "@/data/companyProfile";
 import { siteUrl } from "@/data/siteUrl";
 import type { Metadata } from "next";
 import Link from "next/link";
+import { companyProfile } from "@/data/companyProfile";
 import { clinicalThermometersCategory, wearableTemperaturePatchInterest } from "@/data/productInquiries";
 import type { ReactNode } from "react";
 
@@ -33,7 +33,7 @@ export const metadata: Metadata = {
 const heroMetrics = [
   { value: "ISO 13485", label: "quality system" },
   { value: "Shenzhen", label: "manufacturing operations" },
-  { value: companyProfile.monthlyProductionCapacity + " / month", label: "manufacturing capacity" },
+  { value: `${companyProfile.monthlyProductionCapacity} / month`, label: "manufacturing capacity" },
   { value: "25+", label: "certified-model project experience" },
 ];
 
@@ -44,7 +44,7 @@ const trustPoints = [
   },
   {
     title: "Production verification workflow",
-    text: "Production-line calibration and verification for pulse oximeters using Fluke testing equipment where applicable.",
+    text: "100% production-line calibration and verification for pulse oximeters using Fluke Index 2 clinical simulators where applicable.",
   },
   {
     title: "Private-label and OEM/ODM support",

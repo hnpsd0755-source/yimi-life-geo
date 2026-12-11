@@ -1,4 +1,5 @@
-import Image from "next/image";
+import { CapabilityCard } from "@/components/cards/CapabilityCard";
+import { CompactLinkCard } from "@/components/cards/CompactLinkCard";
 import Link from "next/link";
 
 import { PulseOximeterSelector } from "@/components/products/pulse-oximeter/PulseOximeterSelector";
@@ -25,8 +26,8 @@ const pulseOximeterProductTypes = [
   {
     title: "Wearable Pulse Oximeters",
     href: "/products/wearable-monitoring#wearable-pulse-oximeters",
-    image: "/products/wearable/yw01-silicone-sensor.webp",
-    alt: "YW01 wrist pulse oximeter with its silicone finger sensor",
+    image: "/products/wearable/yw01-finger-probe-thumbnail.webp",
+    alt: "YW01 wrist pulse oximeter with a wired finger probe",
   },
 ];
 
@@ -97,28 +98,9 @@ function HeroSection() {
           </div>
         </div>
 
-        <nav aria-label="Pulse oximeter product types" className="grid gap-3 rounded-2xl border border-slate-200 bg-slate-50 p-3 sm:grid-cols-3 sm:p-4">
+        <nav aria-label="Pulse oximeter product types" className="grid gap-2">
           {pulseOximeterProductTypes.map(({ title, href, image, alt }) => (
-            <Link
-              key={href}
-              href={href}
-              className="group flex min-w-0 items-center gap-3 rounded-xl border border-slate-200 bg-white p-2 transition-colors hover:border-brand-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-700 sm:flex-col sm:items-stretch sm:p-2.5"
-            >
-              <div className="relative size-20 shrink-0 overflow-hidden rounded-lg bg-slate-50 sm:aspect-[4/3] sm:h-auto sm:w-full">
-                <Image
-                  src={image}
-                  alt={alt}
-                  fill
-                  loading="eager"
-                  sizes="(min-width: 1280px) 160px, (min-width: 1024px) 15vw, (min-width: 640px) 27vw, 80px"
-                  className="object-contain p-1.5 mix-blend-multiply"
-                />
-              </div>
-              <div className="flex flex-1 items-center justify-between gap-2 px-1 text-sm font-semibold leading-5 text-slate-900 group-hover:text-brand-800 sm:items-start sm:pb-1">
-                <span>{title}</span>
-                <ArrowIcon className="h-4 w-4 shrink-0 text-brand-700 sm:mt-0.5" />
-              </div>
-            </Link>
+            <CompactLinkCard key={href} title={title} href={href} image={{ src: image, alt }} />
           ))}
         </nav>
       </div>
@@ -130,13 +112,14 @@ function BuyerResourcesSection() {
   const linkClass = "inline-flex min-h-11 items-center text-sm font-semibold text-brand-800 underline underline-offset-4 hover:text-brand-950";
   return (
     <div className="site-section-compact site-container grid gap-6 lg:grid-cols-[1.15fr_0.85fr]">
-      <section id="bluetooth-pulse-oximeters" aria-labelledby="bluetooth-models-title" className="scroll-mt-28 rounded-xl border border-line bg-white p-5 sm:p-6">
-        <h2 id="bluetooth-models-title" className="text-2xl font-semibold tracking-tight text-ink">
-          Fingertip Models With Optional Bluetooth
-        </h2>
-        <p className="mt-2 max-w-2xl text-sm leading-6 text-copy">
-          Compare models with optional Bluetooth Low Energy (BLE). Select a model to review its display and other features, and include BLE in your quote request if you need it.
-        </p>
+      <CapabilityCard
+        id="bluetooth-pulse-oximeters"
+        as="section"
+        heading="h2"
+        titleId="bluetooth-models-title"
+        title="Fingertip Models With Optional Bluetooth"
+        description="Compare models with optional Bluetooth Low Energy (BLE). Select a model to review its display and other features, and include BLE in your quote request if you need it."
+      >
         <ul role="list" className="mt-3 flex flex-wrap gap-2">
           {optionalBluetoothModels.map(({ model }) => (
             <li key={model}>
@@ -146,14 +129,13 @@ function BuyerResourcesSection() {
             </li>
           ))}
         </ul>
-      </section>
-      <section aria-labelledby="sourcing-guides-title" className="rounded-xl border border-line bg-canvas p-5 sm:p-6">
-        <h2 id="sourcing-guides-title" className="text-2xl font-semibold tracking-tight text-ink">Buying Guides</h2>
+      </CapabilityCard>
+      <CapabilityCard as="section" heading="h2" titleId="sourcing-guides-title" title="Buying Guides">
         <ul role="list" className="mt-3 divide-y divide-line">
           <li><Link href={getBuyingGuideHref(pulseOximeterGuideSlugs.fda)} className={linkClass}>Verify FDA 510(k) Clearance for a Model</Link></li>
           <li><Link href={getBuyingGuideHref(pulseOximeterGuideSlugs.manufacturing)} className={linkClass}>Review the Pulse Oximeter Manufacturing Process</Link></li>
         </ul>
-      </section>
+      </CapabilityCard>
     </div>
   );
 }
@@ -207,17 +189,13 @@ function TechnologyPreviewSection() {
 
             <div className="grid gap-3 md:grid-cols-3 lg:grid-cols-1">
               {technologyPoints.map((point) => (
-                <article
+                <CapabilityCard
                   key={point.title}
-                  className="rounded-2xl border border-brand-100 bg-white p-5"
-                >
-                  <h3 className="text-lg font-semibold text-slate-950">
-                    <Link href={point.href} className="underline decoration-brand-300 underline-offset-4 hover:decoration-brand-600">{point.title}</Link>
-                  </h3>
-                  <p className="mt-2 text-sm leading-6 text-slate-600">
-                    {point.text}
-                  </p>
-                </article>
+                  as="article"
+                  heading="h3"
+                  title={<Link href={point.href} className="underline decoration-brand-300 underline-offset-4 hover:decoration-brand-600">{point.title}</Link>}
+                  description={point.text}
+                />
               ))}
             </div>
           </div>
@@ -280,14 +258,17 @@ function OtherPulseOximeterFormats() {
     <section className="site-section-compact site-container" aria-labelledby="more-oximeter-title">
       <h2 id="more-oximeter-title" className="text-2xl font-semibold tracking-tight text-ink">Handheld &amp; Wearable Pulse Oximeters</h2>
       <div className="mt-4 grid gap-3 sm:grid-cols-2">
-        <Link id="handheld-section" href="/products/handheld-pulse-oximeter" className="block scroll-mt-28 rounded-xl border border-line p-4 hover:border-brand-500 sm:p-5">
-          <span className="block font-semibold text-brand-800">Handheld Pulse Oximeters</span>
-          <span className="mt-1 block text-sm text-copy">Compare YH01 and YH02</span>
-        </Link>
-        <Link href="/products/wearable-monitoring#wearable-pulse-oximeters" className="block rounded-xl border border-line p-4 hover:border-brand-500 sm:p-5">
-          <span className="block font-semibold text-brand-800">Wearable Pulse Oximeters</span>
-          <span className="mt-1 block text-sm text-copy">Compare YW01 and YS01</span>
-        </Link>
+        <CompactLinkCard
+          id="handheld-section"
+          href="/products/handheld-pulse-oximeter"
+          title="Handheld Pulse Oximeters"
+          description="Compare YH01 and YH02"
+        />
+        <CompactLinkCard
+          href="/products/wearable-monitoring#wearable-pulse-oximeters"
+          title="Wearable Pulse Oximeters"
+          description="Compare YW01 and YS01"
+        />
       </div>
     </section>
   );

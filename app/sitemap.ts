@@ -1,7 +1,9 @@
 import type { MetadataRoute } from "next";
 import { bloodPressureMonitorModels, getBloodPressureMonitorDetailHref } from "@/data/bloodPressureMonitorModels";
+import { getNebulizerDetailHref, nebulizerDesigns } from "@/data/nebulizerModels";
 import { getPulseOximeterDetailHref, pulseOximeterModels } from "@/data/pulseOximeterModels";
 import { getBuyingGuideHref, pulseOximeterBuyingGuides } from "@/data/pulseOximeterBuyingGuides";
+import { clinicalThermometersHref, getThermometerDetailHref, thermometerModels } from "@/data/thermometerModels";
 
 import { siteUrl } from "@/data/siteUrl";
 
@@ -50,6 +52,11 @@ const routes: SitemapRoute[] = [
     changeFrequency: "monthly",
   },
   {
+    path: clinicalThermometersHref,
+    priority: 0.65,
+    changeFrequency: "monthly",
+  },
+  {
     path: "/oem-odm",
     priority: 0.95,
     changeFrequency: "monthly",
@@ -89,16 +96,20 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...bloodPressureMonitorModels.map(({ model }) => ({
       url: siteUrl(getBloodPressureMonitorDetailHref(model)),
     })),
+    ...nebulizerDesigns.map(({ slug }) => ({
+      url: siteUrl(getNebulizerDetailHref(slug)),
+    })),
+    ...thermometerModels.map(({ model }) => ({
+      url: siteUrl(getThermometerDetailHref(model)),
+    })),
     ...pulseOximeterBuyingGuides.map(({ slug }) => ({
       url: siteUrl(getBuyingGuideHref(slug)),
     })),
     ...[
-      "/products",
       "/products/pediatric-pulse-oximeter",
       "/products/handheld-pulse-oximeter",
       "/products/wearable-monitoring/yw01",
       "/products/wearable-monitoring/ys01",
-      "/products/wearable-temperature-patch",
       "/technology/low-perfusion-spo2",
       "/technology/motion-artifact-rejection",
       "/technology/skin-tone-fairness",

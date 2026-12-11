@@ -1,6 +1,7 @@
 import { siteOrigin, siteUrl } from "@/data/siteUrl";
 import type { Metadata } from "next";
 import Link from "next/link";
+import { CapabilityCard } from "@/components/cards/CapabilityCard";
 
 export const metadata: Metadata = {
   title: "SpO₂ Performance Across Diverse Skin Pigmentation | YimiLife PulseMatrix™",
@@ -364,7 +365,7 @@ export default function SkinToneFairnessPage() {
               ].map((item) => (
                 <div
                   key={item}
-                  className="flex items-start gap-4 rounded-2xl bg-white/10 p-4 text-white"
+                  className="flex items-start gap-3 border-b border-white/15 py-2 text-white last:border-b-0"
                 >
                   <div className="mt-1 rounded-full bg-cyan-300/20 p-1 text-cyan-200">
                     <CheckIcon className="h-4 w-4" />
@@ -432,17 +433,7 @@ export default function SkinToneFairnessPage() {
 
         <div className="mt-12 grid gap-5 md:grid-cols-3">
           {pigmentationChallenges.map((card) => (
-            <div
-              key={card.title}
-              className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm"
-            >
-              <h3 className="text-lg font-semibold text-slate-950">
-                {card.title}
-              </h3>
-              <p className="mt-3 text-sm leading-7 text-slate-700">
-                {card.text}
-              </p>
-            </div>
+            <CapabilityCard key={card.title} as="article" heading="h3" title={card.title} description={card.text} />
           ))}
         </div>
       </section>
@@ -469,20 +460,14 @@ export default function SkinToneFairnessPage() {
               const Icon = layer.icon;
 
               return (
-                <div
+                <CapabilityCard
                   key={layer.title}
-                  className="rounded-3xl border border-slate-200 bg-slate-50 p-6 shadow-sm"
-                >
-                  <div className="mb-5 inline-flex rounded-2xl bg-cyan-100 p-3 text-cyan-800">
-                    <Icon />
-                  </div>
-                  <h3 className="text-lg font-semibold text-slate-950">
-                    {layer.title}
-                  </h3>
-                  <p className="mt-3 text-sm leading-7 text-slate-700">
-                    {layer.text}
-                  </p>
-                </div>
+                  as="article"
+                  heading="h3"
+                  title={layer.title}
+                  description={layer.text}
+                  icon={<Icon />}
+                />
               );
             })}
           </div>
@@ -594,19 +579,14 @@ export default function SkinToneFairnessPage() {
               </p>
             </div>
 
-            <div className="grid gap-4 sm:grid-cols-2">
+            <ul role="list" className="grid gap-x-4 sm:grid-cols-2">
               {useCases.map((item) => (
-                <div
-                  key={item}
-                  className="flex items-center gap-3 rounded-2xl border border-slate-200 bg-slate-50 p-4"
-                >
-                  <CheckIcon className="h-4 w-4 text-cyan-700" />
-                  <span className="text-sm font-medium text-slate-800">
-                    {item}
-                  </span>
-                </div>
+                <li key={item} className="flex items-start gap-2 border-b border-line py-3 text-sm font-medium text-copy">
+                  <CheckIcon className="mt-0.5 size-4 shrink-0 text-brand-800" />
+                  {item}
+                </li>
               ))}
-            </div>
+            </ul>
           </div>
         </div>
       </section>
@@ -639,8 +619,8 @@ export default function SkinToneFairnessPage() {
               >
                 ISO 13485 medical device manufacturing quality
               </Link>
-              . Each unit is calibrated and verified using Fluke testing
-              equipment before shipment to support consistent
+              . Each unit is calibrated and verified using Fluke Index 2
+              simulator before shipment to support consistent
               production output.
             </p>
 

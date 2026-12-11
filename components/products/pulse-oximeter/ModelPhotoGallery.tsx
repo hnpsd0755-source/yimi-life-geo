@@ -6,7 +6,7 @@ import { useState } from "react";
 export function ModelPhotoGallery({ model, photos, compact = false }: {
   model: string;
   compact?: boolean;
-  photos: readonly { label: string; src: string }[];
+  photos: readonly { label: string; src: string; alt?: string }[];
 }) {
   const [selected, setSelected] = useState(0);
   const photo = photos[selected] ?? photos[0];
@@ -17,7 +17,7 @@ export function ModelPhotoGallery({ model, photos, compact = false }: {
         {photo ? (
           <Image
             src={photo.src}
-            alt={`${model} fingertip pulse oximeter, ${photo.label.toLowerCase()}`}
+            alt={photo.alt ?? `${model} fingertip pulse oximeter, ${photo.label.toLowerCase()}`}
             fill
             preload={selected === 0}
             sizes="(min-width: 1024px) 540px, calc(100vw - 48px)"

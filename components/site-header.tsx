@@ -4,19 +4,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-
-function LogoMark() {
-  return (
-    <Image
-      src="/homepage/P2/Yimilife-logo.png"
-      alt="YimiLife"
-      width={176}
-      height={38}
-      priority
-      className="h-9 w-auto object-contain"
-    />
-  );
-}
+import { spo2ModulesCategory } from "@/data/spo2Modules";
+import { clinicalThermometersCategory, clinicalThermometersHref } from "@/data/thermometerModels";
 
 function ArrowIcon({ className = "h-4 w-4" }: { className?: string }) {
   return (
@@ -48,10 +37,6 @@ function ChevronIcon() {
 
 const productLinks = [
   {
-    label: "All Products",
-    href: "/#products",
-  },
-  {
     label: "Pulse Oximeters",
     href: "/products/pulse-oximeter",
   },
@@ -60,15 +45,15 @@ const productLinks = [
     href: "/products/blood-pressure-monitor",
   },
   {
-    label: "Clinical Thermometers",
-    href: "/products/wearable-temperature-patch",
+    label: clinicalThermometersCategory,
+    href: clinicalThermometersHref,
   },
   {
     label: "Nebulizers",
     href: "/products/nebulizers",
   },
   {
-    label: "SpO₂ & Blood Pressure Modules",
+    label: spo2ModulesCategory,
     href: "/products/monitoring-modules",
   },
 ];
@@ -260,10 +245,19 @@ export function SiteHeader() {
         <Link
           href="/"
           onClick={closeAllMenus}
-          className="flex shrink-0 items-center gap-3"
+          className="flex min-h-11 shrink-0 flex-col items-start justify-center gap-0.5"
           aria-label="YimiLife homepage"
         >
-          <LogoMark />
+          <Image
+            src="/homepage/P2/Yimilife-logo.png"
+            alt="YimiLife"
+            width={3041}
+            height={649}
+            sizes="148px"
+            className="h-auto w-[148px]"
+            preload
+          />
+          <p className="text-xs font-medium text-slate-500">Medical Device OEM/ODM</p>
         </Link>
 
         <div className="site-nav-links hidden items-center gap-1 whitespace-nowrap sm:flex sm:max-lg:basis-full sm:max-lg:justify-between sm:max-lg:gap-0">

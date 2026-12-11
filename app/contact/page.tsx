@@ -1,7 +1,8 @@
+import { companyProfile, companyTelephoneHref } from "@/data/companyProfile";
 import { siteUrl } from "@/data/siteUrl";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { findProductInquiry, wearablePulseOximeterModels, wearableTemperaturePatchInterest } from "@/data/productInquiries";
+import { findProductInquiry, odmProductFamilies, wearablePulseOximeterModels, wearableTemperaturePatchInterest } from "@/data/productInquiries";
 import { handheldPulseOximeterInterest, handheldPulseOximeterModels } from "@/data/handheldPulseOximeters";
 import { pulseOximeterModels } from "@/data/pulseOximeterModels";
 import { pulseOximeterCategory } from "./inquiry-fields";
@@ -40,7 +41,7 @@ export default async function ContactPage({ searchParams }: PageProps<"/contact"
   const inquiryKey = isLegacyWearable && interest === wearableTemperaturePatchInterest
     ? "wearable-temperature-patch"
     : product;
-  const inquiry = typeof inquiryKey === "string" ? findProductInquiry(inquiryKey) : undefined;
+  const inquiry = typeof inquiryKey === "string" ? findProductInquiry(inquiryKey, interest) : undefined;
   const isHandheldInterest = interest === handheldPulseOximeterInterest ||
     handheldPulseOximeterModels.some(({ model }) => model === interest);
   const pulseInterest =
@@ -49,22 +50,30 @@ export default async function ContactPage({ searchParams }: PageProps<"/contact"
       pulseOximeterModels.some(({ model, appearanceSeries }) => model === interest || appearanceSeries === interest))
       ? interest
       : product === "yw01-wearable-pulse-oximeter" ? "YW01" : undefined;
-  const selectedInterest = inquiry
-    ? inquiry.interests.find((item) => item === interest)
-    : pulseInterest;
+  const selectedInterest = inquiry ? inquiry.selectedInterest : pulseInterest;
   const selectedCategory = inquiry?.label ?? (
     product === "pulse-oximeter" || isLegacyWearable || pulseInterest ? pulseOximeterCategory : undefined
   );
   const isSampleRequest = request === "sample" && selectedCategory === pulseOximeterCategory;
   const isPrivateLabelQuote = request === "quote" && selectedCategory === pulseOximeterCategory && !isHandheldInterest;
+  const isModuleDocumentRequest = request === "module-documents" && inquiryKey === "monitoring-modules" && selectedInterest !== undefined;
+  const isOdmRequest = request === "odm" && odmProductFamilies.some(({ product }) => product === inquiryKey);
   const title = isPrivateLabelQuote
     ? "Request a Private-Label Pulse Oximeter Quote"
-    : isSampleRequest ? "Request a Pulse Oximeter Sample" : "OEM/ODM Inquiry";
+    : isSampleRequest ? "Request a Pulse Oximeter Sample"
+    : isModuleDocumentRequest ? "Request SpO₂ Module Documents"
+    : isOdmRequest ? "Discuss an ODM Project" : "OEM/ODM Inquiry";
   const introduction = isPrivateLabelQuote
     ? "Share your target market and estimated first order. We can quote your chosen model or recommend options with an indicative quote."
     : isSampleRequest
       ? "Tell us which model you want to evaluate. We will confirm sample availability and timing by email."
-      : "Tell us what you need. We will follow up by email.";
+      : isOdmRequest
+        ? "Share what you need to design, customize or integrate. We will follow up by email."
+        : "Tell us what you need. We will follow up by email.";
+  const initialRequest = isSampleRequest
+    ? "I'd like to request a sample."
+    : isModuleDocumentRequest ? "Please send the datasheet and available integration documents for this module."
+    : isOdmRequest ? "I would like to discuss an ODM project." : undefined;
 
   return (
     <main className="bg-canvas text-ink">
@@ -85,11 +94,20 @@ export default async function ContactPage({ searchParams }: PageProps<"/contact"
               Compare Pulse Oximeter Models
             </Link>
           )}
+          <div className="mt-5 flex flex-wrap items-baseline gap-x-4 gap-y-2 rounded-xl border border-line bg-white px-4 py-3 text-sm">
+            <p className="font-semibold text-ink">{companyProfile.contactName}</p>
+            <a href={companyTelephoneHref} className="font-medium text-brand-800 underline underline-offset-4">
+              {companyProfile.telephone}
+            </a>
+            <a href={"mailto:" + companyProfile.email} className="break-all font-medium text-brand-800 underline underline-offset-4">
+              {companyProfile.email}
+            </a>
+          </div>
           <ProjectInquiryForm
-            key={JSON.stringify([selectedCategory, selectedInterest, isSampleRequest, isPrivateLabelQuote])}
+            key={JSON.stringify([selectedCategory, selectedInterest, initialRequest, isPrivateLabelQuote])}
             selectedInterest={selectedInterest}
             selectedCategory={selectedCategory}
-            initialRequest={isSampleRequest ? "I'd like to request a sample." : undefined}
+            initialRequest={initialRequest}
             isPrivateLabelQuote={isPrivateLabelQuote}
           />
         </div>

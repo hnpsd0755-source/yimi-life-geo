@@ -1,8 +1,11 @@
 import { bloodPressureMonitorModels } from "./bloodPressureMonitorModels";
 import { nebulizerModels } from "./nebulizerModels";
+import { spo2Modules, spo2ModulesCategory } from "./spo2Modules";
+import { clinicalThermometersCategory, thermometerModels } from "./thermometerModels";
+
+export { clinicalThermometersCategory } from "./thermometerModels";
 
 export const wearablePulseOximeterModels = ["YW01", "YS01"] as const;
-export const clinicalThermometersCategory = "Clinical Thermometers";
 export const wearableTemperaturePatchInterest = "Wearable Temperature Patch";
 
 export const productInquiries = {
@@ -12,28 +15,45 @@ export const productInquiries = {
   },
   "wearable-temperature-patch": {
     label: clinicalThermometersCategory,
-    interests: [wearableTemperaturePatchInterest],
+    interests: [wearableTemperaturePatchInterest, ...thermometerModels.map(({ model }) => model)],
   },
   nebulizers: {
     label: "Nebulizers",
     interests: nebulizerModels.map(({ id }) => id),
   },
   "monitoring-modules": {
-    label: "SpO₂ & Blood Pressure Modules",
-    interests: ["SpO₂ Module", "Blood Pressure Module"],
+    label: spo2ModulesCategory,
+    interests: spo2Modules.map(({ title }) => title),
   },
 };
 
-type ProductKey = keyof typeof productInquiries;
+type ProductKey = keyof typeof productInquiries | "pulse-oximeter";
 
-export function getProductInquiryHref(product: ProductKey, interest?: string) {
+const odmDeviceScope = "Housing design, UI and Bluetooth.";
+
+export const odmProductFamilies = [
+  { product: "pulse-oximeter", label: "Fingertip Pulse Oximeters", scope: odmDeviceScope },
+  { product: "monitoring-modules", label: spo2ModulesCategory, scope: "Hardware, software and communication protocols tailored to your requirements." },
+  { product: "wearable-temperature-patch", label: clinicalThermometersCategory, scope: odmDeviceScope },
+  { product: "blood-pressure-monitor", label: "Blood Pressure Monitors", scope: odmDeviceScope },
+] as const satisfies readonly { product: ProductKey; label: string; scope: string }[];
+
+export function getProductInquiryHref(product: ProductKey, interest?: string, request?: "module-documents" | "odm") {
   const query = new URLSearchParams({ product });
   if (interest) query.set("interest", interest);
+  if (request) query.set("request", request);
   return `/contact?${query}#project-inquiry`;
 }
 
-export function findProductInquiry(product: string) {
+export function findProductInquiry(product: string, interest?: string | string[]) {
   if (Object.hasOwn(productInquiries, product)) {
-    return productInquiries[product as ProductKey];
+    const { label, interests } = productInquiries[product as keyof typeof productInquiries];
+    const selectedInterest = interests.find((item) => item === interest) ?? (
+      product === "monitoring-modules"
+        ? spo2Modules.find(({ model, previousTitle }) => interest === model || interest === previousTitle)?.title
+        : undefined
+    );
+
+    return { label, selectedInterest };
   }
 }

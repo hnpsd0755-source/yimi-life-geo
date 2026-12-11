@@ -3,11 +3,15 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { CapabilityCard } from "@/components/cards/CapabilityCard";
+import { CompactLinkCard } from "@/components/cards/CompactLinkCard";
 import { bloodPressureMonitorModels } from "@/data/bloodPressureMonitorModels";
+import { nebulizerModels } from "@/data/nebulizerModels";
 import { expandedProjectWorkflowHref, projectWorkflowId } from "@/data/oemWorkflowNavigation";
-import { getProductInquiryHref } from "@/data/productInquiries";
+import { getProductInquiryHref, odmProductFamilies } from "@/data/productInquiries";
 import { pulseOximeterImages } from "@/data/pulseOximeterImages";
 import { getPulseOximeterInquiryHref, pulseOximeterAppearanceOptions, pulseOximeterModels } from "@/data/pulseOximeterModels";
+import { clinicalThermometersCategory, thermometerModels } from "@/data/thermometerModels";
 import { OemModelPicker } from "./OemModelPicker";
 import { ProjectWorkflow, projectWorkflowSchemaSteps, projectWorkflowTitle } from "./ProjectWorkflow";
 import { ProjectWorkflowLink } from "./ProjectWorkflowLink";
@@ -132,7 +136,7 @@ const customizationGroups = [
         title: "Module Integration",
         image: "odm-module-integration.webp",
         imageAlt: "Illustration of a circuit-board module beside a host device display",
-        text: "SpO₂ or blood pressure modules for oxygen concentrators, ventilators and vital signs monitors.",
+        text: "SpO₂ modules for oxygen concentrators, ventilators, vital signs monitors and wearable devices.",
       },
     ],
   },
@@ -167,12 +171,36 @@ const oemModelFamilies = [
       })),
     }],
   },
+  {
+    label: clinicalThermometersCategory,
+    groups: [{
+      label: "Wearable temperature patches",
+      models: thermometerModels.map(({ model, type, photos }) => ({
+        code: model,
+        image: photos[0].src,
+        configurations: [type],
+        inquiryHref: getProductInquiryHref("wearable-temperature-patch", model),
+      })),
+    }],
+  },
+  {
+    label: "Nebulizers",
+    groups: [{
+      label: "YN10 compressor nebulizers",
+      models: nebulizerModels.map(({ id, design, power }) => ({
+        code: id,
+        image: design.image.src,
+        configurations: [design.label, power.label],
+        inquiryHref: getProductInquiryHref("nebulizers", id),
+      })),
+    }],
+  },
 ];
 
 const cooperationComparison = [
   { factor: "Best fit", oem: "Brands and distributors launching a private-label device.", odm: "Brands and device makers with specific design or integration needs." },
   { factor: "Options", oem: "Logo, housing color, packaging and model-specific sound, voice or Bluetooth options.", odm: "Enclosure, display interface, firmware, Bluetooth or host-device integration." },
-  { factor: "Platform", oem: `${pulseOximeterModels.length} fingertip oximeter models and existing upper-arm blood pressure monitors.`, odm: "Device design changes or integration of SpO₂ and blood pressure modules." },
+  { factor: "Platform", oem: "Fingertip pulse oximeters, blood pressure monitors, clinical thermometers and nebulizers.", odm: "Fingertip pulse oximeters, SpO₂ modules, clinical thermometers and blood pressure monitors." },
   { factor: "MOQ", oem: "500 units for standard fingertip oximeters. Private-label MOQ varies by model.", odm: "Confirmed after reviewing parts, tooling and order requirements." },
   { factor: "Lead time", oem: "Standard fingertip orders: 3 days for samples and 21 days for production after advance payment.", odm: "Scheduled around design, tooling and verification milestones." },
   { factor: "Tooling", oem: "Uses existing molds for standard branding and packaging.", odm: "Engineering and tooling costs depend on the agreed scope." },
@@ -213,8 +241,8 @@ const purchasingFaq: {
     id: "odm-integration",
     question: "What Bluetooth, firmware and module integration options are available for ODM projects?",
     answer:
-      "We review Bluetooth, firmware and display interface requirements against your project. SpO₂ and blood pressure modules can be evaluated for integration into oxygen concentrators, ventilators and vital signs monitors. Host interfaces and deliverables are confirmed during technical review.",
-    links: [{ href: "/products/monitoring-modules", label: "View monitoring modules" }],
+      "We review Bluetooth, firmware and display interface requirements against your project. SpO₂ modules can be evaluated for integration into oxygen concentrators, ventilators, vital signs monitors and wearable devices. Host interfaces and deliverables are confirmed during technical review.",
+    links: [{ href: "/products/monitoring-modules", label: "View SpO₂ modules" }],
   },
   {
     id: "odm-confidentiality-tooling",
@@ -277,7 +305,7 @@ export default function OemOdmPage() {
               Medical Device OEM/ODM Manufacturing
             </h1>
             <p className="mt-5 max-w-md text-base leading-7 text-copy lg:text-lg lg:leading-8">
-              Customize an existing pulse oximeter or blood pressure monitor with your logo, device color and packaging. Explore ODM options for projects that need engineering support.
+              Add your logo, housing colors or packaging to an existing model. For a custom design or integration, discuss an ODM project with our team.
             </p>
             <div className="mt-7 flex flex-wrap items-center gap-x-5 gap-y-2">
               <Link href="/contact#project-inquiry" className="button-primary gap-2">
@@ -327,45 +355,22 @@ export default function OemOdmPage() {
                 <p className="mt-1 text-sm leading-6 text-copy">{group.description}</p>
                 <ul role="list" className="mt-4 grid gap-3 md:grid-cols-3 md:gap-4">
                   {group.options.map((option) => (
-                    <li
+                    <CapabilityCard
                       key={option.id}
                       id={option.id}
-                      className="min-w-0 scroll-mt-28 overflow-hidden rounded-xl border border-line bg-white"
-                    >
-                      <div className="flex items-center justify-center px-4 pt-2 md:pt-3">
-                        {"icons" in option && option.icons ? (
-                          <div className="flex h-24 items-center gap-2 md:h-32 lg:h-36">
-                            {option.icons.map((icon) => (
-                              <Image
-                                key={icon}
-                                src={`/oem-odm/customization/${icon}`}
-                                alt=""
-                                width={120}
-                                height={120}
-                                unoptimized
-                                className="size-10 md:size-11 lg:size-12"
-                              />
-                            ))}
-                          </div>
-                        ) : (
-                          <Image
-                            src={`/oem-odm/customization/${option.image}`}
-                            alt={option.imageAlt}
-                            width={"imageWidth" in option && option.imageWidth ? option.imageWidth : 384}
-                            height={384}
-                            unoptimized
-                            className="h-24 w-auto object-contain md:h-32 lg:h-36"
-                          />
-                        )}
-                      </div>
-                      <div className="mx-4 border-t border-line/70 py-3 md:mx-5 md:py-4">
-                        <h4 className="text-base leading-5.5 font-semibold tracking-tight text-ink">{option.title}</h4>
-                        <p className="mt-1.5 max-w-[38ch] text-sm leading-5.5 text-pretty text-copy">{option.text}</p>
-                      </div>
-                    </li>
+                      title={option.title}
+                      description={option.text}
+                      media={"icons" in option && option.icons ? {
+                        icons: option.icons.map((icon) => `/oem-odm/customization/${icon}`),
+                      } : {
+                        src: `/oem-odm/customization/${option.image}`,
+                        alt: option.imageAlt,
+                        width: "imageWidth" in option && option.imageWidth ? option.imageWidth : 384,
+                      }}
+                    />
                   ))}
                 </ul>
-                {group.id === "existing-model-oem" && (
+                {group.id === "existing-model-oem" ? (
                   <div className="mt-3 space-y-2">
                     <OemDisclosure id="product-platforms" title="Find an OEM Model">
                       <OemModelPicker families={oemModelFamilies} />
@@ -393,6 +398,23 @@ export default function OemOdmPage() {
                           </Link>
                         </aside>
                       </div>
+                    </OemDisclosure>
+                  </div>
+                ) : (
+                  <div className="mt-3">
+                    <OemDisclosure id="odm-product-platforms" title="Explore ODM Product Platforms">
+                      <ul role="list" className="grid gap-2 px-4 pt-2 pb-4 sm:grid-cols-2 sm:px-5">
+                        {odmProductFamilies.map(({ product, label, scope }) => (
+                          <li key={product}>
+                            <CompactLinkCard
+                              title={label}
+                              description={scope}
+                              href={getProductInquiryHref(product, undefined, "odm")}
+                              ariaLabel={`Discuss an ODM project for ${label}`}
+                            />
+                          </li>
+                        ))}
+                      </ul>
                     </OemDisclosure>
                   </div>
                 )}

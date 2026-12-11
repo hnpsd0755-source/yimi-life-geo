@@ -2,6 +2,8 @@ import { siteUrl } from "@/data/siteUrl";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { CompactLinkCard } from "@/components/cards/CompactLinkCard";
+import { EvidenceCard } from "@/components/cards/EvidenceCard";
 import { expandedProjectWorkflowHref } from "@/data/oemWorkflowNavigation";
 
 const pageTitle = "OEM/ODM Case Studies";
@@ -93,8 +95,8 @@ export default function CaseStudiesPage() {
       </section>
 
       <section id="private-label-pulse-oximeter" className="site-section-compact scroll-mt-28" aria-labelledby="private-label-project-title">
-        <article className="site-container">
-          <div className="rounded-2xl border border-line bg-white p-5 sm:p-8 lg:p-10">
+        <div className="site-container">
+          <EvidenceCard>
             <div className="grid items-center gap-5 sm:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] sm:gap-8 lg:gap-12">
               <div>
                 <h2 id="private-label-project-title" className="text-2xl font-semibold tracking-tight text-slate-950 sm:text-3xl">
@@ -115,7 +117,7 @@ export default function CaseStudiesPage() {
                   </div>
                 </dl>
               </div>
-              <figure className="overflow-hidden rounded-xl border border-line bg-canvas">
+              <EvidenceCard as="figure" media={
                 <div className="relative h-40 sm:h-52 lg:h-60">
                   <Image
                     src="/oem-odm/oximeter-reference.webp"
@@ -125,19 +127,18 @@ export default function CaseStudiesPage() {
                     className="object-contain mix-blend-multiply"
                   />
                 </div>
-                <figcaption className="border-t border-line px-4 py-2.5 text-center text-xs text-copy">
-                  Black reference model · Catalog image
-                </figcaption>
-              </figure>
+              }>
+                <span className="block text-center text-xs text-copy">Black reference model · Catalog image</span>
+              </EvidenceCard>
             </div>
             <section id="buyer-email-excerpts" className="mt-6 scroll-mt-28 border-t border-line pt-5" aria-labelledby="buyer-email-excerpts-title">
               <h3 id="buyer-email-excerpts-title" className="text-lg font-semibold text-ink">Buyer email excerpts</h3>
               <div className="mt-3 grid gap-4 sm:grid-cols-2">
-                <figure className="rounded-xl border border-line bg-canvas p-4 sm:p-5">
-                  <figcaption>
+                <EvidenceCard>
+                  <div>
                     <p className="text-sm font-semibold text-ink">Request to keep the spring configuration</p>
                     <time dateTime="2026-09-30" className="mt-1 block text-xs text-copy">30 September 2026</time>
-                  </figcaption>
+                  </div>
                   <blockquote className="mt-3 border-l-2 border-brand-500 pl-3 text-sm leading-6 text-ink">
                     <p>
                       &ldquo;And thank you for understanding our needs about the
@@ -145,19 +146,19 @@ export default function CaseStudiesPage() {
                       the black model.&rdquo;
                     </p>
                   </blockquote>
-                </figure>
-                <figure className="rounded-xl border border-line bg-canvas p-4 sm:p-5">
-                  <figcaption>
+                </EvidenceCard>
+                <EvidenceCard>
+                  <div>
                     <p className="text-sm font-semibold text-ink">Written approval to begin production</p>
                     <time dateTime="2026-10-21" className="mt-1 block text-xs text-copy">21 October 2026</time>
-                  </figcaption>
+                  </div>
                   <blockquote className="mt-3 border-l-2 border-brand-500 pl-3 text-sm leading-6 text-ink">
                     <p>
                       &ldquo;I am happy to tell you that we have checked all the
                       documents and that you can start the mass production!&rdquo;
                     </p>
                   </blockquote>
-                </figure>
+                </EvidenceCard>
               </div>
             </section>
             <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-2">
@@ -169,8 +170,8 @@ export default function CaseStudiesPage() {
                 View the OEM/ODM customization process
               </Link>
             </div>
-          </div>
-        </article>
+          </EvidenceCard>
+        </div>
       </section>
 
       <section className="site-container pb-10 lg:pb-14" aria-labelledby="related-capabilities-title">
@@ -180,10 +181,7 @@ export default function CaseStudiesPage() {
         <ul role="list" className="mt-3 grid gap-3 md:grid-cols-3">
           {relatedCapabilities.map(({ title, href }) => (
             <li key={href}>
-              <Link href={href} className="flex min-h-12 items-center justify-between gap-3 rounded-lg border border-line bg-white px-4 py-2.5 text-sm font-semibold text-brand-800 hover:border-brand-400 hover:text-brand-950">
-                {title}
-                <ArrowIcon className="size-4 shrink-0" />
-              </Link>
+              <CompactLinkCard title={title} href={href} />
             </li>
           ))}
         </ul>

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Image from "next/image";
+import { ProductCard } from "@/components/cards/ProductCard";
 import Link from "next/link";
 import { ProductSpecifications } from "@/components/products/ProductSpecifications";
 import { handheldPulseOximeterInterest, handheldPulseOximeterModels, handheldPulseOximeterSpecifications } from "@/data/handheldPulseOximeters";
@@ -40,19 +40,18 @@ export default function HandheldPulseOximeterPage() {
         <h2 id="handheld-models" className="text-2xl font-semibold tracking-tight sm:text-3xl">Compare YH01 and YH02</h2>
         <div className="mt-5 grid gap-4 sm:grid-cols-2 sm:gap-6">
           {handheldPulseOximeterModels.map(({ model, display, enclosure, batteryLife, image }) => (
-            <article key={model} className="overflow-hidden rounded-xl border border-line">
-              <div className="relative aspect-[16/10] bg-canvas">
-                <Image src={image} alt={`${model} ${enclosure.toLowerCase()} handheld pulse oximeter with its external finger sensor`} fill loading={model === "YH01" ? "eager" : "lazy"} sizes="(min-width: 1280px) 600px, (min-width: 640px) 45vw, 90vw" className="object-contain mix-blend-multiply" />
-              </div>
-              <div className="p-4 sm:p-5">
-                <h3 className="text-xl font-semibold">{model}</h3>
-                <dl className="mt-3 grid grid-cols-2 gap-3 text-sm">
-                  <div><dt className="text-copy">Display</dt><dd className="mt-1 font-semibold">{display}</dd></div>
-                  <div><dt className="text-copy">Battery runtime</dt><dd className="mt-1 font-semibold">{batteryLife}</dd></div>
-                </dl>
-                <Link href={getPulseOximeterInquiryHref(model)} className="button-primary mt-4">Inquire About {model}</Link>
-              </div>
-            </article>
+            <ProductCard
+              key={model}
+              title={model}
+              heading="h3"
+              image={{ src: image, alt: `${model} ${enclosure.toLowerCase()} handheld pulse oximeter with its external finger sensor`, sizes: "(min-width: 1280px) 600px, (min-width: 640px) 45vw, 90vw" }}
+              inquiry={{ href: getPulseOximeterInquiryHref(model), label: `Inquire About ${model}`, primary: true }}
+            >
+              <dl className="mt-3 grid grid-cols-2 gap-3 text-sm">
+                <div><dt className="text-copy">Display</dt><dd className="mt-1 font-semibold">{display}</dd></div>
+                <div><dt className="text-copy">Battery runtime</dt><dd className="mt-1 font-semibold">{batteryLife}</dd></div>
+              </dl>
+            </ProductCard>
           ))}
         </div>
         <p className="mt-3 text-sm leading-6 text-copy">

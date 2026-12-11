@@ -1,7 +1,10 @@
 import { siteUrl } from "@/data/siteUrl";
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
+import Image from "next/image";
 import Link from "next/link";
+import { CompactLinkCard } from "@/components/cards/CompactLinkCard";
+import { ProcessStepCard } from "@/components/cards/ProcessStepCard";
 
 export const metadata: Metadata = {
   title:
@@ -274,11 +277,16 @@ export default function TechnologyPage() {
             </div>
 
             <div className="rounded-[1.8rem] border border-white/10 bg-white/[0.04] p-3 shadow-2xl">
-              <img
-                src="/homepage/pulseMatrix-s.jpg"
-                alt="YimiLife PulseMatrix signal platform for PI 0.1% low-perfusion and production calibration workflow."
-                className="aspect-[2/1] w-full rounded-[1.35rem] object-cover"
-              />
+              <div className="relative aspect-[2/1] overflow-hidden rounded-[1.35rem]">
+                <Image
+                  src="/homepage/pulseMatrix-s.jpg"
+                  alt="YimiLife PulseMatrix signal platform for PI 0.1% low-perfusion and production calibration workflow."
+                  fill
+                  loading="eager"
+                  sizes="(min-width: 1280px) 582px, (min-width: 1024px) 48vw, calc(100vw - 96px)"
+                  className="object-cover"
+                />
+              </div>
 
               <div className="mt-3 grid gap-2 sm:grid-cols-3">
                 {platformAnchors.map((item) => (
@@ -319,70 +327,45 @@ export default function TechnologyPage() {
             <article
               key={pillar.id}
               id={pillar.id}
-              className="scroll-mt-24 overflow-hidden rounded-[2rem] border border-slate-200 bg-white shadow-sm"
+              className="scroll-mt-28 overflow-hidden rounded-xl border border-line bg-white"
             >
               <div className="grid gap-0 lg:grid-cols-[0.36fr_0.64fr]">
-                <div className="flex h-full flex-col justify-between bg-slate-950 p-6 text-white md:p-8">
+                <div className="bg-slate-950 p-5 text-white lg:p-6">
                   <div>
                     <p className="text-xs font-semibold uppercase tracking-[0.18em] text-cyan-300">
                       {pillar.eyebrow}
                     </p>
-                    <h3 className="mt-4 text-3xl font-semibold leading-tight tracking-tight md:text-4xl">
+                    <h3 className="mt-2 text-2xl font-semibold leading-tight tracking-tight md:text-3xl">
                       {pillar.title}
                     </h3>
-                    <p className="mt-5 text-base leading-8 text-slate-300">
+                    <p className="mt-3 text-sm leading-6 text-slate-300">
                       {pillar.intro}
                     </p>
                   </div>
                 </div>
 
-                <div className="bg-slate-50/50 p-5 md:p-6 lg:p-7">
-                  <div className="grid gap-3 md:grid-cols-2">
-                    <div className="flex min-h-[170px] flex-col rounded-[1.35rem] border border-slate-200 bg-white p-5 shadow-sm">
-                      <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-slate-500">
-                        Problem
-                      </p>
-                      <p className="mt-3 text-sm leading-7 text-slate-700">
-                        {pillar.problem}
-                      </p>
-                    </div>
-
-                    <div className="flex min-h-[170px] flex-col rounded-[1.35rem] border border-cyan-100 bg-cyan-50/80 p-5 shadow-sm">
-                      <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-cyan-700">
-                        PulseMatrix™ Response
-                      </p>
-                      <p className="mt-3 text-sm leading-7 text-slate-700">
-                        {pillar.response}
-                      </p>
-                    </div>
-
-                    <div className="flex min-h-[170px] flex-col rounded-[1.35rem] border border-slate-200 bg-white p-5 shadow-sm">
-                      <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-slate-500">
-                        Engineering Controls
-                      </p>
-                      <ul className="mt-3 space-y-2.5">
-                        {pillar.controls.map((point) => (
-                          <li
-                            key={point}
-                            className="flex items-start gap-2.5 text-sm leading-6 text-slate-700"
-                          >
-                            <span className="mt-2 h-1.5 w-1.5 flex-none rounded-full bg-cyan-600" />
-                            <span>{point}</span>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-
-                    <div className="flex min-h-[170px] flex-col rounded-[1.35rem] border border-emerald-100 bg-emerald-50/80 p-5 shadow-sm">
-                      <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-emerald-700">
-                        Product Relevance
-                      </p>
-                      <p className="mt-3 text-sm leading-7 text-slate-700">
-                        {pillar.productRelevance}
-                      </p>
-                    </div>
+                <dl className="divide-y divide-line p-4 sm:p-5 lg:p-6">
+                  <div className="pb-3">
+                    <dt className="text-sm font-semibold text-ink">Problem</dt>
+                    <dd className="mt-1 text-sm leading-6 text-copy">{pillar.problem}</dd>
                   </div>
-                </div>
+                  <div className="py-3">
+                    <dt className="text-sm font-semibold text-brand-800">PulseMatrix™ Response</dt>
+                    <dd className="mt-1 text-sm leading-6 text-copy">{pillar.response}</dd>
+                  </div>
+                  <div className="py-3">
+                    <dt className="text-sm font-semibold text-ink">Engineering Controls</dt>
+                    <dd>
+                      <ul className="mt-1 list-disc space-y-1 pl-4 text-sm leading-6 text-copy marker:text-brand-600">
+                        {pillar.controls.map((point) => <li key={point}>{point}</li>)}
+                      </ul>
+                    </dd>
+                  </div>
+                  <div className="pt-3">
+                    <dt className="text-sm font-semibold text-ink">Product Relevance</dt>
+                    <dd className="mt-1 text-sm leading-6 text-copy">{pillar.productRelevance}</dd>
+                  </div>
+                </dl>
               </div>
             </article>
           ))}
@@ -414,49 +397,23 @@ export default function TechnologyPage() {
                 </h3>
                 <p className="mt-4 text-sm leading-7 text-slate-700">
                   Production-line calibration and verification are connected to
-                  the selected product configuration. Testing-equipment workflows,
-                  including Fluke testing equipment where applicable, support consistent
+                  the selected product configuration. Simulator-based workflows,
+                  including Fluke Index 2 where applicable, support consistent
                   production execution without turning verification into a
                   clinical validation claim.
                 </p>
               </div>
-              <div className="grid gap-3 sm:grid-cols-5">
+              <ol role="list" className="grid gap-2 sm:grid-cols-2 xl:grid-cols-5">
                 {workflowSteps.map((step, index) => (
-                  <div
-                    key={step}
-                    className="rounded-[1.25rem] border border-amber-100 bg-white px-4 py-4 shadow-sm"
-                  >
-                    <div className="flex h-7 w-7 items-center justify-center rounded-full bg-amber-100 text-xs font-semibold text-amber-700">
-                      {index + 1}
-                    </div>
-                    <p className="mt-3 text-xs font-semibold leading-5 text-slate-800">
-                      {step}
-                    </p>
-                  </div>
+                  <ProcessStepCard key={step} title={step} number={index + 1} />
                 ))}
-              </div>
+              </ol>
             </div>
           </div>
 
-          <div className="grid gap-0 md:grid-cols-2 xl:grid-cols-4">
+          <div className="grid gap-2 px-4 pb-4 sm:grid-cols-2 lg:px-6 xl:grid-cols-4">
             {productMapping.map((row) => (
-              <Link
-                key={row.family}
-                id={row.anchor}
-                href={row.href}
-                className="group scroll-mt-28 border-b border-slate-200 p-6 transition hover:bg-cyan-50 md:border-r xl:border-b-0"
-              >
-                <h3 className="text-lg font-semibold tracking-tight text-slate-950 group-hover:text-cyan-800">
-                  {row.family}
-                </h3>
-                <p className="mt-3 text-sm leading-7 text-slate-600">
-                  {row.relevance}
-                </p>
-                <span className="mt-5 inline-flex items-center text-sm font-semibold text-cyan-700">
-                  View product
-                  <ArrowIcon className="ml-2 h-4 w-4" />
-                </span>
-              </Link>
+              <CompactLinkCard key={row.family} id={row.anchor} href={row.href} title={row.family} description={row.relevance} />
             ))}
           </div>
         </div>

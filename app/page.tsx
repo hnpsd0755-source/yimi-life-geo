@@ -1,10 +1,12 @@
-import { companyProfile } from "@/data/companyProfile";
 import { siteUrl } from "@/data/siteUrl";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { ProductCard } from "@/components/cards/ProductCard";
 import { AdditionalProductLinks } from "@/components/products/AdditionalProductLinks";
+import { companyProfile } from "@/data/companyProfile";
 import { pulseOximeterImages } from "@/data/pulseOximeterImages";
+import { clinicalThermometersCategory, clinicalThermometersHref } from "@/data/thermometerModels";
 
 const pageTitle = "Pulse Oximeter & Blood Pressure Monitor OEM/ODM | YimiLife";
 
@@ -32,7 +34,6 @@ const productFamilies = [
     image: pulseOximeterImages.YM503,
     imageAlt: "YM503 fingertip pulse oximeter",
     href: "/products/pulse-oximeter",
-    cta: "View Pulse Oximeters",
   },
   {
     title: "Blood Pressure Monitors",
@@ -40,28 +41,13 @@ const productFamilies = [
     image: "/products/blood-pressure/yp7101.webp",
     imageAlt: "YP7101 upper-arm blood pressure monitor",
     href: "/products/blood-pressure-monitor",
-    cta: "View Blood Pressure Monitors",
-  },
-];
-
-const heroModels = [
-  {
-    label: "YM201 Fingertip Oximeter",
-    image: pulseOximeterImages.YM201,
-    alt: "YM201 fingertip pulse oximeter",
-    sizes: "(min-width: 1280px) 350px, (min-width: 1024px) 27vw, (min-width: 640px) 420px, 51vw",
   },
   {
-    label: "YP7202 BP Monitor",
-    image: "/products/blood-pressure/yp7202.webp",
-    alt: "YP7202 upper-arm blood pressure monitor",
-    sizes: "(min-width: 640px) 290px, 44vw",
-  },
-  {
-    label: "YW01 Wrist Oximeter",
-    image: "/products/wearable/yw01-silicone-sensor.webp",
-    alt: "YW01 wrist pulse oximeter with its external finger sensor",
-    sizes: "(min-width: 640px) 290px, 44vw",
+    title: clinicalThermometersCategory,
+    description: "Explore YT101 and YT102 wearable temperature patches.",
+    image: "/products/thermometers/yt101-front.webp",
+    imageAlt: "YT101 panda-shaped wearable temperature patch",
+    href: clinicalThermometersHref,
   },
 ];
 
@@ -103,60 +89,6 @@ function ArrowIcon() {
   );
 }
 
-function HeroProducts() {
-  return (
-    <div className="grid aspect-[1.65] grid-cols-[1.3fr_1fr] grid-rows-2 gap-2.5 sm:gap-4">
-      {heroModels.map((model, index) => (
-        <figure key={model.image} className="grid grid-rows-[minmax(0,1fr)_auto] overflow-hidden rounded-2xl border border-brand-100 bg-white shadow-sm first:row-span-2">
-          <div className="relative m-1 min-h-0 sm:m-2">
-            <Image
-              src={model.image}
-              alt={model.alt}
-              fill
-              loading="eager"
-              fetchPriority={index === 0 ? "high" : undefined}
-              sizes={model.sizes}
-              className="object-contain"
-            />
-          </div>
-          <figcaption className="px-1.5 pb-2 text-center text-[11px] leading-tight font-semibold text-copy sm:px-3 sm:pb-3 sm:text-sm">
-            {model.label}
-          </figcaption>
-        </figure>
-      ))}
-    </div>
-  );
-}
-
-function ProductCard({ item }: { item: (typeof productFamilies)[number] }) {
-  return (
-    <article className="flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-white shadow-sm">
-      <div className="relative aspect-[16/9] border-b border-line bg-white lg:aspect-[2/1]">
-        <Image
-          src={item.image}
-          alt={item.imageAlt}
-          fill
-          sizes="(min-width: 1280px) 600px, (min-width: 640px) 46vw, 90vw"
-          className="object-contain p-3"
-        />
-      </div>
-      <div className="flex flex-1 flex-col p-5 sm:p-6">
-        <h3 className="text-xl font-semibold tracking-tight sm:text-2xl">{item.title}</h3>
-        <p className="mt-2 text-sm leading-6 text-copy">{item.description}</p>
-        <div className="mt-auto pt-2">
-          <Link
-            href={item.href}
-            className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-brand-800 hover:underline hover:underline-offset-4"
-          >
-            {item.cta}
-            <ArrowIcon />
-          </Link>
-        </div>
-      </div>
-    </article>
-  );
-}
-
 export default function HomePage() {
   return (
     <main className="bg-canvas text-ink">
@@ -180,7 +112,16 @@ export default function HomePage() {
               </Link>
             </div>
           </div>
-          <HeroProducts />
+          <Image
+            src="/homepage/P2/selected/home-hero-product-family-yh01-transparent.png"
+            alt="YimiLife product family with fingertip, handheld and wrist pulse oximeters, an upper-arm blood pressure monitor, a wearable temperature patch and a compressor nebulizer"
+            width={1536}
+            height={1024}
+            loading="eager"
+            fetchPriority="high"
+            sizes="(min-width: 1280px) 620px, (min-width: 1024px) 48vw, 94vw"
+            className="h-auto w-full"
+          />
         </div>
       </section>
 
@@ -189,8 +130,19 @@ export default function HomePage() {
           <h2 id="product-families" className="scroll-mt-24 text-3xl font-semibold tracking-tight sm:text-4xl">
             Product Portfolio
           </h2>
-          <div className="mt-6 grid items-stretch gap-4 sm:grid-cols-2 lg:gap-5">
-            {productFamilies.map((item) => <ProductCard key={item.href} item={item} />)}
+          <div className="mt-6 grid items-stretch gap-4 md:grid-cols-3 lg:gap-5">
+            {productFamilies.map(({ title, description, image, imageAlt, href }) => (
+              <ProductCard
+                key={href}
+                title={title}
+                description={description}
+                heading="h3"
+                image={{ src: image, alt: imageAlt, sizes: "(min-width: 1280px) 390px, (min-width: 768px) 31vw, calc(100vw - 48px)" }}
+                href={href}
+                imageLinkLabel={title}
+                featured
+              />
+            ))}
           </div>
           <AdditionalProductLinks />
         </div>

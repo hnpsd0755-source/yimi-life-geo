@@ -3,7 +3,9 @@ export const companyProfile = {
   legalNameChinese: "深圳市亿米生命科技有限公司",
   foundingDate: "2017-10-10",
   foundingDateDisplay: "October 10, 2017",
-  email: "info@yimilife.com",
+  email: "Market@yimilife.com",
+  contactName: "Linda",
+  telephone: "+86 13530470052",
   manufacturingSiteArea: "2,000㎡",
   monthlyProductionCapacity: "150,000",
   address: {
@@ -15,3 +17,5 @@ export const companyProfile = {
     addressCountry: "CN",
   },
 } as const;
+
+export const companyTelephoneHref = "tel:" + companyProfile.telephone.replace(/\s/g, "");

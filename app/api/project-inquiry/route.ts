@@ -1,8 +1,8 @@
+import { companyProfile } from "@/data/companyProfile";
 import { clinicalThermometersCategory } from "@/data/productInquiries";
 import { inquiryFields, isInquiryFieldRequired, privateLabelQuoteType, productCategories, pulseOximeterCategory } from "../../contact/inquiry-fields";
 
 const maxBodyBytes = 32 * 1024;
-const inquiryRecipient = "info@yimilife.com";
 const emailPattern = /^[^\s@,;<>]+@[^\s@,;<>]+\.[^\s@,;<>]+$/u;
 const submissionIdPattern = /^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/i;
 
@@ -89,7 +89,7 @@ export async function POST(request: Request) {
     },
     body: JSON.stringify({
       from,
-      to: [inquiryRecipient],
+      to: [companyProfile.email],
       reply_to: replyTo,
       subject: isPrivateLabelQuote ? "New YimiLife private-label pulse oximeter quote request" : "New inquiry from the YimiLife website",
       text: lines.join("\n\n"),

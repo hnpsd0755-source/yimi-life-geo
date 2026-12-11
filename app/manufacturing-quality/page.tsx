@@ -1,8 +1,9 @@
-import { companyProfile } from "@/data/companyProfile";
 import { siteUrl } from "@/data/siteUrl";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { EvidenceCard } from "@/components/cards/EvidenceCard";
+import { companyProfile } from "@/data/companyProfile";
 import { getBuyingGuideHref, pulseOximeterGuideSlugs } from "@/data/pulseOximeterBuyingGuides";
 import type { ReactNode } from "react";
 import { QualitySystemDocuments, RegulatoryDocuments } from "./RegulatoryDocuments";
@@ -92,8 +93,8 @@ function ProductionTesting() {
       </p>
       <div className="mt-5 grid gap-5 md:grid-cols-2">
         {workstations.map(({ title, review, photo }) => (
-          <figure key={title} className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
-            <div className="relative aspect-[3/2] overflow-hidden border-b border-slate-200 bg-slate-50">
+          <EvidenceCard key={title} as="figure" media={
+            <div className="relative aspect-[3/2]">
               <Image
                 src={photo.src}
                 alt={photo.alt}
@@ -102,11 +103,10 @@ function ProductionTesting() {
                 className="object-cover"
               />
             </div>
-            <figcaption className="px-4 py-3 text-sm text-slate-950">
-              <span className="block font-semibold">{title}</span>
-              <span className="mt-1 block leading-5 text-slate-600">{review}</span>
-            </figcaption>
-          </figure>
+          }>
+            <span className="block text-sm font-semibold text-ink">{title}</span>
+            <span className="mt-1 block text-sm leading-5 text-copy">{review}</span>
+          </EvidenceCard>
         ))}
       </div>
     </section>

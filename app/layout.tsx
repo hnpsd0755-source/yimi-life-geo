@@ -72,6 +72,14 @@ const siteJsonLd = {
       legalName: companyProfile.legalName,
       foundingDate: companyProfile.foundingDate,
       email: companyProfile.email,
+      telephone: companyProfile.telephone,
+      contactPoint: {
+        "@type": "ContactPoint",
+        name: companyProfile.contactName,
+        contactType: "OEM/ODM inquiries",
+        telephone: companyProfile.telephone,
+        email: companyProfile.email,
+      },
       url: siteOrigin,
       brand: {
         "@type": "Brand",

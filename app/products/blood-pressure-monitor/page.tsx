@@ -1,10 +1,11 @@
 import { specifications } from "./specifications";
+import { SharedSpecificationAnchor } from "./SharedSpecificationAnchor";
 import { siteOrigin, siteUrl } from "@/data/siteUrl";
 import type { Metadata } from "next";
-import Image from "next/image";
+import { CapabilityCard } from "@/components/cards/CapabilityCard";
+import { ProductCard } from "@/components/cards/ProductCard";
 import Link from "next/link";
 import { ProcurementFaq } from "@/components/products/ProcurementFaq";
-import { ProductComparisonTable } from "@/components/products/ProductComparisonTable";
 import { ProductPageHero } from "@/components/products/ProductPageHero";
 import { ProductSpecifications } from "@/components/products/ProductSpecifications";
 import { bloodPressureMonitorModels, getBloodPressureMonitorDetailHref } from "@/data/bloodPressureMonitorModels";
@@ -46,32 +47,32 @@ export default function BloodPressureMonitorProductPage() {
         description="Three upper-arm models for private-label projects, with two cuff sizes and a shared technical specification."
         image={{ src: "/products/blood-pressure/yp7202.webp", alt: "YimiLife YP7202 upper-arm blood pressure monitor" }}
       >
-        <a href="#bp-platforms" className="button-primary">Compare Models</a>
-        <Link href={getProductInquiryHref("blood-pressure-monitor")} className="button-secondary">Request a Quote</Link>
+        <Link href={getProductInquiryHref("blood-pressure-monitor")} className="button-primary">Request a Quote</Link>
+        <a href="#bp-platforms" className="button-secondary">Compare Models</a>
       </ProductPageHero>
 
-      <section id="bp-platforms" className="site-section-compact site-container scroll-mt-24" aria-labelledby="bp-models-title">
+      <section id="bp-platforms" className="site-section-compact site-container scroll-mt-28" aria-labelledby="bp-models-title">
         <div className="flex flex-wrap items-baseline justify-between gap-x-5 gap-y-2">
           <h2 id="bp-models-title" className="text-3xl font-semibold tracking-tight sm:text-4xl">Compare Models</h2>
           <a href="#bp-specification" className="inline-flex min-h-11 items-center text-sm font-semibold text-brand-800 underline underline-offset-4">
             View Shared Specification
           </a>
         </div>
-        <div className="mt-5">
-          <ProductComparisonTable
-            title="Upper-arm blood pressure monitor comparison"
-            columns={["Model", "Front panel", "More information"]}
-            rows={bloodPressureMonitorModels.map(({ model, detail, image }) => ({
-              key: model,
-              label: (
-                <Link href={getBloodPressureMonitorDetailHref(model)} className="inline-flex flex-col items-start gap-1 text-brand-800 underline underline-offset-4 sm:flex-row sm:items-center sm:gap-4">
-                  <Image src={image} alt={model + " upper-arm blood pressure monitor"} width={120} height={80} className="h-auto w-20 rounded-md bg-white object-contain sm:w-28" />
-                  {model}
-                </Link>
-              ),
-              values: [detail, <Link key={model} href={getProductInquiryHref("blood-pressure-monitor", model)} className="inline-flex min-h-11 items-center font-semibold text-brand-800 underline underline-offset-4">Ask About {model}</Link>],
-            }))}
-          />
+        <div className="mt-5 grid gap-4 md:grid-cols-3 lg:gap-5">
+          {bloodPressureMonitorModels.map(({ model, detail, image }) => (
+            <ProductCard
+              key={model}
+              title={model}
+              description={detail}
+              heading="h3"
+              image={{ src: image, alt: `${model} upper-arm blood pressure monitor`, sizes: "(min-width: 1280px) 390px, (min-width: 768px) 33vw, calc(100vw - 48px)" }}
+              href={getBloodPressureMonitorDetailHref(model)}
+              linkLabel="View Details"
+              linkAriaLabel={`View details for ${model}`}
+              imageLinkLabel={`Open ${model} product details`}
+              inquiry={{ href: getProductInquiryHref("blood-pressure-monitor", model), label: "Request a Quote", ariaLabel: `Request a quote for ${model}` }}
+            />
+          ))}
         </div>
       </section>
 
@@ -102,26 +103,35 @@ export default function BloodPressureMonitorProductPage() {
             groups={specifications}
             aliases={["spec-yp7101-upper-arm-bp", "spec-yp7201-upper-arm-bp", "spec-yp7202-upper-arm-bp"]}
           />
+          <SharedSpecificationAnchor />
         </div>
       </section>
 
       <section className="site-section-compact site-container grid gap-5 md:grid-cols-2" aria-label="Blood pressure monitor procurement">
-        <div className="rounded-xl border border-line p-5 sm:p-6">
-          <h2 className="text-xl font-semibold tracking-tight">Private-Label Options</h2>
-          <p className="mt-2 text-sm leading-6 text-copy">Discuss cuff size, product logo, packaging, labels and instructions for use.</p>
+        <CapabilityCard
+          as="article"
+          heading="h2"
+          title="Private-Label Options"
+          description="Discuss cuff size, product logo, packaging, labels and instructions for use."
+        >
           <Link href="/oem-odm#existing-model-oem" className="inline-flex min-h-11 items-center text-sm font-semibold text-brand-800 underline underline-offset-4">View OEM Customization</Link>
-        </div>
-        <div className="rounded-xl border border-line p-5 sm:p-6">
-          <h2 className="text-xl font-semibold tracking-tight">Model Documentation</h2>
-          <p className="mt-2 text-sm leading-6 text-copy">China registration covers YP7101, YP7201 and YP7202. Ask about the documentation for your target market.</p>
-          <Link
-            href="/manufacturing-quality#china-blood-pressure-documentation"
-            className="inline-flex min-h-11 items-center text-sm font-semibold text-brand-800 underline-offset-4 hover:underline"
-          >
-            View China Registration
-          </Link>
-          <Link href="/manufacturing-quality#eu-mdr-documentation" className="ml-5 inline-flex min-h-11 items-center text-sm font-semibold text-brand-800 underline underline-offset-4">View EU MDR Certificate Attachment</Link>
-        </div>
+        </CapabilityCard>
+        <CapabilityCard
+          as="article"
+          heading="h2"
+          title="Model Documentation"
+          description="China registration covers YP7101, YP7201 and YP7202. Ask about the documentation for your target market."
+        >
+          <div className="flex flex-wrap gap-x-5">
+            <Link
+              href="/manufacturing-quality#china-blood-pressure-documentation"
+              className="inline-flex min-h-11 items-center text-sm font-semibold text-brand-800 underline-offset-4 hover:underline"
+            >
+              View China Registration
+            </Link>
+            <Link href="/manufacturing-quality#eu-mdr-documentation" className="inline-flex min-h-11 items-center text-sm font-semibold text-brand-800 underline underline-offset-4">View EU MDR Certificate Attachment</Link>
+          </div>
+        </CapabilityCard>
       </section>
 
       <ProcurementFaq items={purchasingFaq} />

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { ProductCard } from "@/components/cards/ProductCard";
 import { ModelPhotoGallery } from "@/components/products/pulse-oximeter/ModelPhotoGallery";
 import { pediatricPulseOximeterDesigns, pulseOximeterImages } from "@/data/pulseOximeterImages";
 import { getPulseOximeterDetailHref, getPulseOximeterInquiryHref } from "@/data/pulseOximeterModels";
@@ -43,16 +44,15 @@ export default function PediatricPulseOximeterPage() {
         </p>
         <div className="mt-5 grid gap-4 sm:grid-cols-2 sm:gap-6">
           {models.map((model) => (
-            <article key={model} className="flex flex-col rounded-xl border border-line p-4 sm:p-5">
-              <h3 className="mb-3 text-xl font-semibold">{model}</h3>
-              <ModelPhotoGallery model={model} photos={pediatricPulseOximeterDesigns[model]} compact />
-              <div className="mt-auto pt-4">
-                <div className="flex flex-wrap gap-3">
-                  <Link href={getPulseOximeterDetailHref(model)} className="button-secondary">View {model} Details</Link>
-                  <Link href={getPulseOximeterInquiryHref(model, "quote")} className="button-primary">Quote {model}</Link>
-                </div>
-              </div>
-            </article>
+            <ProductCard
+              key={model}
+              title={model}
+              heading="h3"
+              media={<ModelPhotoGallery model={model} photos={pediatricPulseOximeterDesigns[model]} compact />}
+              href={getPulseOximeterDetailHref(model)}
+              linkLabel={`View ${model} Details`}
+              inquiry={{ href: getPulseOximeterInquiryHref(model, "quote"), label: `Quote ${model}`, primary: true }}
+            />
           ))}
         </div>
       </section>

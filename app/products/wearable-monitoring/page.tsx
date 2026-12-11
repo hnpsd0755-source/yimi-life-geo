@@ -2,6 +2,7 @@ import { yw01Specs } from "./specifications";
 import { siteOrigin, siteUrl } from "@/data/siteUrl";
 import type { Metadata } from "next";
 import Link from "next/link";
+import { ProductCard } from "@/components/cards/ProductCard";
 import { ProcurementFaq } from "@/components/products/ProcurementFaq";
 import { ProductComparisonTable } from "@/components/products/ProductComparisonTable";
 import { ProductPageHero } from "@/components/products/ProductPageHero";
@@ -43,7 +44,7 @@ export default function WearablePulseOximetersPage() {
       <ProductPageHero
         title="Wearable Pulse Oximeters"
         description="Compare the YW01 wrist pulse oximeter and YS01 infant foot-worn pulse oximeter for your OEM/ODM project."
-        image={{ src: "/products/wearable/yw01-silicone-sensor.webp", alt: "YW01 wrist pulse oximeter with its external finger sensor" }}
+        image={{ src: "/products/wearable/yw01-wrist-oximeter-with-probe.webp", alt: "YW01 wrist pulse oximeter with its wired finger probe" }}
       >
         <a href="#lineup" className="button-primary">Compare Models</a>
         <Link href={pulseOximeterPath} className="button-secondary">All Pulse Oximeters</Link>
@@ -52,37 +53,31 @@ export default function WearablePulseOximetersPage() {
       <section id="lineup" className="site-section-compact site-container scroll-mt-24" aria-labelledby="wearable-pulse-oximeters">
         <h2 id="wearable-pulse-oximeters" className="scroll-mt-28 text-3xl font-semibold tracking-tight sm:text-4xl">Compare Wearable Models</h2>
         <div className="mt-5 grid gap-4 md:grid-cols-2 lg:gap-5">
-          <article id="yw01" className="scroll-mt-28 rounded-xl border border-line p-5 sm:p-6">
-            <h3 className="text-2xl font-semibold tracking-tight">YW01 Wrist Pulse Oximeter</h3>
-            <p className="mt-2 text-sm leading-6 text-copy">Wrist-worn SpO₂ and pulse rate monitoring with an external finger sensor.</p>
-            <dl className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3">
-              <div>
-                <dt className="text-sm text-copy">Wireless</dt>
-                <dd className="mt-1 text-sm font-semibold">Bluetooth 5.3 BLE</dd>
-              </div>
-              <div>
-                <dt className="text-sm text-copy">Display</dt>
-                <dd className="mt-1 text-sm font-semibold">OLED</dd>
-              </div>
-              <div>
-                <dt className="text-sm text-copy">Battery</dt>
-                <dd className="mt-1 text-sm font-semibold">300 mAh</dd>
-              </div>
+          <ProductCard
+            id="yw01"
+            title="YW01 Wrist Pulse Oximeter"
+            heading="h3"
+            description="Wrist-worn SpO₂ and pulse rate monitoring with an external finger sensor."
+            href="/products/wearable-monitoring/yw01"
+            linkLabel="View YW01 Details"
+            inquiry={{ href: getPulseOximeterInquiryHref("YW01"), label: "Request a YW01 Quote", primary: true }}
+          >
+            <dl className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3">
+              <div><dt className="text-sm text-copy">Wireless</dt><dd className="mt-1 text-sm font-semibold">Bluetooth 5.3 BLE</dd></div>
+              <div><dt className="text-sm text-copy">Display</dt><dd className="mt-1 text-sm font-semibold">OLED</dd></div>
+              <div><dt className="text-sm text-copy">Battery</dt><dd className="mt-1 text-sm font-semibold">300 mAh</dd></div>
             </dl>
-            <div className="mt-5 flex flex-wrap gap-3">
-              <Link href="/products/wearable-monitoring/yw01" className="button-secondary">View YW01 Details</Link>
-              <Link href={getPulseOximeterInquiryHref("YW01")} className="button-primary">Request a YW01 Quote</Link>
-            </div>
-          </article>
+          </ProductCard>
 
-          <article id="ys01" className="flex scroll-mt-28 flex-col items-start rounded-xl border border-line p-5 sm:p-6">
-            <h3 className="text-2xl font-semibold tracking-tight">YS01 Infant Pulse Oximeter</h3>
-            <p className="mt-2 text-sm leading-6 text-copy">Foot-worn design for measuring oxygen saturation (SpO₂) in infants.</p>
-            <div className="mt-auto flex flex-wrap gap-3 pt-5">
-              <Link href="/products/wearable-monitoring/ys01" className="button-secondary">View YS01 Details</Link>
-              <Link href={getPulseOximeterInquiryHref("YS01")} className="button-primary">Ask About YS01</Link>
-            </div>
-          </article>
+          <ProductCard
+            id="ys01"
+            title="YS01 Infant Pulse Oximeter"
+            heading="h3"
+            description="Foot-worn design for measuring oxygen saturation (SpO₂) in infants."
+            href="/products/wearable-monitoring/ys01"
+            linkLabel="View YS01 Details"
+            inquiry={{ href: getPulseOximeterInquiryHref("YS01"), label: "Ask About YS01", primary: true }}
+          />
         </div>
 
         <div className="mt-5">
