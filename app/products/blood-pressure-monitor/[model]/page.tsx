@@ -53,7 +53,7 @@ export default async function BloodPressureMonitorDetailPage({ params }: Props) 
       </section>
       <section className="border-y border-line bg-canvas" aria-labelledby="model-documents">
         <div className="site-container py-7">
-          <h2 id="model-documents" className="text-xl font-semibold tracking-tight">Model Documentation</h2>
+          <h2 id="model-documents" className="scroll-mt-28 text-xl font-semibold tracking-tight">Model Documentation</h2>
           <p className="mt-2 text-sm leading-6 text-copy">The records below list {model}. Ask which documents apply to your brand and destination market.</p>
           <ModelRegulatoryLinks model={model} />
           <div className="flex flex-wrap gap-x-5">

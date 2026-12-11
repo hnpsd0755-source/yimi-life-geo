@@ -1,3 +1,4 @@
+import { companyProfile } from "@/data/companyProfile";
 import { siteUrl } from "@/data/siteUrl";
 import type { Metadata } from "next";
 import Image from "next/image";
@@ -206,7 +207,7 @@ export default function HomePage() {
               </div>
               <div>
                 <dt className="text-sm text-copy">Monthly capacity</dt>
-                <dd className="mt-1 text-2xl font-semibold tracking-tight sm:text-3xl">300,000 <span className="text-sm font-medium">units</span></dd>
+                <dd className="mt-1 text-2xl font-semibold tracking-tight sm:text-3xl">{companyProfile.monthlyProductionCapacity} <span className="text-sm font-medium">units</span></dd>
               </div>
             </dl>
             <p className="mt-4 text-sm font-semibold leading-6 text-ink">25+ FDA / MDR / NMPA certified models</p>

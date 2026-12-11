@@ -1,3 +1,4 @@
+import { companyProfile } from "@/data/companyProfile";
 import { siteUrl } from "@/data/siteUrl";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -32,7 +33,7 @@ export const metadata: Metadata = {
 const heroMetrics = [
   { value: "ISO 13485", label: "quality system" },
   { value: "Shenzhen", label: "manufacturing operations" },
-  { value: "300k / month", label: "pulse oximeter capacity" },
+  { value: companyProfile.monthlyProductionCapacity + " / month", label: "manufacturing capacity" },
   { value: "25+", label: "certified-model project experience" },
 ];
 

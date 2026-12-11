@@ -1,8 +1,11 @@
 export const companyProfile = {
   legalName: "Shenzhen Yimi Life Technology Co., Ltd.",
+  legalNameChinese: "深圳市亿米生命科技有限公司",
   foundingDate: "2017-10-10",
   foundingDateDisplay: "October 10, 2017",
   email: "info@yimilife.com",
+  manufacturingSiteArea: "2,000㎡",
+  monthlyProductionCapacity: "150,000",
   address: {
     streetAddress:
       "Room 302, Building C, Youlitong Technology Industrial Plant, No. 56 Qingsong Road, Laokeng Community, Longtian Street, Pingshan District",

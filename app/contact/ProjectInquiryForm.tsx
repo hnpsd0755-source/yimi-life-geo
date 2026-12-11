@@ -1,11 +1,12 @@
 "use client";
 
-import { useEffect, useRef, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore, type FormEvent } from "react";
 import { inquiryFields, isInquiryFieldRequired, privateLabelQuoteType, productCategories } from "./inquiry-fields";
 
 const fieldClass = "min-w-0 rounded-lg border border-line bg-white px-3 py-2.5 text-sm text-ink focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-brand-600";
 const labelClass = "grid min-w-0 gap-1.5 text-sm font-semibold text-ink";
 const sendError = "We could not confirm your submission. Your details are still here. Please try again.";
+const subscribeToHydration = () => () => {};
 
 type SubmissionStatus =
   | { kind: "idle" | "submitting" | "success" }
@@ -23,6 +24,8 @@ export function ProjectInquiryForm({
   isPrivateLabelQuote?: boolean;
 }) {
   const [status, setStatus] = useState<SubmissionStatus>({ kind: "idle" });
+  // Keep the server-rendered form from posting before React can handle submission.
+  const canSubmit = useSyncExternalStore(subscribeToHydration, () => true, () => false);
   const submitting = useRef(false);
   const draft = useRef<{ payload: string; id: string } | null>(null);
   const feedback = useRef<HTMLParagraphElement>(null);
@@ -33,7 +36,7 @@ export function ProjectInquiryForm({
 
   async function submitInquiry(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (submitting.current) return;
+    if (!canSubmit || submitting.current) return;
 
     const form = event.currentTarget;
     const fields = Object.fromEntries(new FormData(form));
@@ -155,11 +158,16 @@ export function ProjectInquiryForm({
 
         <button
           type="submit"
+          disabled={!canSubmit}
           className="button-primary mt-5 w-full cursor-pointer disabled:cursor-wait disabled:opacity-60 sm:w-auto"
         >
-          {status.kind === "submitting" ? "Submitting..." : isPrivateLabelQuote ? "Submit Quote Request" : "Submit Inquiry"}
+          {!canSubmit ? "Loading form..." : status.kind === "submitting" ? "Submitting..." : isPrivateLabelQuote ? "Submit Quote Request" : "Submit Inquiry"}
         </button>
       </fieldset>
+
+      <noscript>
+        <p className="mt-4 text-sm text-copy">Enable JavaScript to submit this form.</p>
+      </noscript>
 
       {status.kind === "success" && (
         <p ref={feedback} role="status" tabIndex={-1} className="mt-4 rounded-lg bg-brand-50 p-3 text-sm text-brand-800">
