@@ -3,8 +3,9 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { EvidenceCard } from "@/components/cards/EvidenceCard";
-import { companyProfile } from "@/data/companyProfile";
+import { bloodPressureMonitorModels, getBloodPressureMonitorDetailHref } from "@/data/bloodPressureMonitorModels";
 import { getBuyingGuideHref, pulseOximeterGuideSlugs } from "@/data/pulseOximeterBuyingGuides";
+import { getPulseOximeterDetailHref, pulseOximeterModels } from "@/data/pulseOximeterModels";
 import type { ReactNode } from "react";
 import { QualitySystemDocuments, RegulatoryDocuments } from "./RegulatoryDocuments";
 
@@ -75,6 +76,23 @@ const workstations: Workstation[] = [
       alt: "Technician testing a digital blood pressure monitor with a pressure simulator",
     },
     review: "Ask about cuff pressure readings and inflation and deflation checks.",
+  },
+];
+
+const modelGroups = [
+  {
+    title: "Fingertip Pulse Oximeters",
+    models: pulseOximeterModels.map(({ model }) => ({
+      model,
+      href: `${getPulseOximeterDetailHref(model)}#model-documents`,
+    })),
+  },
+  {
+    title: "Upper-Arm Blood Pressure Monitors",
+    models: bloodPressureMonitorModels.map(({ model }) => ({
+      model,
+      href: `${getBloodPressureMonitorDetailHref(model)}#model-documents`,
+    })),
   },
 ];
 
@@ -171,16 +189,9 @@ export default function ManufacturingQualityPage() {
             <Link href={getBuyingGuideHref(pulseOximeterGuideSlugs.manufacturing)} className="inline-flex min-h-11 items-center text-sm font-semibold text-brand-800 underline underline-offset-4">
               Review the Fingertip Pulse Oximeter Manufacturing Process
             </Link>
-            <dl className="mt-5 grid grid-cols-2 gap-4 border-t border-slate-200 pt-5">
-              <div>
-                <dt className="text-sm text-slate-600">Manufacturing site</dt>
-                <dd className="mt-1 text-2xl font-semibold text-slate-950">2,000㎡</dd>
-              </div>
-              <div>
-                <dt className="text-sm text-slate-600">Monthly capacity</dt>
-                <dd className="mt-1 text-2xl font-semibold text-slate-950">{companyProfile.monthlyProductionCapacity} units</dd>
-              </div>
-            </dl>
+            <Link href="/about#company-profile" className="flex min-h-11 w-fit items-center text-sm font-semibold text-brand-800 underline underline-offset-4">
+              View Factory Address &amp; Capacity
+            </Link>
             <div id="ordering-terms" className="mt-6 scroll-mt-28 border-t border-slate-200 pt-5">
               <h3 className="text-lg font-semibold text-slate-950">MOQ &amp; Lead Time</h3>
               <p className="mt-1 text-sm text-slate-600">Fingertip pulse oximeters</p>
@@ -217,6 +228,34 @@ export default function ManufacturingQualityPage() {
       <ProductionTesting />
       <QualitySystemDocuments />
       <RegulatoryDocuments />
+
+      <section id="documents-by-model" className="site-container scroll-mt-28 pb-12 lg:pb-16" aria-labelledby="documents-by-model-title">
+        <h2 id="documents-by-model-title" className="text-3xl font-semibold tracking-tight text-slate-950">Find Documents by Model</h2>
+        <div className="mt-5 grid gap-5 rounded-xl border border-line bg-white p-4 md:grid-cols-[1.45fr_0.8fr_0.8fr] sm:p-5">
+          {modelGroups.map(({ title, models }) => (
+            <div key={title} className="min-w-0">
+              <h3 className="text-sm font-semibold">{title}</h3>
+              <ul className="mt-2 flex flex-wrap gap-1.5">
+                {models.map(({ model, href }) => (
+                  <li key={model}>
+                    <Link href={href} aria-label={`View documents for ${model}`} className="inline-flex min-h-11 items-center rounded-lg border border-line px-2.5 text-sm font-semibold text-brand-800 hover:border-brand-400">
+                      {model}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+          <div>
+            <h3 className="text-sm font-semibold">Handheld Pulse Oximeters</h3>
+            <p className="mt-2 text-sm text-copy">YH01 and YH02</p>
+            <div className="flex flex-wrap gap-x-4">
+              <a href="/manufacturing-quality/documents/eu-mdr-qms.pdf#page=3" target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center text-sm font-semibold text-brand-800 underline underline-offset-4">EU MDR device scope (PDF)</a>
+              <a href="/manufacturing-quality/documents/cn-handheld-registration.pdf" target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center text-sm font-semibold text-brand-800 underline underline-offset-4">China registration (PDF)</a>
+            </div>
+          </div>
+        </div>
+      </section>
 
       <section id="outgoing-inspection" className="site-container scroll-mt-28 pb-16 lg:pb-24">
         <div className="rounded-2xl bg-[#075e63] p-8 text-white shadow-xl md:p-10">

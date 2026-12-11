@@ -1,18 +1,16 @@
-import { historicalRegulatoryMilestones, regulatoryMilestones } from "@/data/regulatoryRecords";
+import { historicalRegulatoryMilestones } from "@/data/regulatoryRecords";
 import { siteUrl } from "@/data/siteUrl";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { CapabilityCard } from "@/components/cards/CapabilityCard";
 import { CompactLinkCard } from "@/components/cards/CompactLinkCard";
 import { EvidenceCard } from "@/components/cards/EvidenceCard";
-import { bloodPressureMonitorModels, getBloodPressureMonitorDetailHref } from "@/data/bloodPressureMonitorModels";
 import { companyProfile } from "@/data/companyProfile";
-import { getPulseOximeterDetailHref, getPulseOximeterInquiryHref, pulseOximeterModels } from "@/data/pulseOximeterModels";
+import { getPulseOximeterInquiryHref } from "@/data/pulseOximeterModels";
 
 const pageTitle = "About Shenzhen YimiLife | Engineering-Led Medical Device Manufacturer";
 const pageDescription =
-  "See YimiLife’s Shenzhen manufacturing and testing facilities, check regulatory documents by market and model, and review a private-label pulse oximeter project.";
+  "Meet YimiLife’s Shenzhen medical device manufacturing and engineering team, explore our company history, and see how a private-label pulse oximeter project went from sample to production.";
 
 export const metadata: Metadata = {
   title: pageTitle,
@@ -46,60 +44,6 @@ const technologyDirections = [
   { label: "PI 0.1% low-perfusion", href: "/technology#low-perfusion" },
   { label: "Performance under motion conditions", href: "/technology#motion-artifact" },
   { label: "SpO₂ performance across diverse skin pigmentation", href: "/technology#skin-pigmentation" },
-];
-
-const testingPhotos = [
-  {
-    title: "Fingertip Pulse Oximeter",
-    src: "/manufacturing-quality/test-workstations/pulse-oximeter.webp",
-    alt: "Technician checking a fingertip pulse oximeter with a Fluke simulator",
-  },
-  {
-    title: "Blood Pressure Monitor",
-    src: "/manufacturing-quality/test-workstations/blood-pressure-monitor.webp",
-    alt: "Technician checking an upper-arm blood pressure monitor with a pressure simulator",
-  },
-];
-
-const markets = [
-  {
-    title: "United States",
-    summary: "FDA 510(k) decision letter and model list for pulse oximeters.",
-    records: [{ anchor: "fda-documentation", label: "Pulse oximeters" }],
-  },
-  {
-    title: "European Union",
-    summary: "EU MDR certificate attachment with device families and model numbers.",
-    records: [{ anchor: "eu-mdr-documentation", label: "Pulse oximeters and blood pressure monitors" }],
-  },
-  {
-    title: "China",
-    summary: "NMPA registration records by product family.",
-    records: [
-      { anchor: "china-documentation", label: "Fingertip pulse oximeters" },
-      { anchor: "china-handheld-documentation", label: "Handheld pulse oximeters" },
-      { anchor: "china-blood-pressure-documentation", label: "Upper-arm blood pressure monitors" },
-    ],
-  },
-];
-
-const documentNumbers = Object.fromEntries(regulatoryMilestones.map(({ anchor, number }) => [anchor, number]));
-
-const modelGroups = [
-  {
-    title: "Fingertip Pulse Oximeters",
-    models: pulseOximeterModels.map(({ model }) => ({
-      model,
-      href: `${getPulseOximeterDetailHref(model)}#model-documents`,
-    })),
-  },
-  {
-    title: "Upper-Arm Blood Pressure Monitors",
-    models: bloodPressureMonitorModels.map(({ model }) => ({
-      model,
-      href: `${getBloodPressureMonitorDetailHref(model)}#model-documents`,
-    })),
-  },
 ];
 
 const linkClass = "inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-brand-800 underline decoration-brand-300 underline-offset-4 hover:decoration-current";
@@ -142,7 +86,7 @@ function ManufacturingFacility() {
     <section id="manufacturing-facility" className="site-section-compact scroll-mt-28 bg-white" aria-labelledby="factory-title">
       <div className="site-container">
         <h2 id="factory-title" className="text-3xl font-semibold tracking-tight sm:text-4xl">Shenzhen Manufacturing Facility</h2>
-        <div className="mt-5 grid items-start gap-4 lg:grid-cols-[2fr_1fr]">
+        <div className="mt-5 grid items-center gap-4 lg:grid-cols-[minmax(0,1.55fr)_minmax(0,1fr)] lg:gap-7">
           <EvidenceCard as="figure" media={
             <div className="relative aspect-[3/2]">
               <Image
@@ -150,7 +94,7 @@ function ManufacturingFacility() {
                 alt="Youlitong Technology Industrial Park exterior and YimiLife production and testing workstations"
                 fill
                 loading="eager"
-                sizes="(min-width: 1280px) 800px, (min-width: 1024px) 64vw, calc(100vw - 48px)"
+                sizes="(min-width: 1280px) 720px, (min-width: 1024px) 60vw, calc(100vw - 48px)"
                 className="object-cover"
               />
             </div>
@@ -158,29 +102,18 @@ function ManufacturingFacility() {
             <p className="text-sm font-semibold text-ink">Youlitong Industrial Park and YimiLife production areas</p>
           </EvidenceCard>
 
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-1">
-            {testingPhotos.map(({ title, src, alt }) => (
-              <EvidenceCard key={src} as="figure" media={
-                <div className="relative aspect-video">
-                  <Image
-                    src={src}
-                    alt={alt}
-                    fill
-                    sizes="(min-width: 1280px) 400px, (min-width: 1024px) 32vw, (min-width: 640px) calc(50vw - 32px), calc(100vw - 48px)"
-                    className="object-cover"
-                  />
-                </div>
-              }>
-                <p className="text-sm font-semibold text-ink">{title}</p>
-              </EvidenceCard>
-            ))}
+          <div className="grid gap-3">
+            <CompactLinkCard
+              title="Manufacturing Operations"
+              description="View the assembly line and fingertip pulse oximeter ordering terms."
+              href="/manufacturing-quality#manufacturing-operations"
+            />
+            <CompactLinkCard
+              title="Testing & Calibration"
+              description="See the pulse oximeter and blood pressure monitor test workstations."
+              href="/manufacturing-quality#production-calibration"
+            />
           </div>
-        </div>
-        <div className="mt-3 flex flex-wrap items-center gap-x-5">
-          <p className="text-sm leading-6 text-copy">Pulse oximeters are 100% calibrated with Fluke simulator.</p>
-          <Link href="/manufacturing-quality#production-calibration" className={linkClass}>
-            View Testing &amp; Calibration <ArrowIcon />
-          </Link>
         </div>
       </div>
     </section>
@@ -191,67 +124,23 @@ function RegulatoryEvidence() {
   return (
     <section id="quality-compliance" className="site-section-compact scroll-mt-28 border-y border-line" aria-labelledby="regulatory-milestones">
       <div className="site-container">
-        <h2 id="regulatory-milestones" className="scroll-mt-28 text-3xl font-semibold tracking-tight sm:text-4xl">Regulatory Documents by Market and Model</h2>
+        <h2 id="regulatory-milestones" className="scroll-mt-28 text-3xl font-semibold tracking-tight sm:text-4xl">Quality &amp; Regulatory Records</h2>
 
-        <div className="mt-5 grid gap-3 lg:grid-cols-3">
-          {markets.map(({ title, summary, records }) => (
-            <CapabilityCard key={title} as="article" heading="h3" title={title} description={summary}>
-              <ul className="mt-2">
-                {records.map(({ anchor, label }) => (
-                  <li key={anchor}>
-                    <Link href={`/manufacturing-quality#${anchor}`} className={linkClass}>
-                      <span>
-                        {label}
-                        <span className="block text-xs font-normal text-copy">{documentNumbers[anchor]}</span>
-                      </span>
-                      <ArrowIcon />
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </CapabilityCard>
-          ))}
-        </div>
-
-        <div className="mt-3 grid gap-3 md:grid-cols-2">
+        <div className="mt-5 grid gap-3 md:grid-cols-3">
           <CompactLinkCard
-            title="ISO 13485:2016 Quality System"
-            description={`SGS certificate ${documentNumbers["iso-13485"]}`}
+            title="ISO 13485 Quality System"
             href="/manufacturing-quality#iso-13485"
           />
           <CompactLinkCard
-            title="Model &amp; Market Document Library"
+            title="Find Documents by Market"
             href="/manufacturing-quality#credential-documents"
           />
+          <CompactLinkCard
+            id="documents-by-model"
+            title="Find Documents by Model"
+            href="/manufacturing-quality#documents-by-model"
+          />
         </div>
-
-        <details id="documents-by-model" className="mt-4 scroll-mt-28 rounded-xl border border-line bg-white">
-          <summary className="min-h-11 cursor-pointer px-4 py-3 text-sm font-semibold text-brand-800">Find Documents by Model</summary>
-          <div className="grid gap-4 border-t border-line p-4 md:grid-cols-[1.45fr_0.8fr_0.8fr]">
-            {modelGroups.map(({ title, models }) => (
-              <div key={title} className="min-w-0">
-                <h3 className="text-sm font-semibold">{title}</h3>
-                <ul className="mt-2 flex flex-wrap gap-1.5">
-                  {models.map(({ model, href }) => (
-                    <li key={model}>
-                      <Link href={href} aria-label={`View documents for ${model}`} className="inline-flex min-h-11 items-center rounded-lg border border-line px-2.5 text-sm font-semibold text-brand-800 hover:border-brand-400">
-                        {model}
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-            <div>
-              <h3 className="text-sm font-semibold">Handheld Pulse Oximeters</h3>
-              <p className="mt-2 text-sm text-copy">YH01 and YH02</p>
-              <div className="flex flex-wrap gap-x-4">
-                <Link href="/manufacturing-quality#eu-mdr-documentation" className={linkClass}>EU MDR record</Link>
-                <Link href="/manufacturing-quality#china-handheld-documentation" className={linkClass}>China registration</Link>
-              </div>
-            </div>
-          </div>
-        </details>
 
         <details id="earlier-regulatory-records" className="mt-3 scroll-mt-28 rounded-xl border border-line bg-white">
           <summary className="min-h-11 cursor-pointer px-4 py-3 text-sm font-semibold text-brand-800">Earlier Regulatory &amp; Quality Records</summary>
@@ -313,7 +202,7 @@ export default function AboutPage() {
     <main className="bg-canvas text-ink">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
-      <section className="border-b border-slate-800 bg-gradient-to-br from-slate-950 to-cyan-950 text-white">
+      <section id="company-profile" className="scroll-mt-28 border-b border-slate-800 bg-gradient-to-br from-slate-950 to-cyan-950 text-white">
         <div className="site-container grid items-center gap-5 py-7 sm:gap-7 sm:py-12 lg:grid-cols-[1.1fr_0.9fr] lg:gap-12">
           <div>
             <h1 className="text-4xl font-semibold tracking-tight sm:text-5xl xl:text-[3.65rem]">
@@ -359,8 +248,6 @@ export default function AboutPage() {
       </section>
 
       <ManufacturingFacility />
-      <RegulatoryEvidence />
-      <PrivateLabelCase />
 
       <section id="engineering" className="site-section-compact scroll-mt-28 bg-white" aria-labelledby="engineering-title">
         <div className="site-container">
@@ -405,6 +292,9 @@ export default function AboutPage() {
         </div>
       </section>
 
+      <RegulatoryEvidence />
+      <PrivateLabelCase />
+
       <section id="contact-options" className="site-section-compact scroll-mt-28 border-t border-brand-100 bg-brand-50" aria-labelledby="inquiry-title">
         <div className="site-container">
           <h2 id="inquiry-title" className="text-2xl font-semibold tracking-tight sm:text-3xl">Contact &amp; Documents</h2>
@@ -417,7 +307,7 @@ export default function AboutPage() {
             <CompactLinkCard
               title="View Quality Documents"
               description="Check which models and markets each document covers, and open the original files."
-              href="/manufacturing-quality#quality-system"
+              href="/manufacturing-quality#credential-documents"
             />
             <CompactLinkCard
               title="Email YimiLife"
