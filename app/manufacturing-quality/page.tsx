@@ -4,10 +4,12 @@ import Image from "next/image";
 import Link from "next/link";
 import { EvidenceCard } from "@/components/cards/EvidenceCard";
 import { bloodPressureMonitorModels, getBloodPressureMonitorDetailHref } from "@/data/bloodPressureMonitorModels";
-import { getBuyingGuideHref, pulseOximeterGuideSlugs } from "@/data/pulseOximeterBuyingGuides";
+import { companyProfile } from "@/data/companyProfile";
 import { getPulseOximeterDetailHref, pulseOximeterModels } from "@/data/pulseOximeterModels";
 import type { ReactNode } from "react";
 import { QualitySystemDocuments, RegulatoryDocuments } from "./RegulatoryDocuments";
+
+const { address, addressChinese } = companyProfile;
 
 const pageTitle = "ISO 13485, FDA 510(k) & EU MDR Documents | YimiLife";
 const pageDescription =
@@ -186,12 +188,11 @@ export default function ManufacturingQualityPage() {
             <h2 className="text-2xl font-semibold tracking-tight text-slate-950">
               Manufacturing in Shenzhen
             </h2>
-            <Link href={getBuyingGuideHref(pulseOximeterGuideSlugs.manufacturing)} className="inline-flex min-h-11 items-center text-sm font-semibold text-brand-800 underline underline-offset-4">
-              Fingertip Pulse Oximeter Manufacturing Process
-            </Link>
-            <Link href="/about#company-profile" className="flex min-h-11 w-fit items-center text-sm font-semibold text-brand-800 underline underline-offset-4">
-              Factory Address &amp; Capacity
-            </Link>
+            <address className="mt-3 text-sm leading-6 text-copy not-italic">
+              {address.streetAddress}<br />
+              {address.addressLocality}, {address.addressRegion} {address.postalCode}, China
+              <span lang="zh-CN" className="mt-2 block">{addressChinese}</span>
+            </address>
             <div id="ordering-terms" className="mt-6 scroll-mt-28 border-t border-slate-200 pt-5">
               <h3 className="text-lg font-semibold text-slate-950">MOQ &amp; Lead Time</h3>
               <p className="mt-1 text-sm text-slate-600">Fingertip pulse oximeters</p>

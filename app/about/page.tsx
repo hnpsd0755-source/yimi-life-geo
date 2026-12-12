@@ -8,6 +8,13 @@ import { EvidenceCard } from "@/components/cards/EvidenceCard";
 import { companyProfile } from "@/data/companyProfile";
 import { getPulseOximeterInquiryHref } from "@/data/pulseOximeterModels";
 
+const factoryMapEmbedUrl = "https://www.google.com/maps?" + new URLSearchParams({
+  q: "友利通科技园 深圳市坪山区青松路56号",
+  z: "17",
+  hl: "en",
+  output: "embed",
+});
+
 const pageTitle = "About Shenzhen YimiLife | Engineering-Led Medical Device Manufacturer";
 const pageDescription =
   "Meet YimiLife’s Shenzhen medical device manufacturing and engineering team, explore our company history, and see how a private-label pulse oximeter project went from sample to production.";
@@ -26,19 +33,6 @@ export const metadata: Metadata = {
     type: "website",
   },
 };
-
-const engineeringPhotos = [
-  {
-    caption: "Fingertip pulse oximeter enclosure design in CAD",
-    src: "/about/engineering/oximeter-enclosure-design.jpg",
-    alt: "Engineer working on a 3D model of a fingertip pulse oximeter enclosure",
-  },
-  {
-    caption: "YimiLife team photo",
-    src: "/about/engineering/yimilife-team.jpg",
-    alt: "YimiLife team members gathered outdoors for a group photo",
-  },
-];
 
 const technologyDirections = [
   { label: "PI 0.1% low-perfusion", href: "/technology#low-perfusion" },
@@ -159,23 +153,14 @@ function PrivateLabelCase() {
   return (
     <section id="private-label-case" className="site-section-compact scroll-mt-28 bg-white" aria-labelledby="about-case-title">
       <div className="site-container">
-        <div className="grid items-start gap-5 rounded-2xl border border-brand-200 bg-brand-50 p-5 sm:p-7 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,0.65fr)] lg:gap-9">
-          <div>
-            <h2 id="about-case-title" className="text-2xl font-semibold tracking-tight sm:text-3xl">Private-Label Pulse Oximeter Project</h2>
-            <p className="mt-3 max-w-2xl text-sm leading-6 text-copy sm:text-base">
-              A buyer requested a blue housing and branded packaging. After reviewing the project documents and confirming the sample revision, the buyer approved mass production in writing.
-            </p>
-            <Link href="/case-studies#private-label-pulse-oximeter" className={linkClass}>
-              Read the Case and Buyer Emails <ArrowIcon />
-            </Link>
-          </div>
-          <div className="border-t border-brand-200 pt-4 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-6">
-            <h3 className="text-base font-semibold text-ink">Request a Quote for Your Brand</h3>
-            <p className="mt-1 text-sm leading-6 text-copy">Share your target market and estimated first order.</p>
-            <Link href={getPulseOximeterInquiryHref(undefined, "quote")} className="button-primary mt-3 w-full sm:w-auto">
-              Request a Private-Label Quote
-            </Link>
-          </div>
+        <div className="rounded-2xl border border-brand-200 bg-brand-50 p-5 sm:p-7">
+          <h2 id="about-case-title" className="text-2xl font-semibold tracking-tight sm:text-3xl">Private-Label Pulse Oximeter Project</h2>
+          <p className="mt-3 max-w-2xl text-sm leading-6 text-copy sm:text-base">
+            A buyer requested a blue housing and branded packaging. After reviewing the project documents and confirming the sample revision, the buyer approved mass production in writing.
+          </p>
+          <Link href="/case-studies#private-label-pulse-oximeter" className={linkClass}>
+            Read the Case and Buyer Emails <ArrowIcon />
+          </Link>
         </div>
       </div>
     </section>
@@ -226,56 +211,78 @@ export default function AboutPage() {
                 {address.streetAddress}<br />
                 {address.addressLocality}, {address.addressRegion} {address.postalCode}, China
               </address>
+              <iframe
+                src={factoryMapEmbedUrl}
+                title="Google Maps for Youlitong Technology Industrial Park, Shenzhen"
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+                allowFullScreen
+                className="mt-3 block h-56 w-full rounded-lg border border-white/20 bg-slate-100 sm:h-64"
+              />
             </div>
-            <Link href="#regulatory-milestones" className="inline-flex min-h-11 w-full items-center gap-2 border-t border-white/20 text-sm font-semibold text-cyan-100 hover:underline hover:underline-offset-4">
-              Verify Regulatory Documents <ArrowIcon />
-            </Link>
           </div>
         </div>
       </section>
 
       <ManufacturingFacility />
 
+      <section id="team" className="site-section-compact scroll-mt-28 border-t border-line bg-canvas" aria-labelledby="team-title">
+        <div className="site-container grid items-center gap-5 md:grid-cols-[3fr_2fr] lg:gap-10">
+          <div className="md:col-start-2 md:row-start-1">
+            <h2 id="team-title" className="text-3xl font-semibold tracking-tight sm:text-4xl">Our Team</h2>
+            <p className="mt-3 max-w-xl text-sm leading-6 text-copy sm:text-base">
+              Our Shenzhen team works across product engineering, manufacturing and quality control. We review project requirements with customers, prepare samples and test devices during production.
+            </p>
+          </div>
+          <Image
+            src="/about/engineering/yimilife-team.jpg"
+            alt="YimiLife team members gathered outdoors for a group photo"
+            width={1536}
+            height={1024}
+            sizes="(min-width: 1280px) 710px, (min-width: 768px) 56vw, calc(100vw - 48px)"
+            className="h-auto w-full rounded-xl border border-line md:col-start-1 md:row-start-1"
+          />
+        </div>
+      </section>
+
       <section id="engineering" className="site-section-compact scroll-mt-28 bg-white" aria-labelledby="engineering-title">
-        <div className="site-container">
-          <h2 id="engineering-title" className="text-3xl font-semibold tracking-tight sm:text-4xl">Engineering &amp; R&amp;D</h2>
-          <p className="mt-2 max-w-2xl text-sm leading-6 text-copy sm:text-base">
-            Our engineering work covers optical sensing, firmware and enclosure design for OEM/ODM projects.
-          </p>
+        <div className="site-container grid items-center gap-5 md:grid-cols-[2fr_3fr] lg:gap-10">
+          <div>
+            <h2 id="engineering-title" className="text-3xl font-semibold tracking-tight sm:text-4xl">Engineering &amp; R&amp;D</h2>
+            <p className="mt-3 max-w-xl text-sm leading-6 text-copy sm:text-base">
+              Our engineering work covers optical sensing, firmware and enclosure design for OEM/ODM projects.
+            </p>
+          </div>
+          <EvidenceCard as="figure" media={
+            <Image
+              src="/about/engineering/oximeter-enclosure-design.jpg"
+              alt="Engineer working on a 3D model of a fingertip pulse oximeter enclosure"
+              width={1536}
+              height={1024}
+              sizes="(min-width: 1280px) 710px, (min-width: 768px) 56vw, calc(100vw - 48px)"
+              className="h-auto w-full"
+            />
+          }>
+            <p className="text-sm font-semibold text-ink">Fingertip pulse oximeter enclosure design in CAD</p>
+          </EvidenceCard>
+        </div>
+      </section>
 
-          <div className="mt-5 grid gap-4 sm:grid-cols-2">
-            {engineeringPhotos.map(({ caption, src, alt }) => (
-              <EvidenceCard key={src} as="figure" media={
-                <div className="relative aspect-[3/2]">
-                  <Image
-                    src={src}
-                    alt={alt}
-                    fill
-                    sizes="(min-width: 1280px) 600px, (min-width: 640px) calc(50vw - 32px), calc(100vw - 48px)"
-                    className="object-cover"
-                  />
-                </div>
-              }>
-                <p className="text-sm font-semibold text-ink">{caption}</p>
-              </EvidenceCard>
+      <section id="pulsematrix" className="site-section-compact scroll-mt-28 border-t border-brand-100 bg-brand-50" aria-labelledby="pulsematrix-title">
+        <div className="site-container grid gap-5 lg:grid-cols-2 lg:items-start lg:gap-10">
+          <div>
+            <h2 id="pulsematrix-title" className="text-3xl font-semibold tracking-tight sm:text-4xl">PulseMatrix™ Signal Platform</h2>
+            <p className="mt-2 max-w-xl text-sm leading-6 text-copy sm:text-base">Three engineering focus areas for SpO₂ signal acquisition and interpretation.</p>
+          </div>
+          <ul className="divide-y divide-brand-200 border-y border-brand-200">
+            {technologyDirections.map((direction) => (
+              <li key={direction.href}>
+                <Link href={direction.href} className="flex min-h-11 items-center justify-between gap-3 py-2 text-sm font-semibold leading-6 text-brand-800 hover:underline hover:underline-offset-4">
+                  {direction.label} <ArrowIcon />
+                </Link>
+              </li>
             ))}
-          </div>
-
-          <div className="mt-6 grid gap-2 rounded-xl border border-brand-200 bg-brand-50 p-4 sm:p-5 lg:grid-cols-[0.75fr_1.25fr] lg:items-center lg:gap-6">
-            <div>
-              <h3 className="text-xl font-semibold tracking-tight">PulseMatrix™ Signal Platform</h3>
-              <p className="mt-1 text-sm leading-6 text-copy">Three engineering focus areas for SpO₂ signal acquisition and interpretation.</p>
-            </div>
-            <ul className="divide-y divide-brand-200">
-              {technologyDirections.map((direction) => (
-                <li key={direction.href}>
-                  <Link href={direction.href} className="flex min-h-11 items-center justify-between gap-3 py-2 text-sm font-semibold leading-6 text-brand-800 hover:underline hover:underline-offset-4">
-                    {direction.label} <ArrowIcon />
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
+          </ul>
         </div>
       </section>
 

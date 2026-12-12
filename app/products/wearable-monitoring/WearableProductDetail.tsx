@@ -2,7 +2,7 @@ import type { ComponentProps, ReactNode } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ProductPageHero } from "@/components/products/ProductPageHero";
-import { ProductSpecifications } from "@/components/products/ProductSpecifications";
+import { ProductSpecifications, SpecificationSection } from "@/components/products/ProductSpecifications";
 import { getPulseOximeterInquiryHref } from "@/data/pulseOximeterModels";
 
 type WearableProductDetailProps = {
@@ -64,10 +64,9 @@ export function WearableProductDetail({
         <Link href="/products/wearable-monitoring#wearable-pulse-oximeters" className="inline-flex min-h-11 items-center text-sm font-semibold text-brand-800 underline underline-offset-4">View Wearable Pulse Oximeters</Link>
       </ProductPageHero>
 
-      <section className="site-section-compact site-container" aria-labelledby="specification-title">
-        <h2 id="specification-title" className="mb-4 scroll-mt-28 text-3xl font-semibold tracking-tight">Product Specifications</h2>
+      <SpecificationSection titleId="specification-title" title="Product Specifications">
         <ProductSpecifications id="technical-specifications" title={`${model} Specification`} groups={specifications} expanded />
-      </section>
+      </SpecificationSection>
 
       {children}
     </main>

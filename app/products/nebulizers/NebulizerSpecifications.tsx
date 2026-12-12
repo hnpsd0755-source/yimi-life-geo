@@ -1,3 +1,7 @@
+import { ProductComparisonTable } from "@/components/products/ProductComparisonTable";
+import { SpecificationSection, SpecificationTable } from "@/components/products/ProductSpecifications";
+import { nebulizerPowerOptions } from "@/data/nebulizerModels";
+
 const aerosolPerformance = [
   ["Particle Size (MMAD)", "3.9 µm", "4.1 µm"],
   ["Aerosol Output Rate", "0.08 mL/min", "0.04 mL/min"],
@@ -27,66 +31,48 @@ const boxContents = [
   { name: "User manual", quantity: "1" },
 ];
 
-export function NebulizerSpecifications() {
+export function NebulizerSpecifications({ embedded = false }: { embedded?: boolean }) {
+  const Heading = embedded ? "h3" : "h2";
+  const headingClass = embedded ? "text-lg font-semibold tracking-tight" : "text-3xl font-semibold tracking-tight sm:text-4xl";
+  const deviceRows = deviceSpecifications.map(([label, value]) => ({ key: label, label, values: [value] }));
+  const tables = (
+    <div>
+      <p className="text-sm leading-6 text-copy sm:text-base">These specifications apply across the YN10 series.</p>
+      <div className="mt-4 grid items-start gap-4 lg:grid-cols-2">
+        <ProductComparisonTable
+          title="Aerosol Performance"
+          columns={["Metric", "Adult Mask", "Child Mask"]}
+          showCaption
+          rows={aerosolPerformance.map(([label, adult, child]) => ({ key: label, label, values: [adult, child] }))}
+          note={{
+            id: "nebulizer-bench-note",
+            text: "Bench tests used an adult breathing pattern, a 2 mL test fill of 0.1% (m/v) albuterol in 0.9% sodium chloride, and conditions of 23 ± 2 °C and 45–75% relative humidity.",
+          }}
+        />
+        <SpecificationTable title="Device Specifications" rows={embedded ? [
+          { key: "power", label: "Power Options", values: [nebulizerPowerOptions.map(({ label }) => label).join(" or ")] },
+          ...deviceRows,
+        ] : deviceRows} />
+      </div>
+    </div>
+  );
+
   return (
     <>
-      <section id="nebulizer-specifications" className="site-container site-section-compact scroll-mt-28" aria-labelledby="nebulizer-specifications-title">
-        <h2 id="nebulizer-specifications-title" className="text-3xl font-semibold tracking-tight sm:text-4xl">Shared Specifications</h2>
-        <p className="mt-2 text-sm leading-6 text-copy sm:text-base">These specifications apply across the YN10 series.</p>
-        <div className="mt-5 grid items-start gap-5 lg:grid-cols-2">
-          <div className="overflow-hidden rounded-xl border border-line bg-white">
-            <table className="w-full table-fixed text-left text-sm leading-6" aria-describedby="nebulizer-bench-note">
-              <caption className="bg-brand-500 px-4 py-3 text-left text-base font-semibold text-ink sm:px-5">Aerosol Performance</caption>
-              <colgroup>
-                <col className="w-[44%]" />
-                <col />
-                <col />
-              </colgroup>
-              <thead className="border-b border-line bg-canvas">
-                <tr>
-                  <th scope="col" className="px-3 py-2 sm:px-4">Metric</th>
-                  <th scope="col" className="px-2 py-2 sm:px-4">Adult Mask</th>
-                  <th scope="col" className="px-2 py-2 sm:px-4">Child Mask</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-line">
-                {aerosolPerformance.map(([label, adult, child]) => (
-                  <tr key={label}>
-                    <th scope="row" className="px-3 py-2.5 font-medium sm:px-4">{label}</th>
-                    <td className="px-2 py-2.5 text-copy sm:px-4">{adult}</td>
-                    <td className="px-2 py-2.5 text-copy sm:px-4">{child}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-            <p id="nebulizer-bench-note" className="border-t border-line bg-canvas px-4 py-3 text-xs leading-5 text-copy">
-              Bench tests used an adult breathing pattern, a 2 mL test fill of 0.1% (m/v) albuterol in 0.9% sodium chloride, and conditions of 23 ± 2 °C and 45–75% relative humidity.
-            </p>
-          </div>
+      {embedded ? (
+        <section aria-labelledby="nebulizer-specifications-title">
+          <h3 id="nebulizer-specifications-title" className="mb-2 text-lg font-semibold tracking-tight">Shared Specifications</h3>
+          {tables}
+        </section>
+      ) : (
+        <SpecificationSection id="nebulizer-specifications" titleId="nebulizer-specifications-title" title="Shared Specifications">
+          {tables}
+        </SpecificationSection>
+      )}
 
-          <div className="overflow-hidden rounded-xl border border-line bg-white">
-            <table className="w-full table-fixed text-left text-sm leading-6">
-              <caption className="bg-brand-500 px-4 py-3 text-left text-base font-semibold text-ink sm:px-5">Device Specifications</caption>
-              <colgroup>
-                <col className="w-[45%]" />
-                <col />
-              </colgroup>
-              <tbody className="divide-y divide-line">
-                {deviceSpecifications.map(([label, value]) => (
-                  <tr key={label}>
-                    <th scope="row" className="px-4 py-2.5 font-medium">{label}</th>
-                    <td className="px-4 py-2.5 text-copy">{value}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </div>
-      </section>
-
-      <section className="border-t border-line bg-canvas" aria-labelledby="nebulizer-box-title">
-        <div className="site-container site-section-compact">
-          <h2 id="nebulizer-box-title" className="text-3xl font-semibold tracking-tight sm:text-4xl">What’s in the Box</h2>
+      <section className={embedded ? "border-t border-line pt-4" : "bg-canvas"} aria-labelledby="nebulizer-box-title">
+        <div className={embedded ? undefined : "site-container site-section-compact"}>
+          <Heading id="nebulizer-box-title" className={headingClass}>What’s in the Box</Heading>
           <p className="mt-2 text-sm leading-6 text-copy sm:text-base">Standard accessories for the YN10 series.</p>
           <ul className="mt-5 grid gap-px overflow-hidden rounded-xl border border-line bg-line sm:grid-cols-2">
             {boxContents.map(({ name, quantity, description }) => (

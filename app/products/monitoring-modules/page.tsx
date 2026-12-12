@@ -1,13 +1,13 @@
 import { siteUrl } from "@/data/siteUrl";
 import type { Metadata } from "next";
-import Link from "next/link";
 import { ProductCard } from "@/components/cards/ProductCard";
-import { ProcurementFaq } from "@/components/products/ProcurementFaq";
+import { ProductCategoryPage } from "@/components/products/ProductCategoryPage";
+import { SpecificationTable } from "@/components/products/ProductSpecifications";
 import { getProductInquiryHref } from "@/data/productInquiries";
 import { spo2Modules, spo2ModulesCategory } from "@/data/spo2Modules";
 
 const canonical = siteUrl("/products/monitoring-modules");
-const title = `${spo2ModulesCategory} | YimiLife`;
+const title = spo2ModulesCategory + " | YimiLife";
 const description = "Compare YimiLife XM series SpO₂ modules for OEM integration, including standard, Bluetooth, advanced and wearable options.";
 
 export const metadata: Metadata = {
@@ -25,17 +25,12 @@ const purchasingFaq = [
 
 export default function MonitoringModulesPage() {
   return (
-    <main className="bg-white text-ink">
-      <section className="site-container pt-10 pb-7 lg:pt-16 lg:pb-10">
-        <div aria-hidden="true" className="mb-4 h-1 w-12 rounded-full bg-brand-500" />
-        <h1 className="max-w-4xl text-4xl font-semibold leading-[1.05] tracking-tight text-balance sm:text-5xl lg:text-6xl">
-          {spo2ModulesCategory}
-        </h1>
-        <p className="mt-4 max-w-2xl text-base leading-7 text-copy lg:text-lg">Choose a module for integrating oxygen saturation and pulse rate data into your device.</p>
-      </section>
-
-      <section id="spo2-module" className="site-container scroll-mt-28 pb-12 lg:pb-16" aria-label="SpO₂ module options">
-        <div className="grid gap-3 min-[560px]:grid-cols-2 lg:gap-4 xl:grid-cols-4">
+    <ProductCategoryPage
+      title={spo2ModulesCategory}
+      description="Choose a module for integrating oxygen saturation and pulse rate data into your device."
+      modelsId="spo2-module"
+      modelCards={
+        <div className="grid gap-4 min-[560px]:grid-cols-2 xl:grid-cols-4">
           {spo2Modules.map((module) => (
             <ProductCard
               key={module.id}
@@ -45,19 +40,31 @@ export default function MonitoringModulesPage() {
               heading="h2"
               compact
               media={<div aria-hidden="true" className="grid aspect-square place-items-center rounded-lg border border-dashed border-line bg-canvas px-1 text-center text-xs leading-tight text-copy">Photo pending</div>}
-              href={getProductInquiryHref("monitoring-modules", module.model, "module-documents")}
-              linkLabel="Request Documents"
-              linkAriaLabel={`Request Documents for ${module.model}`}
-              inquiry={{ href: getProductInquiryHref("monitoring-modules", module.model), label: "Inquire", ariaLabel: `Inquire About ${module.model}` }}
+              inquiry={{ href: getProductInquiryHref("monitoring-modules", module.model), label: "Inquire", ariaLabel: "Inquire about " + module.model }}
             />
           ))}
         </div>
-        <div className="mt-3 flex flex-wrap gap-x-5">
-          <Link href="/oem-odm#joint-development" className="inline-flex min-h-11 items-center text-sm font-semibold text-brand-800 underline underline-offset-4">View ODM Module Integration</Link>
-        </div>
-      </section>
-
-      <ProcurementFaq items={purchasingFaq} />
-    </main>
+      }
+      specifications={
+        <SpecificationTable title="Module Configurations" rows={[
+          { key: "outputs", label: "Measurement outputs", values: ["SpO₂ and pulse rate"] },
+          { key: "wireless", label: "Wireless option", values: ["Bluetooth on XM02"] },
+          { key: "signal", label: "Signal conditions to evaluate", values: ["Motion and low perfusion on XM03"] },
+          { key: "integration", label: "Integration review", values: ["Host interface, optical probe, space and power"] },
+        ]} />
+      }
+      privateLabel={{
+        description: "For your branded host device, discuss module integration and any project-specific hardware, software or communication requirements.",
+        links: [{ label: "ODM Module Integration", href: "/oem-odm#joint-development" }],
+      }}
+      documents={{
+        description: "Request the module datasheet and available integration documents for your selected model.",
+        links: spo2Modules.map(({ model }) => ({
+          label: "Request " + model + " documents",
+          href: getProductInquiryHref("monitoring-modules", model, "module-documents"),
+        })),
+      }}
+      faq={purchasingFaq}
+    />
   );
 }

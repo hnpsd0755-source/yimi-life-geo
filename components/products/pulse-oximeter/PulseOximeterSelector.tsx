@@ -3,7 +3,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ProductCard } from "@/components/cards/ProductCard";
-import { useMemo, useState, type ReactNode } from "react";
+import { SpecificationDisclosure, SpecificationTable } from "@/components/products/ProductSpecifications";
+import { useMemo, useState } from "react";
 
 import {
   pulseOximeterModels,
@@ -150,7 +151,7 @@ function RecommendedModelCard({ model }: { model: PulseOximeterModel }) {
   );
 }
 
-export function PulseOximeterSelector({ specifications }: { specifications: ReactNode }) {
+export function PulseOximeterSelector() {
   const [filters, setFilters] = useState<SelectorFilters>({
     appearanceSeries: "",
     displayType: "",
@@ -188,26 +189,25 @@ export function PulseOximeterSelector({ specifications }: { specifications: Reac
   }
 
   return (
-    <section id="pulse-oximeter-models" aria-labelledby="pulse-oximeter-models-title" className="site-section-compact scroll-mt-28 bg-slate-50">
+    <section id="pulse-oximeter-models" aria-labelledby="pulse-oximeter-models-title" className="site-section-compact scroll-mt-28 border-t border-line bg-white">
       <div id="fingertip-portfolio" className="site-container scroll-mt-28">
-        <div className="flex flex-wrap items-center justify-between gap-x-6">
-          <h2 id="pulse-oximeter-models-title" className="text-2xl font-semibold tracking-tight text-slate-950 md:text-3xl">
-            Fingertip Pulse Oximeter Model Finder
-          </h2>
-          <Link href="/products/pediatric-pulse-oximeter" className="inline-flex min-h-11 items-center text-sm font-semibold text-brand-800 underline underline-offset-4">
-            Compare Pediatric Models
+        <div className="flex flex-wrap items-start justify-between gap-4">
+          <div className="min-w-0">
+            <h2 id="pulse-oximeter-models-title" className="text-2xl font-semibold tracking-tight text-slate-950 md:text-3xl">
+              Fingertip Pulse Oximeter Model Finder
+            </h2>
+            <p className="mt-2 max-w-2xl text-sm leading-6 text-copy">
+              Choose a fingertip model for your brand, with options for device branding and packaging.
+            </p>
+          </div>
+          <Link href={getPulseOximeterInquiryHref(undefined, "quote")} className="button-primary">
+            Request a Private-Label Quote
           </Link>
         </div>
-        <details id="fingertip-specifications" className="mt-4 max-w-2xl scroll-mt-28 rounded-xl border border-line bg-white">
-          <summary id="fingertip-specification-title" className="cursor-pointer px-4 py-3 text-sm font-semibold text-brand-800">
-            Product Specifications
-          </summary>
-          <div className="border-t border-line pb-3">
-            {specifications}
-          </div>
-        </details>
-
-        <div className="mt-5 grid items-start gap-4 lg:grid-cols-[minmax(0,1fr)_20rem]">
+        <Link href="/products/pediatric-pulse-oximeter" className="mt-1 inline-flex min-h-11 items-center text-sm font-semibold text-brand-800 underline underline-offset-4">
+          Compare Pediatric Models
+        </Link>
+        <div className="mt-2 grid items-start gap-4 lg:grid-cols-[minmax(0,1fr)_20rem]">
           <div className="min-w-0 space-y-4 rounded-2xl border border-slate-200 bg-white p-4 sm:p-5">
             <fieldset className="min-w-0">
               <legend className="mb-2 text-sm font-semibold text-slate-950">Intended user</legend>
@@ -285,39 +285,20 @@ export function PulseOximeterSelector({ specifications }: { specifications: Reac
             )}
           </aside>
         </div>
-        <PulseOximeterComparison />
-        <details id="all-fingertip-models" className="mt-4 scroll-mt-28 rounded-xl border border-line bg-white">
-          <summary className="cursor-pointer px-4 py-3 text-sm font-semibold text-ink">
-            All {pulseOximeterModels.length} Models
-          </summary>
-          <div className="overflow-x-auto rounded-b-xl border-t border-line focus-visible:outline-2 focus-visible:outline-brand-600" role="region" aria-label="Model comparison" tabIndex={0}>
-            <table className="w-full min-w-[19rem] text-left text-xs [&_td]:px-1.5 [&_th]:px-1.5 sm:text-sm sm:[&_td]:px-4 sm:[&_th]:px-4">
-              <caption className="sr-only">Fingertip pulse oximeter models and configurations</caption>
-              <thead className="border-b border-line bg-brand-50 text-ink">
-                <tr>
-                  {["Model", "Display", "BLE", "Sound", "User"].map((label) => (
-                    <th key={label} scope="col" className="py-2.5 font-semibold">{label}</th>
-                  ))}
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-line text-copy">
-                {pulseOximeterModels.map(({ model, displayType, bluetooth, sound, targetUser }) => (
-                  <tr key={model}>
-                    <th scope="row" className="font-semibold">
-                      <Link href={getPulseOximeterDetailHref(model)} className="inline-flex min-h-11 items-center text-brand-800 underline underline-offset-4">
-                        {model}
-                      </Link>
-                    </th>
-                    <td>{displayType}</td>
-                    <td>{bluetooth}</td>
-                    <td>{sound}</td>
-                    <td>{targetUser}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </details>
+        <div className="mt-6 grid min-w-0 gap-4">
+          <PulseOximeterComparison />
+          <SpecificationDisclosure id="all-fingertip-models" title={`All ${pulseOximeterModels.length} Models`}>
+            <SpecificationTable
+              title="Fingertip pulse oximeter models and configurations"
+              columns={["Model", "Display", "BLE", "Sound", "User"]}
+              rows={pulseOximeterModels.map(({ model, displayType, bluetooth, sound, targetUser }) => ({
+                key: model,
+                label: <Link href={getPulseOximeterDetailHref(model)} className="inline-flex min-h-11 items-center font-semibold text-brand-800 underline underline-offset-4">{model}</Link>,
+                values: [displayType, bluetooth, sound, targetUser],
+              }))}
+            />
+          </SpecificationDisclosure>
+        </div>
 
       </div>
     </section>

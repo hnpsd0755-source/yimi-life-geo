@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { ProductCard } from "@/components/cards/ProductCard";
 import Link from "next/link";
-import { ProductSpecifications } from "@/components/products/ProductSpecifications";
+import { ProductSpecifications, SpecificationSection } from "@/components/products/ProductSpecifications";
 import { handheldPulseOximeterInterest, handheldPulseOximeterModels, handheldPulseOximeterSpecifications } from "@/data/handheldPulseOximeters";
 import { getPulseOximeterInquiryHref } from "@/data/pulseOximeterModels";
 import { siteUrl } from "@/data/siteUrl";
@@ -59,12 +59,9 @@ export default function HandheldPulseOximeterPage() {
         </p>
       </section>
 
-      <section id="handheld-specifications" className="scroll-mt-28 border-y border-line bg-canvas" aria-labelledby="handheld-spec-title">
-        <div className="site-container py-8 sm:py-10">
-          <h2 id="handheld-spec-title" className="mb-4 text-2xl font-semibold tracking-tight sm:text-3xl">Shared Product Specifications</h2>
-          <ProductSpecifications id="handheld-spec-table" title="YH01 and YH02 Specifications" groups={handheldPulseOximeterSpecifications} expanded />
-        </div>
-      </section>
+      <SpecificationSection id="handheld-specifications" titleId="handheld-spec-title" title="Shared Product Specifications">
+        <ProductSpecifications id="handheld-spec-table" title="YH01 and YH02 Specifications" groups={handheldPulseOximeterSpecifications} expanded />
+      </SpecificationSection>
 
       <section className="site-container py-8 sm:py-10" aria-labelledby="handheld-market">
         <h2 id="handheld-market" className="text-2xl font-semibold tracking-tight">Model Documents &amp; Project Review</h2>

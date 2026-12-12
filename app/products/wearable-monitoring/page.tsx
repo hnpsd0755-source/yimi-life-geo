@@ -6,7 +6,7 @@ import { ProductCard } from "@/components/cards/ProductCard";
 import { ProcurementFaq } from "@/components/products/ProcurementFaq";
 import { ProductComparisonTable } from "@/components/products/ProductComparisonTable";
 import { ProductPageHero } from "@/components/products/ProductPageHero";
-import { ProductSpecifications } from "@/components/products/ProductSpecifications";
+import { ProductSpecifications, SpecificationSection } from "@/components/products/ProductSpecifications";
 import { getPulseOximeterInquiryHref } from "@/data/pulseOximeterModels";
 
 const canonical = siteUrl("/products/wearable-monitoring");
@@ -92,12 +92,9 @@ export default function WearablePulseOximetersPage() {
         </div>
       </section>
 
-      <section id="configuration" className="site-section-compact scroll-mt-24 border-y border-line bg-canvas" aria-labelledby="yw01-spec-title">
-        <div className="site-container grid gap-5">
-          <h2 id="yw01-spec-title" className="text-3xl font-semibold tracking-tight sm:text-4xl">YW01 Specifications</h2>
-          <ProductSpecifications id="spec-yw01-wrist-pulse-oximeter" title="Full YW01 Specification" groups={yw01Specs} />
-        </div>
-      </section>
+      <SpecificationSection id="configuration" titleId="yw01-spec-title" title="YW01 Specifications">
+        <ProductSpecifications id="spec-yw01-wrist-pulse-oximeter" title="Full YW01 Specification" groups={yw01Specs} />
+      </SpecificationSection>
 
       <section className="site-section-compact site-container" aria-labelledby="wearable-engineering-title">
         <h2 id="wearable-engineering-title" className="text-2xl font-semibold tracking-tight">Wearable Signal &amp; Integration Design</h2>

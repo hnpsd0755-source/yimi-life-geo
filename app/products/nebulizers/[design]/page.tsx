@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ProductPageHero } from "@/components/products/ProductPageHero";
+import { SpecificationTable } from "@/components/products/ProductSpecifications";
 import { ModelPhotoGallery } from "@/components/products/pulse-oximeter/ModelPhotoGallery";
 import { getNebulizerDetailHref, nebulizerDesigns, nebulizerModels } from "@/data/nebulizerModels";
 import { getProductInquiryHref } from "@/data/productInquiries";
@@ -67,32 +68,20 @@ export default async function NebulizerDetailPage({ params }: Props) {
             </Link>
           </div>
           <p className="mt-2 text-sm leading-6 text-copy">Select a model number to request a quote.</p>
-          <div className="mt-5 max-w-2xl overflow-hidden rounded-xl border border-line bg-white">
-            <table className="w-full table-fixed text-left text-sm leading-6">
-              <caption className="sr-only">{name} model numbers by power supply</caption>
-              <thead className="bg-brand-500 text-ink">
-                <tr>
-                  <th scope="col" className="px-4 py-2.5 sm:px-5">Power Supply</th>
-                  <th scope="col" className="px-4 py-2.5 sm:px-5">Model</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-line">
-                {powerVariants.map(({ id, power }) => (
-                  <tr key={id}>
-                    <th scope="row" className="px-4 py-2 font-medium sm:px-5">{power.label}</th>
-                    <td className="px-4 sm:px-5">
-                      <Link
-                        href={getProductInquiryHref("nebulizers", id)}
-                        aria-label={`Request a quote for ${id}`}
-                        className="inline-flex min-h-11 items-center font-semibold text-brand-800 underline underline-offset-4"
-                      >
-                        {id}
-                      </Link>
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
+          <div className="mt-5">
+            <SpecificationTable
+              title={`${name} model numbers by power supply`}
+              columns={["Power Supply", "Model"]}
+              rows={powerVariants.map(({ id, power }) => ({
+                key: id,
+                label: power.label,
+                values: [
+                  <Link key={id} href={getProductInquiryHref("nebulizers", id)} aria-label={`Request a quote for ${id}`} className="inline-flex min-h-11 items-center font-semibold text-brand-800 underline underline-offset-4">
+                    {id}
+                  </Link>,
+                ],
+              }))}
+            />
           </div>
         </div>
       </section>

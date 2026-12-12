@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 
 import { ModelRegulatoryLinks } from "@/components/products/ModelRegulatoryLinks";
 import { ModelPhotoGallery } from "@/components/products/pulse-oximeter/ModelPhotoGallery";
-import { ProductSpecifications } from "@/components/products/ProductSpecifications";
+import { ProductSpecifications, SpecificationSection } from "@/components/products/ProductSpecifications";
 import { expandedProjectWorkflowHref } from "@/data/oemWorkflowNavigation";
 import { getPulseOximeterModelPhotos } from "@/data/pulseOximeterImages";
 import {
@@ -53,10 +53,8 @@ export default async function PulseOximeterModelPage({ params }: ModelPageProps)
     ["Bluetooth (BLE)", bluetooth === "Optional" ? "Optional" : "No"],
     ["Buzzer", sound === "Yes" ? "Included" : sound],
     ...(voice === "TBD" ? [] : [["Voice prompts", voice]]),
+    ...(dimensions ? [["Dimensions (L × W × H)", `Approx. ${dimensions}`]] : []),
   ];
-  const specificationRows = dimensions
-    ? [["Dimensions (L × W × H)", `Approx. ${dimensions}`] as const, ...fingertipTechnicalSpecifications]
-    : fingertipTechnicalSpecifications;
 
   return (
     <main className="bg-canvas text-ink">
@@ -76,7 +74,8 @@ export default async function PulseOximeterModelPage({ params }: ModelPageProps)
               <ModelPhotoGallery key={model} model={model} photos={photos} />
             </div>
             <div className="min-w-0 lg:col-start-2 lg:row-start-2">
-              <dl className="divide-y divide-line border-y border-line text-sm">
+              <h2 id="model-configuration-title" className="mb-3 text-lg font-semibold tracking-tight">Model Configuration</h2>
+              <dl aria-labelledby="model-configuration-title" className="divide-y divide-line border-y border-line text-sm">
                 {configuration.map(([label, value]) => (
                   <div key={label} className="grid grid-cols-[2fr_3fr] gap-3 py-2.5">
                     <dt className="font-semibold">{label}</dt>
@@ -96,15 +95,13 @@ export default async function PulseOximeterModelPage({ params }: ModelPageProps)
           </div>
         </div>
       </section>
-      <section className="site-container py-8 sm:py-10">
-        <h2 className="mb-4 text-2xl font-semibold tracking-tight">Product Specifications</h2>
+      <SpecificationSection titleId="specification-title" title="Product Specifications">
         <ProductSpecifications
           id="technical-specifications"
-          title="Fingertip Specification"
-          groups={[{ title: "Fingertip Specifications", rows: specificationRows }]}
-          expanded
+          title="Shared Fingertip Specifications"
+          groups={[{ title: "Measurement, Power & Operating Conditions", rows: fingertipTechnicalSpecifications }]}
         />
-      </section>
+      </SpecificationSection>
       <section className="border-y border-line bg-white" aria-labelledby="model-documents">
         <div className="site-container py-7">
           <h2 id="model-documents" className="scroll-mt-28 text-xl font-semibold tracking-tight">Model Documentation</h2>
