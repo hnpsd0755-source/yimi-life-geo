@@ -53,6 +53,56 @@ export const pulseOximeterAppearanceOptions = [
   "YM06 Child",
 ] as const;
 
+type AppearanceHighlight = { emphasis?: string; text: string };
+
+export const fingertipAppearanceOptions = [
+  { label: "Prime", value: "YM01 Prime", model: "YM101" },
+  { label: "Neo", value: "YM01 Neo", model: "YM111" },
+  { label: "Lite", value: "YM01C Lite", model: "YM202" },
+  { label: "Pro", value: "YM02 Pro", model: "YM112" },
+  { label: "Chic", value: "YM03 Chic", model: "YM403" },
+  { label: "Male", value: "YM04 Male", model: "YM503" },
+  { label: "Child design", value: "YM06 Child", model: "YM601" },
+] as const;
+
+const primeNeoLiteHighlights = [
+  { emphasis: "5 million+ units shipped", text: "across Prime, Neo and Lite combined" },
+  { text: "Consistent quality and dependable performance" },
+  { text: "Excellent value for money" },
+];
+
+const chicMaleComfortHighlights = [
+  { text: "Soft silicone cushions gently wrap around the finger to reduce pressure" },
+  { text: "Light-shielding design for outdoor use" },
+];
+
+export const appearanceHighlights: Record<(typeof pulseOximeterAppearanceOptions)[number], AppearanceHighlight[]> = {
+  "YM01 Prime": primeNeoLiteHighlights,
+  "YM01 Neo": primeNeoLiteHighlights,
+  "YM01C Lite": primeNeoLiteHighlights,
+  "YM02 Pro": [
+    { text: "Clean lines and a professional look" },
+    { text: "A larger body with a solid, reassuring feel" },
+    { text: "Finely textured surface for a premium finish" },
+  ],
+  "YM03 Chic": [
+    { text: "Elegant curves designed with women in mind" },
+    { text: "A refined, premium look and feel" },
+    ...chicMaleComfortHighlights,
+  ],
+  "YM04 Male": [
+    { text: "Bold, angular styling designed with men in mind" },
+    { text: "A distinctive, premium look and feel" },
+    ...chicMaleComfortHighlights,
+  ],
+  "YM06 Child": [
+    { text: "Sized specifically for smaller fingers" },
+    { text: "Gentler clip pressure for a more comfortable fit" },
+    { text: "Built-in shielding helps block ambient light" },
+    { text: "Playful animal designs in a variety of colors" },
+  ],
+};
+
 export const pulseOximeterProductFamilyOptions = [
   "Fingertip Pulse Oximeter",
 ] as const;

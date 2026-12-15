@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
 import { ModelRegulatoryLinks } from "@/components/products/ModelRegulatoryLinks";
+import { AppearanceHighlights } from "@/components/products/pulse-oximeter/AppearanceHighlights";
 import { ModelPhotoGallery } from "@/components/products/pulse-oximeter/ModelPhotoGallery";
 import { ProductSpecifications, SpecificationSection } from "@/components/products/ProductSpecifications";
 import { expandedProjectWorkflowHref } from "@/data/oemWorkflowNavigation";
@@ -46,6 +48,7 @@ export default async function PulseOximeterModelPage({ params }: ModelPageProps)
 
   const { model, appearanceSeries, displaySize, displayType, bluetooth, sound, targetUser, voice } = selected;
   const photos = getPulseOximeterModelPhotos(model);
+  const chamberDesign = appearanceSeries === "YM03 Chic" ? "chic" : appearanceSeries === "YM04 Male" ? "male" : null;
   const dimensions = fingertipDimensions.find(([series]) => series.some((name) => name === appearanceSeries))?.[1];
   const configuration = [
     ["Display", displaySize ?? displayType],
@@ -74,7 +77,8 @@ export default async function PulseOximeterModelPage({ params }: ModelPageProps)
               <ModelPhotoGallery key={model} model={model} photos={photos} />
             </div>
             <div className="min-w-0 lg:col-start-2 lg:row-start-2">
-              <h2 id="model-configuration-title" className="mb-3 text-lg font-semibold tracking-tight">Model Configuration</h2>
+              <AppearanceHighlights series={appearanceSeries} />
+              <h2 id="model-configuration-title" className="mt-5 mb-3 text-lg font-semibold tracking-tight">Model Configuration</h2>
               <dl aria-labelledby="model-configuration-title" className="divide-y divide-line border-y border-line text-sm">
                 {configuration.map(([label, value]) => (
                   <div key={label} className="grid grid-cols-[2fr_3fr] gap-3 py-2.5">
@@ -95,6 +99,55 @@ export default async function PulseOximeterModelPage({ params }: ModelPageProps)
           </div>
         </div>
       </section>
+      {chamberDesign && (
+        <section id="finger-chamber" aria-labelledby="finger-chamber-title" className="site-section-compact scroll-mt-28 bg-white">
+          <div className="site-container grid gap-5 md:grid-cols-2 md:gap-x-10 lg:gap-x-16">
+            <div className="md:self-end">
+              <div aria-hidden="true" className="mb-4 h-1 w-12 rounded-full bg-brand-500" />
+              <h2 id="finger-chamber-title" className="text-3xl font-semibold tracking-tight text-balance sm:text-4xl">
+                Adaptive Silicone Finger Chamber
+              </h2>
+            </div>
+            <figure className="md:col-start-2 md:row-span-2 md:row-start-1 md:self-center">
+              {chamberDesign === "chic" ? (
+                <video
+                  aria-label={`How the ${model} silicone cushions fit around a finger`}
+                  className="aspect-[3/2] w-full rounded-2xl bg-canvas"
+                  width={1080}
+                  height={720}
+                  controls
+                  playsInline
+                  muted
+                  loop
+                  preload="none"
+                  poster="/products/pulse-oximeter/chic-finger-chamber-poster.webp"
+                  src="/products/pulse-oximeter/chic-finger-chamber.mp4"
+                >
+                  <a href="/products/pulse-oximeter/chic-finger-chamber.mp4">Watch the finger chamber animation</a>
+                </video>
+              ) : (
+                <Image
+                  src="/products/pulse-oximeter/male-silicone-finger-chamber.webp"
+                  width={1536}
+                  height={1024}
+                  sizes="(min-width: 1280px) 576px, (min-width: 768px) 46vw, 92vw"
+                  alt={`Illustration of the ${model} pulse oximeter showing two hollow silicone cushions around the finger inside the clip`}
+                  className="h-auto w-full rounded-2xl"
+                />
+              )}
+              <figcaption className="mt-2 text-sm leading-5 text-muted">
+                {chamberDesign === "chic"
+                  ? "This 3D animation shows the cushions in teal through a transparent housing. Movement and flex are illustrative."
+                  : "The housing is shown partially transparent to reveal the silicone cushions inside."}
+              </figcaption>
+            </figure>
+            <div className="space-y-3 leading-7 text-copy lg:text-lg lg:leading-8">
+              <p>Two hollow silicone cushions cradle the finger from above and below. As the clip closes, the cushions flex to fit the shape of the finger.</p>
+              <p>This helps spread the weight of the oximeter over a wider area, easing pressure on the finger.</p>
+            </div>
+          </div>
+        </section>
+      )}
       <SpecificationSection titleId="specification-title" title="Product Specifications">
         <ProductSpecifications
           id="technical-specifications"

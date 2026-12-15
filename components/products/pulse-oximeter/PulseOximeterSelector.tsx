@@ -7,6 +7,7 @@ import { SpecificationDisclosure, SpecificationTable } from "@/components/produc
 import { useMemo, useState } from "react";
 
 import {
+  fingertipAppearanceOptions,
   pulseOximeterModels,
   getPulseOximeterDetailHref,
   getPulseOximeterInquiryHref,
@@ -17,6 +18,7 @@ import {
   getPulseOximeterSelectorRecommendations,
   type PulseOximeterSelectorInput,
 } from "@/data/pulseOximeterSelectorRules";
+import { AppearanceHighlights } from "./AppearanceHighlights";
 import { PulseOximeterComparison } from "./PulseOximeterComparison";
 
 type SelectorFilters = {
@@ -26,16 +28,6 @@ type SelectorFilters = {
   sound: "" | "No" | "Yes";
   targetUser: "Adult" | "Child";
 };
-
-const appearanceOptions = [
-  { label: "Prime", value: "YM01 Prime", model: "YM101" },
-  { label: "Neo", value: "YM01 Neo", model: "YM111" },
-  { label: "Lite", value: "YM01C Lite", model: "YM202" },
-  { label: "Pro", value: "YM02 Pro", model: "YM112" },
-  { label: "Chic", value: "YM03 Chic", model: "YM403" },
-  { label: "Male", value: "YM04 Male", model: "YM503" },
-  { label: "Child design", value: "YM06 Child", model: "YM601" },
-] as const;
 
 const optionPaths = {
   adult: "M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM4 21v-2a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v2",
@@ -227,7 +219,7 @@ export function PulseOximeterSelector() {
               <legend className="sr-only">Appearance</legend>
               <p className="mb-2 text-sm font-semibold text-slate-950">Appearance</p>
               <div className="grid grid-cols-3 gap-2 sm:grid-cols-4 xl:grid-cols-7">
-                {appearanceOptions.map(({ label, value, model }) => (
+                {fingertipAppearanceOptions.map(({ label, value, model }) => (
                   <button
                     key={value}
                     type="button"
@@ -244,6 +236,8 @@ export function PulseOximeterSelector() {
                 ))}
               </div>
             </fieldset>
+
+            <AppearanceHighlights series={filters.appearanceSeries} live />
 
             <div className="flex flex-wrap gap-x-8 gap-y-4 border-t border-slate-100 pt-3">
               <fieldset className="min-w-0">
