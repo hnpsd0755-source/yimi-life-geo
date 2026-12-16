@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { brandingNote, ym202CaseHref, Ym202Comparison, Ym202Kit, Ym202Orders } from "@/app/case-studies/Ym202Case";
 import { CapabilityCard } from "@/components/cards/CapabilityCard";
 import { CompactLinkCard } from "@/components/cards/CompactLinkCard";
 import { bloodPressureMonitorModels } from "@/data/bloodPressureMonitorModels";
@@ -289,6 +290,34 @@ const jsonLd = {
   ],
 };
 
+function Ym202CaseStudy() {
+  return (
+    <article id="ym202-case-study" aria-labelledby="ym202-case-title" className="mt-5 scroll-mt-32 overflow-hidden rounded-2xl border border-line bg-white">
+      <div className="p-4 sm:p-6 lg:p-8">
+        <p className="text-xs font-semibold tracking-widest text-brand-700 uppercase">OEM Case Study</p>
+        <h4 id="ym202-case-title" className="mt-2 text-2xl font-semibold tracking-tight text-balance text-ink sm:text-3xl">
+          Private-Label YM202 Fingertip Pulse Oximeter
+        </h4>
+        <p className="mt-2 text-sm leading-6 text-pretty text-copy sm:text-base">
+          See how a South American brand approved a new logo color, Spanish manual and retail packaging for the YM202.
+        </p>
+        <div className="mt-5 grid gap-5 md:grid-cols-[3fr_2fr]">
+          <Ym202Comparison />
+          <Ym202Kit />
+        </div>
+        <p className="mt-3 text-xs leading-5 text-copy">{brandingNote}</p>
+      </div>
+      <div className="flex flex-col items-center gap-5 border-t border-brand-100 bg-brand-50 px-3 py-5 sm:px-6 lg:flex-row lg:gap-8 lg:px-8">
+        <Ym202Orders />
+        <Link href={ym202CaseHref} className="button-primary shrink-0 gap-2">
+          View the Full OEM Case Study
+          <ArrowIcon className="size-4 shrink-0" />
+        </Link>
+      </div>
+    </article>
+  );
+}
+
 export default function OemOdmPage() {
   return (
     <main className="bg-white text-ink">
@@ -409,6 +438,7 @@ export default function OemOdmPage() {
                         </aside>
                       </div>
                     </OemDisclosure>
+                    <Ym202CaseStudy />
                   </div>
                 ) : (
                   <div className="mt-3">
