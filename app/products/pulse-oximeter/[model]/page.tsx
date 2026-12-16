@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
@@ -109,36 +108,23 @@ export default async function PulseOximeterModelPage({ params }: ModelPageProps)
               </h2>
             </div>
             <figure className="md:col-start-2 md:row-span-2 md:row-start-1 md:self-center">
-              {chamberDesign === "chic" ? (
-                <video
-                  aria-label={`How the ${model} silicone cushions fit around a finger`}
-                  className="aspect-[3/2] w-full rounded-2xl bg-canvas"
-                  width={1080}
-                  height={720}
-                  controls
-                  playsInline
-                  muted
-                  loop
-                  preload="none"
-                  poster="/products/pulse-oximeter/chic-finger-chamber-poster.webp"
-                  src="/products/pulse-oximeter/chic-finger-chamber.mp4"
-                >
-                  <a href="/products/pulse-oximeter/chic-finger-chamber.mp4">Watch the finger chamber animation</a>
-                </video>
-              ) : (
-                <Image
-                  src="/products/pulse-oximeter/male-silicone-finger-chamber.webp"
-                  width={1536}
-                  height={1024}
-                  sizes="(min-width: 1280px) 576px, (min-width: 768px) 46vw, 92vw"
-                  alt={`Illustration of the ${model} pulse oximeter showing two hollow silicone cushions around the finger inside the clip`}
-                  className="h-auto w-full rounded-2xl"
-                />
-              )}
+              <video
+                aria-label={`How the ${model} silicone cushions fit around a finger`}
+                className="aspect-[3/2] w-full rounded-2xl bg-canvas"
+                width={600}
+                height={400}
+                controls
+                playsInline
+                muted
+                loop
+                preload="none"
+                poster={`/products/pulse-oximeter/${chamberDesign}-finger-chamber-poster.webp`}
+                src={`/products/pulse-oximeter/${chamberDesign}-finger-chamber.mp4`}
+              >
+                <a href={`/products/pulse-oximeter/${chamberDesign}-finger-chamber.mp4`}>Watch the finger chamber animation</a>
+              </video>
               <figcaption className="mt-2 text-sm leading-5 text-muted">
-                {chamberDesign === "chic"
-                  ? "This 3D animation shows the cushions in teal through a transparent housing. Movement and flex are illustrative."
-                  : "The housing is shown partially transparent to reveal the silicone cushions inside."}
+                This 3D animation shows the cushions in {chamberDesign === "chic" ? "teal" : "blue"} through a transparent housing. Movement and flex are illustrative.
               </figcaption>
             </figure>
             <div className="space-y-3 leading-7 text-copy lg:text-lg lg:leading-8">
