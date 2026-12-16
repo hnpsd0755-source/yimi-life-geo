@@ -16,11 +16,13 @@ export function ProjectInquiryForm({
   selectedInterest,
   selectedCategory,
   initialRequest,
+  studioDesignId,
   isPrivateLabelQuote = false,
 }: {
   selectedInterest?: string;
   selectedCategory?: string;
   initialRequest?: string;
+  studioDesignId?: string;
   isPrivateLabelQuote?: boolean;
 }) {
   const [status, setStatus] = useState<SubmissionStatus>({ kind: "idle" });
@@ -29,6 +31,27 @@ export function ProjectInquiryForm({
   const submitting = useRef(false);
   const draft = useRef<{ payload: string; id: string } | null>(null);
   const feedback = useRef<HTMLParagraphElement>(null);
+  const notes = useRef<HTMLTextAreaElement>(null);
+  const [designReceived, setDesignReceived] = useState(false);
+
+  useEffect(() => {
+    if (!studioDesignId || !window.opener) return;
+    const studioOrigin = window.location.origin;
+    const studio = window.opener;
+    function receiveDesign(event: MessageEvent) {
+      if (event.origin !== studioOrigin || event.source !== studio ||
+          event.data?.type !== "studio-quote" || event.data.id !== studioDesignId) return;
+      const text = event.data.notes;
+      if (typeof text !== "string" || !text.trim() || text.length > inquiryFields.request.maxLength) return;
+      window.removeEventListener("message", receiveDesign);
+      if (!notes.current || notes.current.value || submitting.current) return;
+      notes.current.value = text;
+      setDesignReceived(true);
+    }
+    window.addEventListener("message", receiveDesign);
+    studio.postMessage({ type: "studio-quote-ready", id: studioDesignId }, studioOrigin);
+    return () => window.removeEventListener("message", receiveDesign);
+  }, [studioDesignId]);
 
   useEffect(() => {
     feedback.current?.focus();
@@ -124,8 +147,14 @@ export function ProjectInquiryForm({
         </div>
 
         <label className={`${labelClass} mt-4`}>
-          {isPrivateLabelQuote ? "Project Notes (optional)" : "What Do You Need From Us? *"}
-          <textarea name="request" required={isInquiryFieldRequired("request", isPrivateLabelQuote)} rows={3} maxLength={inquiryFields.request.maxLength} defaultValue={initialRequest} placeholder={isPrivateLabelQuote ? "e.g. Bluetooth option, branded packaging or market documents." : "Quote, samples, specifications or another request."} className={fieldClass} />
+          {studioDesignId ? "Design Details & Project Notes" : isPrivateLabelQuote ? "Project Notes (optional)" : "What Do You Need From Us? *"}
+          {studioDesignId && status.kind !== "success" && (
+            <span role="status" className="text-xs font-normal text-copy">
+              {designReceived ? "Your 3D design details are included below. You can edit them before submitting."
+                : "If your design is missing, use Copy configuration in the studio and paste it here."}
+            </span>
+          )}
+          <textarea ref={notes} name="request" required={isInquiryFieldRequired("request", isPrivateLabelQuote)} rows={studioDesignId ? 9 : 3} maxLength={inquiryFields.request.maxLength} defaultValue={initialRequest} placeholder={isPrivateLabelQuote ? "e.g. Bluetooth option, branded packaging or market documents." : "Quote, samples, specifications or another request."} className={fieldClass} />
         </label>
 
         <details className="group mt-4 border-y border-line">

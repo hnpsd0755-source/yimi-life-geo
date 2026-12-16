@@ -36,7 +36,7 @@ const jsonLd = {
 };
 
 export default async function ContactPage({ searchParams }: PageProps<"/contact">) {
-  const { product, interest, request } = await searchParams;
+  const { product, interest, request, design } = await searchParams;
   const isLegacyWearable = product === "wearable-monitoring" || product === "yw01-wearable-pulse-oximeter";
   const inquiryKey = isLegacyWearable && interest === wearableTemperaturePatchInterest
     ? "wearable-temperature-patch"
@@ -56,6 +56,10 @@ export default async function ContactPage({ searchParams }: PageProps<"/contact"
   );
   const isSampleRequest = request === "sample" && selectedCategory === pulseOximeterCategory;
   const isPrivateLabelQuote = request === "quote" && selectedCategory === pulseOximeterCategory && !isHandheldInterest;
+  const studioDesignId = isPrivateLabelQuote &&
+    (selectedInterest === "YM403" || selectedInterest === "YM503") &&
+    typeof design === "string" && /^[a-f0-9-]{36}$/.test(design)
+    ? design : undefined;
   const isModuleDocumentRequest = request === "module-documents" && inquiryKey === "monitoring-modules" && selectedInterest !== undefined;
   const isOdmRequest = request === "odm" && odmProductFamilies.some(({ product }) => product === inquiryKey);
   const title = isPrivateLabelQuote
@@ -104,7 +108,8 @@ export default async function ContactPage({ searchParams }: PageProps<"/contact"
             </a>
           </div>
           <ProjectInquiryForm
-            key={JSON.stringify([selectedCategory, selectedInterest, initialRequest, isPrivateLabelQuote])}
+            key={JSON.stringify([selectedCategory, selectedInterest, initialRequest, isPrivateLabelQuote, studioDesignId])}
+            studioDesignId={studioDesignId}
             selectedInterest={selectedInterest}
             selectedCategory={selectedCategory}
             initialRequest={initialRequest}

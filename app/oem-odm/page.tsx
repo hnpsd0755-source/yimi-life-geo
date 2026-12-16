@@ -372,6 +372,16 @@ export default function OemOdmPage() {
                 </ul>
                 {group.id === "existing-model-oem" ? (
                   <div className="mt-3 space-y-2">
+                    <a
+                      href="/3d-studio/preview.html"
+                      className="group flex min-h-14 items-center justify-between gap-4 rounded-xl border border-brand-200 bg-brand-50 px-5 py-4 text-brand-900 hover:border-brand-500"
+                    >
+                      <span>
+                        <span className="block font-semibold">Customize a Pulse Oximeter in 3D</span>
+                        <span className="mt-1 block text-sm leading-6 text-copy">Try colors and preview your logo on Chic YM403 or Male YM503.</span>
+                      </span>
+                      <ArrowIcon />
+                    </a>
                     <OemDisclosure id="product-platforms" title="Find an OEM Model">
                       <OemModelPicker families={oemModelFamilies} />
                     </OemDisclosure>
