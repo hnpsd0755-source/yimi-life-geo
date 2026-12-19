@@ -1,3 +1,4 @@
+import { breadcrumbs } from "@/data/breadcrumbs";
 import { customTiming, fingertipMinimums, fingertipMOQ, productionTime, sampleTime, shippingNote, smallOrderNote, standardTiming } from "@/data/fingertipOrdering";
 import { siteUrl } from "@/data/siteUrl";
 import type { Metadata } from "next";
@@ -18,19 +19,19 @@ import { OemModelPicker } from "./OemModelPicker";
 import { ProjectWorkflow, projectWorkflowSchemaSteps, projectWorkflowTitle } from "./ProjectWorkflow";
 import { ProjectWorkflowLink } from "./ProjectWorkflowLink";
 
+const pageTitle = "Medical Device OEM & ODM Services | YimiLife";
+const pageDescription =
+  "Customize a pulse oximeter in 3D with your logo and colors. Explore ODM design services and see how one brand ordered 38,000 YM202 units.";
+
 export const metadata: Metadata = {
-  title:
-    "Medical Device OEM Manufacturer | YimiLife OEM/ODM",
-  description:
-    "YimiLife supports medical device OEM/ODM manufacturing for pulse oximeters, blood pressure monitors and selected wearable monitoring projects, including private-label customization, production verification and project support.",
+  title: pageTitle,
+  description: pageDescription,
   alternates: {
     canonical: siteUrl("/oem-odm"),
   },
   openGraph: {
-    title:
-      "Medical Device OEM Manufacturer | YimiLife OEM/ODM",
-    description:
-      "Medical device OEM/ODM manufacturing support for pulse oximeters, blood pressure monitors and selected wearable monitoring projects, including private-label customization and production verification.",
+    title: pageTitle,
+    description: pageDescription,
     url: siteUrl("/oem-odm"),
     siteName: "YimiLife",
     type: "website",
@@ -120,7 +121,7 @@ const customizationGroups = [
     description: "Feasibility and scope vary by project.",
     options: [
       {
-        id: "bluetooth-sdk",
+        id: "software-connectivity",
         title: "Software & Connectivity",
         image: "odm-wearable-connectivity.webp",
         imageAlt: "Wrist pulse oximeter and external finger sensor shown beside a mobile app interface illustration",
@@ -276,16 +277,49 @@ const jsonLd = {
   "@context": "https://schema.org",
   "@graph": [
     {
+      "@type": "WebPage",
+      "@id": siteUrl("/oem-odm#webpage"),
+      url: siteUrl("/oem-odm"),
+      name: "Private Labeling & Custom Medical Device Design",
+      description: pageDescription,
+      isPartOf: { "@id": siteUrl("/#website") },
+      publisher: { "@id": siteUrl("/#organization") },
+      breadcrumb: breadcrumbs([{ name: "OEM/ODM", href: "/oem-odm" }]),
+      mainEntity: { "@id": siteUrl("/oem-odm#service") },
+      hasPart: [
+        { "@id": siteUrl("/oem-odm#faq") },
+        { "@id": siteUrl(`/oem-odm#${projectWorkflowId}`) },
+      ],
+    },
+    {
       "@type": "Service",
       "@id": siteUrl("/oem-odm#service"),
-      name: "Medical Device OEM Manufacturer Services",
-      provider: {
-        "@id": siteUrl("/#organization"),
-      },
-      serviceType: "Medical Device OEM/ODM Manufacturing",
-      areaServed: "Global",
-      description:
-        "Medical device OEM/ODM manufacturing support for pulse oximeter, blood pressure monitor and selected wearable monitoring projects, including private-label customization, production verification and structured project support.",
+      url: siteUrl("/oem-odm"),
+      name: "Medical Device OEM and ODM Manufacturing Services",
+      provider: { "@id": siteUrl("/#organization") },
+      serviceType: ["Private-label manufacturing", "Custom medical device design"],
+      description: "Customize an existing medical device with your brand, colors and packaging, or work with our engineering team on a new design.",
+      isRelatedTo: [
+        {
+          "@type": "Service",
+          "@id": siteUrl("/oem-odm#existing-model-oem"),
+          url: siteUrl("/oem-odm#existing-model-oem"),
+          name: "OEM Customization",
+          provider: { "@id": siteUrl("/#organization") },
+          category: oemModelFamilies.map(({ label }) => label),
+          description: "Private labeling, housing colors, packaging and feature options vary by model.",
+          subjectOf: { "@id": siteUrl(ym202CaseHref + "#article") },
+        },
+        {
+          "@type": "Service",
+          "@id": siteUrl("/oem-odm#engineering-projects"),
+          url: siteUrl("/oem-odm#engineering-projects"),
+          name: "ODM Customization",
+          provider: { "@id": siteUrl("/#organization") },
+          category: odmProductFamilies.map(({ label }) => label),
+          description: "Device design, user interfaces and Bluetooth connectivity depend on project requirements. SpO₂ module projects can include custom hardware, software and communication protocols.",
+        },
+      ],
     },
     {
       "@type": "FAQPage",
@@ -413,7 +447,7 @@ export default function OemOdmPage() {
           <div>
             <div className="mb-4 h-1 w-12 rounded-full bg-brand-500" aria-hidden="true" />
             <h1 className="text-4xl leading-[1.05] font-semibold tracking-[-0.045em] text-balance sm:text-5xl lg:text-[3.25rem] xl:text-[3.5rem]">
-              Medical Device OEM/ODM Manufacturing
+              Private Labeling &amp; Custom Medical Device Design
             </h1>
             <p className="mt-4 max-w-lg text-base leading-7 text-copy lg:text-lg lg:leading-8">
               Customize an existing medical device with your brand, colors and packaging, or work with our engineering team on a new design.
@@ -494,6 +528,17 @@ export default function OemOdmPage() {
                   </div>
                 ) : (
                   <div className="mt-3">
+                    <div id="bluetooth-sdk" className="mb-3 scroll-mt-28 rounded-xl border border-line bg-white px-4 py-4 sm:px-5">
+                      <h4 className="text-base font-semibold text-ink">Bluetooth Integration with Your App</h4>
+                      <p className="mt-1 max-w-4xl text-sm leading-6 text-copy">
+                        Our Bluetooth-enabled fingertip pulse oximeters and upper-arm blood pressure monitors can connect to your own app.
+                        For wearable devices, we review integration requirements by model.
+                      </p>
+                      <p className="mt-2 max-w-4xl text-sm leading-6 text-copy">
+                        To request a sample for testing, tell us which model you’re considering and which readings your app needs.
+                        Our engineers can help you assess compatibility.
+                      </p>
+                    </div>
                     <OemDisclosure id="odm-product-platforms" title="Explore ODM Product Platforms">
                       <ul role="list" className="grid gap-2 px-4 pt-2 pb-4 sm:grid-cols-2 sm:px-5">
                         {odmProductFamilies.map(({ product, label, scope }) => (

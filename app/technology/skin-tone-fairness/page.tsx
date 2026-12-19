@@ -6,7 +6,7 @@ import { TechnologyTopic, type TopicContent } from "../TechnologyTopic";
 const topic: TopicContent = {
   path: "/technology/skin-tone-fairness",
   title: "SpO₂ Performance Across Diverse Skin Pigmentation",
-  description: "What to ask about SpO₂ performance across diverse skin pigmentation when selecting a pulse oximeter for your market.",
+  description: "Learn what to ask about pulse oximeter evaluations across different skin tones and whether the available evidence covers your intended users.",
   intro: "Skin pigmentation can affect the light that reaches the sensor. This matters when choosing a pulse oximeter for people with different skin tones.",
   diagram: <OpticalPaths />,
   caption: "Illustration of light paths through skin with different levels of pigmentation.",
@@ -25,7 +25,7 @@ const topic: TopicContent = {
   },
 };
 
-const title = `${topic.title} | YimiLife PulseMatrix™`;
+const title = `${topic.title} | YimiLife`;
 const url = siteUrl(topic.path);
 
 export const metadata: Metadata = {

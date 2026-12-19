@@ -1,3 +1,4 @@
+import { getPulseOximeterDetailHref, pulseOximeterModels } from "@/data/pulseOximeterModels";
 import type { Metadata } from "next";
 import { ProductTrail } from "@/components/products/ProductTemplates";
 import { ProductCategoryPage } from "@/components/products/ProductCategoryPage";
@@ -21,6 +22,11 @@ export const metadata: Metadata = {
 export default function PediatricPulseOximeterPage() {
   return (
     <ProductCategoryPage
+      catalog={{
+        section: "pediatric",
+        items: pulseOximeterModels.filter(({ targetUser }) => targetUser === "Child")
+          .map(({ model }) => ({ name: model, href: getPulseOximeterDetailHref(model) })),
+      }}
       title="Pediatric Fingertip Pulse Oximeters"
       description="Compare two finger clips for children. Both have a 0.96-inch TFT display and an optional buzzer."
       modelsId="pediatric-models"

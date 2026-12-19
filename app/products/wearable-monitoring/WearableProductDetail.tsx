@@ -1,3 +1,4 @@
+import { ProductSchema } from "@/components/products/CatalogSchema";
 import { getProductInquiryHref } from "@/data/productInquiries";
 import type { ComponentProps, ReactNode } from "react";
 import Image from "next/image";
@@ -39,6 +40,10 @@ export function WearableProductDetail({
 
   return (
     <main className="bg-white text-ink">
+      <ProductSchema
+        section="wearable" href={category.href + "/" + model.toLowerCase()} model={model}
+        name={title} description={description} image={photo?.src}
+      />
       {photo ? (
         <>
           <ProductDetailIntro

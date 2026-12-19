@@ -21,6 +21,10 @@ export const metadata: Metadata = {
 export default function HandheldPulseOximeterPage() {
   return (
     <ProductCategoryPage
+      catalog={{
+        section: "handheld",
+        items: handheldPulseOximeterModels.map(({ model }) => ({ name: model, href: handheldDetailHref(model) })),
+      }}
       title="Handheld Pulse Oximeters"
       description="Compare two handheld displays for SpO₂ and pulse rate measurement with an external finger sensor."
       breadcrumbs={<ProductTrail category={{ title: "Pulse Oximeters", href: "/products/pulse-oximeter" }} current="Handheld" />}

@@ -1,3 +1,4 @@
+import { breadcrumbs } from "@/data/breadcrumbs";
 import { fingertipMOQ, productionStart, productionTime, sampleStart, sampleTime, shippingNote, smallOrderNote } from "@/data/fingertipOrdering";
 import { siteUrl } from "@/data/siteUrl";
 import type { Metadata } from "next";
@@ -10,7 +11,7 @@ import { getProductInquiryHref, wearablePulseOximeterModels } from "@/data/produ
 import { thermometerModels } from "@/data/thermometerModels";
 import { nebulizerModels } from "@/data/nebulizerModels";
 import { spo2Modules } from "@/data/spo2Modules";
-import { fdaK240092ModelNames } from "@/data/regulatoryRecords";
+import { fdaK240092ModelNames, regulatoryDirectory, regulatoryMilestones } from "@/data/regulatoryRecords";
 import { companyProfile } from "@/data/companyProfile";
 import { getPulseOximeterDetailHref, pulseOximeterModels } from "@/data/pulseOximeterModels";
 import type { ReactNode } from "react";
@@ -18,9 +19,9 @@ import { QualitySystemDocuments, RegulatoryDocuments } from "./RegulatoryDocumen
 
 const { address, addressChinese } = companyProfile;
 
-const pageTitle = "ISO 13485, FDA 510(k) & EU MDR Documents | YimiLife";
+const pageTitle = "Medical Device Manufacturing & Quality Control | YimiLife";
 const pageDescription =
-  "Review YimiLife manufacturing operations, the ISO 13485 quality system, the FDA 510(k) decision letter, and EU MDR and NMPA documents by product and market.";
+  "Explore assembly, testing and calibration at YimiLife. Review ISO 13485 records and find FDA 510(k), EU MDR and NMPA documents by model and market.";
 
 export const metadata: Metadata = {
   title: pageTitle,
@@ -34,6 +35,55 @@ export const metadata: Metadata = {
     url: siteUrl("/manufacturing-quality"),
     siteName: "YimiLife",
     type: "website",
+  },
+};
+
+const qualityUrl = siteUrl("/manufacturing-quality");
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "@id": qualityUrl + "#webpage",
+  url: qualityUrl,
+  name: "Manufacturing & Quality",
+  description: pageDescription,
+  isPartOf: { "@id": siteUrl("/#website") },
+  publisher: { "@id": siteUrl("/#organization") },
+  about: { "@id": siteUrl("/#organization") },
+  breadcrumb: breadcrumbs([{ name: "Manufacturing & Quality", href: qualityUrl }]),
+  hasPart: [
+    ["manufacturing-operations", "Manufacturing in Shenzhen"],
+    ["production-calibration", "Production Testing & Calibration"],
+    ["documents-by-model", "Find Documents by Model"],
+    ["outgoing-inspection", "Can I review the outgoing inspection plan?"],
+  ].map(([anchor, name]) => ({
+    "@type": "WebPageElement",
+    "@id": qualityUrl + "#" + anchor,
+    url: qualityUrl + "#" + anchor,
+    name,
+  })),
+  mainEntity: {
+    "@type": "ItemList",
+    "@id": qualityUrl + "#credential-documents",
+    name: "Quality and regulatory documents",
+    numberOfItems: regulatoryMilestones.length,
+    itemListElement: regulatoryMilestones.map(({ title, scope, number, anchor, fileName }, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      item: {
+        "@type": "DigitalDocument",
+        "@id": qualityUrl + "#" + anchor,
+        url: qualityUrl + "#" + anchor,
+        name: title,
+        description: scope,
+        identifier: number,
+        encoding: {
+          "@type": "MediaObject",
+          contentUrl: siteUrl(`${regulatoryDirectory}/${fileName}.pdf`),
+          encodingFormat: "application/pdf",
+        },
+        about: { "@id": siteUrl("/#organization") },
+      },
+    })),
   },
 };
 
@@ -222,6 +272,7 @@ function ProductionTesting() {
 export default function ManufacturingQualityPage() {
   return (
     <main className="min-h-screen bg-[#f7fafb] text-slate-900">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
       <section className="border-b border-slate-200 bg-slate-950">
         <div className="site-container py-9 text-white sm:py-20 lg:py-24">
           <div className="max-w-4xl">

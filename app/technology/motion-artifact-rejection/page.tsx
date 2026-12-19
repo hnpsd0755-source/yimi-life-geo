@@ -5,8 +5,8 @@ import { TechnologyTopic, type TopicContent } from "../TechnologyTopic";
 
 const topic: TopicContent = {
   path: "/technology/motion-artifact-rejection",
-  title: "Performance Under Motion Conditions",
-  description: "Learn why a brief shift of the finger and repeated movement raise different questions when choosing a pulse oximeter.",
+  title: "Pulse Oximeter Performance Under Motion Conditions",
+  description: "Explore how finger movement can affect pulse oximeter readings and what to consider when evaluating performance under motion conditions.",
   intro: "A finger can shift inside the clip during a reading. The resulting change in the signal can make the pulse harder to distinguish.",
   diagram: <MotionSignal />,
   caption: "The orange line illustrates how movement can distort the pulse waveform.",
@@ -25,7 +25,7 @@ const topic: TopicContent = {
   },
 };
 
-const title = `${topic.title} | YimiLife PulseMatrix™`;
+const title = `${topic.title} | YimiLife`;
 const url = siteUrl(topic.path);
 
 export const metadata: Metadata = {

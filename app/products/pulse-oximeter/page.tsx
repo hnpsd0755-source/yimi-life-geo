@@ -1,3 +1,4 @@
+import { CollectionSchema } from "@/components/products/CatalogSchema";
 import Image from "next/image";
 import Link from "next/link";
 import { CapabilityCard } from "@/components/cards/CapabilityCard";
@@ -45,6 +46,10 @@ const questions = [
 export default function PulseOximeterProductPage() {
   return (
     <main className="bg-white text-ink">
+      <CollectionSchema
+        section="pulse" name="Pulse Oximeters" description="Explore fingertip, handheld and wearable pulse oximeters for your brand."
+        items={families.map(({ type, href }) => ({ name: type + " Pulse Oximeters", href }))}
+      />
       <LegacyFingertipLinks />
       <section className="site-container pt-2 pb-8 sm:pt-4 sm:pb-12" aria-labelledby="pulse-oximeter-title">
         <ProductTrail current="Pulse Oximeters" />

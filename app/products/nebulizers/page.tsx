@@ -3,15 +3,15 @@ import Link from "next/link";
 import { ProductCategoryPage } from "@/components/products/ProductCategoryPage";
 import { SpecificationTable } from "@/components/products/ProductSpecifications";
 import { ProductTrail } from "@/components/products/ProductTemplates";
-import { nebulizerDesigns, nebulizerModels, nebulizerPowerOptions } from "@/data/nebulizerModels";
+import { getNebulizerDetailHref, nebulizerDesigns, nebulizerModels, nebulizerPowerOptions } from "@/data/nebulizerModels";
 import { getProductInquiryHref } from "@/data/productInquiries";
 import { siteUrl } from "@/data/siteUrl";
 import { NebulizerProductCards } from "./NebulizerProductCards";
 import { NebulizerSpecifications } from "./NebulizerSpecifications";
 
 const canonical = siteUrl("/products/nebulizers");
-const title = "YN10 Series Compressor Nebulizers | YimiLife";
-const description = "Explore YimiLife YN10 compressor nebulizers, product photos, power options and shared aerosol specifications.";
+const title = "Compressor Nebulizer Manufacturer | YimiLife OEM";
+const description = "Explore YimiLife YN10 series compressor nebulizers with two housing designs, 120 V and 220 V power options, customizable accessories and private labeling.";
 
 export const metadata: Metadata = {
   title,
@@ -86,6 +86,10 @@ const purchasingFaq = [
 export default function NebulizersPage() {
   return (
     <ProductCategoryPage
+      catalog={{
+        section: "nebulizer",
+        items: nebulizerDesigns.map(({ slug, label }) => ({ name: "YN10 " + label, href: getNebulizerDetailHref(slug) })),
+      }}
       title="YN10 Series Compressor Nebulizers"
       description="Two housing designs, each available in two power configurations."
       breadcrumbs={<ProductTrail current="Nebulizers" />}

@@ -1,3 +1,4 @@
+import { ProductSchema } from "@/components/products/CatalogSchema";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -22,10 +23,16 @@ function getModel(slug: string) {
   return selected;
 }
 
+const modelSummaries: Partial<Record<string, string>> = {
+  YP7101: "The YP7101 upper-arm blood pressure monitor features a black front panel with light digits. Choose from two cuff sizes and optional Bluetooth connectivity.",
+  YP7201: "The YP7201 upper-arm blood pressure monitor combines a white front panel with a gray display. Available with 22–32 cm or 22–36 cm cuffs for private-label orders.",
+  YP7202: "The YP7202 upper-arm blood pressure monitor features a white front panel with dark digits, optional Bluetooth connectivity and private-label customization.",
+};
+
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { model, detail, image } = getModel((await params).model);
   const title = `${model} Upper-Arm Blood Pressure Monitor | YimiLife`;
-  const description = `See the ${model} upper-arm blood pressure monitor from three angles. ${detail}. View shared specifications or request a private-label quote.`;
+  const description = modelSummaries[model] ?? `The ${model} upper-arm blood pressure monitor. ${detail}.`;
   const url = getBloodPressureMonitorDetailHref(model);
   return {
     title,
@@ -55,6 +62,10 @@ export default async function BloodPressureMonitorDetailPage({ params }: Props) 
 
   return (
     <main className="bg-white text-ink">
+      <ProductSchema
+        section="pressure" href={getBloodPressureMonitorDetailHref(model)} model={model}
+        name={productName} description={detail + "."} image={image}
+      />
       <ProductDetailIntro
         model={model}
         category={{ title: "Blood Pressure Monitors", href: "/products/blood-pressure-monitor" }}

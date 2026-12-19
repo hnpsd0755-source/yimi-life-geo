@@ -1,3 +1,5 @@
+import { breadcrumbs } from "@/data/breadcrumbs";
+import { publisherIdentity } from "@/data/organizationSchema";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -37,26 +39,27 @@ export default async function BuyingGuidePage({ params }: Props) {
   const guide = getGuide((await params).slug);
   const url = siteUrl(getBuyingGuideHref(guide.slug));
   const { record, sections } = guide;
+  const publisher = { "@id": siteUrl("/#organization") };
   const jsonLd = {
     "@context": "https://schema.org",
     "@graph": [
+      publisherIdentity,
       {
-        "@type": "Article",
-        "@id": `${url}#article`,
+        "@type": "Article", "@id": url + "#article", url,
         headline: guide.title,
         description: guide.description,
         image: siteUrl(guide.image.src),
-        mainEntityOfPage: url,
-        author: { "@id": siteUrl("/#organization") },
-        publisher: { "@id": siteUrl("/#organization") },
+        articleSection: "Buying Guides",
+        citation: record ? [record.url, siteUrl(record.pdf)] : undefined,
+        mainEntityOfPage: { "@id": url + "#webpage" },
+        author: publisher, publisher,
       },
       {
-        "@type": "BreadcrumbList",
-        itemListElement: [
-          { "@type": "ListItem", position: 1, name: "Home", item: siteUrl("/") },
-          { "@type": "ListItem", position: 2, name: "Insights", item: siteUrl("/resources") },
-          { "@type": "ListItem", position: 3, name: guide.title, item: url },
-        ],
+        "@type": "WebPage", "@id": url + "#webpage", url,
+        name: guide.title, description: guide.description, publisher,
+        isPartOf: { "@id": siteUrl("/resources#webpage") },
+        mainEntity: { "@id": url + "#article" },
+        breadcrumb: breadcrumbs([{ name: "Insights", href: "/resources" }, { name: guide.title, href: url }]),
       },
     ],
   };

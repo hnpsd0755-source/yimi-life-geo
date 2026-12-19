@@ -1,3 +1,14 @@
+export const regulatoryFiles = {
+  iso: "iso13485-en",
+  fingertip: "cn-fingertip-registration",
+  handheld: "cn-handheld-registration",
+  bloodPressure: "cn-blood-pressure-registration",
+  euScope: "eu-mdr-qms",
+  fda: "fda-k240092-letter",
+} as const;
+
+export const regulatoryDirectory = "/manufacturing-quality/documents";
+
 export const regulatoryMilestones = [
   {
     date: "2024-06-01",
@@ -6,6 +17,7 @@ export const regulatoryMilestones = [
     scope: "Class II registration issued by the Guangdong Medical Products Administration.",
     number: "粤械注准20242070721",
     anchor: "china-documentation",
+    fileName: regulatoryFiles.fingertip,
   },
   {
     date: "2024-10-25",
@@ -14,6 +26,7 @@ export const regulatoryMilestones = [
     scope: "The substantial equivalence decision letter lists 24 pulse oximeter models.",
     number: "K240092",
     anchor: "fda-documentation",
+    fileName: regulatoryFiles.fda,
   },
   {
     date: "2025-04-08",
@@ -22,6 +35,7 @@ export const regulatoryMilestones = [
     scope: "The Class II registration certificate lists YH01 and YH02.",
     number: "粤械注准20252070501",
     anchor: "china-handheld-documentation",
+    fileName: regulatoryFiles.handheld,
   },
   {
     date: "2026-03-04",
@@ -30,6 +44,7 @@ export const regulatoryMilestones = [
     scope: "SGS United Kingdom Ltd certificate, Issue 2, for the design, manufacture and distribution of oximeters and upper-arm blood pressure monitors.",
     number: "CN25/00008755",
     anchor: "iso-13485",
+    fileName: regulatoryFiles.iso,
   },
   {
     date: "2026-04-02",
@@ -38,6 +53,7 @@ export const regulatoryMilestones = [
     scope: "SGS Fimko Oy certificate under Annex IX (I and III). Device scope is listed in the certificate attachment.",
     number: "FI26/1008021",
     anchor: "eu-mdr-documentation",
+    fileName: regulatoryFiles.euScope,
   },
   {
     date: "2026-07-24",
@@ -46,6 +62,7 @@ export const regulatoryMilestones = [
     scope: "The Class II registration certificate lists YP7101, YP7201 and YP7202.",
     number: "粤械注准20262070786",
     anchor: "china-blood-pressure-documentation",
+    fileName: regulatoryFiles.bloodPressure,
   },
 ];
 
@@ -79,13 +96,3 @@ export const fdaK240092ModelNames = new Set([
   "YM111", "YM112", "YM113", "YM114", "YM211", "YM212", "YM314", "YM601",
   "YM602", "YM401", "YM402", "YM403", "YM501", "YM502", "YM503", "YM504",
 ]);
-
-export const regulatoryFiles = {
-  fingertip: "cn-fingertip-registration",
-  handheld: "cn-handheld-registration",
-  bloodPressure: "cn-blood-pressure-registration",
-  euScope: "eu-mdr-qms",
-  fda: "fda-k240092-letter",
-} as const;
-
-export const regulatoryDirectory = "/manufacturing-quality/documents";

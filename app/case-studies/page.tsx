@@ -1,3 +1,4 @@
+import { breadcrumbs } from "@/data/breadcrumbs";
 import { siteUrl } from "@/data/siteUrl";
 import type { Metadata } from "next";
 import Image from "next/image";
@@ -8,21 +9,18 @@ import { expandedProjectWorkflowHref } from "@/data/oemWorkflowNavigation";
 import { brandingNote, ym202CaseHref, Ym202Comparison, Ym202Orders } from "./Ym202Case";
 
 const pageTitle = "OEM/ODM Case Studies";
+const title = "Pulse Oximeter OEM Case Studies | YimiLife";
 const pageDescription =
-  "Explore two pulse oximeter projects. One buyer ordered 38,000 private-label YM202 units. Another approved a revised spring for a blue model.";
+  "Explore real pulse oximeter OEM projects covering custom logos, housing colors, packaging, sample approval and repeat orders.";
 
 export const metadata: Metadata = {
-  title: `${pageTitle} | YimiLife`,
+  title,
   description: pageDescription,
   alternates: {
     canonical: siteUrl("/case-studies"),
   },
-  robots: {
-    index: false,
-    follow: true,
-  },
   openGraph: {
-    title: `${pageTitle} | YimiLife`,
+    title,
     description: pageDescription,
     url: siteUrl("/case-studies"),
     siteName: "YimiLife",
@@ -54,13 +52,18 @@ const relatedCapabilities = [
     href: "/products/blood-pressure-monitor",
   },
   {
-    title: "Bluetooth and SDK integration",
+    title: "Bluetooth integration with your app",
     href: "/oem-odm#bluetooth-sdk",
   },
   {
     title: "Manufacturing and quality system",
     href: "/manufacturing-quality#quality-system",
   },
+];
+
+const projects = [
+  { name: "Private-label YM202 pulse oximeter", href: ym202CaseHref },
+  { name: "Pulse oximeter with a blue housing and revised spring", href: "/case-studies#private-label-pulse-oximeter" },
 ];
 
 const jsonLd = {
@@ -70,11 +73,22 @@ const jsonLd = {
   url: siteUrl("/case-studies"),
   name: pageTitle,
   description: pageDescription,
-  publisher: {
-    "@type": "Organization",
-    name: "Shenzhen YimiLife Technology Co., Ltd.",
-    url: siteUrl("/"),
+  isPartOf: { "@id": siteUrl("/#website") },
+  breadcrumb: breadcrumbs([{ name: pageTitle, href: "/case-studies" }]),
+  about: { "@id": siteUrl("/oem-odm#existing-model-oem") },
+  mainEntity: {
+    "@type": "ItemList",
+    "@id": siteUrl("/case-studies#cases"),
+    name: pageTitle,
+    numberOfItems: projects.length,
+    itemListElement: projects.map(({ name, href }, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      name,
+      url: siteUrl(href),
+    })),
   },
+  publisher: { "@id": siteUrl("/#organization") },
 };
 
 export default function CaseStudiesPage() {
@@ -83,7 +97,7 @@ export default function CaseStudiesPage() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify(jsonLd),
+          __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
         }}
       />
 
@@ -100,7 +114,7 @@ export default function CaseStudiesPage() {
           <div className="group relative grid items-center gap-5 md:grid-cols-2 md:gap-8 lg:gap-12">
             <div>
               <h2 id="ym202-case-title" className="text-2xl font-semibold tracking-tight text-balance text-ink sm:text-3xl">
-                Private-label YM202 pulse oximeter
+                {projects[0].name}
               </h2>
               <p className="mt-3 text-sm leading-6 text-copy sm:text-base">
                 A South American brand chose a black front panel with a white logo. See how the buyer approved the logo, Spanish manual and retail packaging before production.
@@ -126,7 +140,7 @@ export default function CaseStudiesPage() {
             <div className="grid items-center gap-5 sm:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] sm:gap-8 lg:gap-12">
               <div>
                 <h2 id="private-label-project-title" className="text-2xl font-semibold tracking-tight text-slate-950 sm:text-3xl">
-                  Pulse oximeter with a blue housing and revised spring
+                  {projects[1].name}
                 </h2>
                 <dl className="mt-4 divide-y divide-line border-y border-line text-sm leading-5">
                   <div className="grid grid-cols-[6rem_minmax(0,1fr)] gap-2 py-3 sm:grid-cols-[7rem_minmax(0,1fr)]">

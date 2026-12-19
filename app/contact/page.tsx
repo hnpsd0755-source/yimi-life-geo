@@ -1,3 +1,4 @@
+import { breadcrumbs } from "@/data/breadcrumbs";
 import { companyProfile, companyTelephoneHref } from "@/data/companyProfile";
 import { siteUrl } from "@/data/siteUrl";
 import type { Metadata } from "next";
@@ -27,12 +28,20 @@ export const metadata: Metadata = {
   },
 };
 
-const jsonLd = {
+const contactSchema = {
   "@context": "https://schema.org",
   "@type": "ContactPage",
   "@id": siteUrl("/contact#webpage"),
   url: siteUrl("/contact"),
-  name: "Submit OEM/ODM Project Requirements",
+  description: metadata.description,
+  publisher: { "@id": siteUrl("/#organization") },
+  breadcrumb: breadcrumbs([{ name: "Contact", href: "/contact" }]),
+  mainEntity: {
+    "@type": "ContactPoint", contactType: "OEM/ODM inquiries",
+    name: companyProfile.contactName,
+    email: companyProfile.email,
+    telephone: companyProfile.telephone,
+  },
   isPartOf: { "@id": siteUrl("/#website") },
   about: { "@id": siteUrl("/#organization") },
 };
@@ -52,6 +61,18 @@ function getDocumentRequest(product: string | string[] | undefined, model: strin
 }
 
 const pulseOximeterInquiries = [
+  {
+    request: "wearable-project",
+    title: "Wearable Pulse Oximeter Project",
+    introduction: "Tell us how the device will be worn and which readings you need.",
+    message: "I’d like to discuss a wearable pulse oximeter project. Please help me choose a model and review the sensor and connectivity options.",
+  },
+  {
+    request: "pulsematrix",
+    title: "PulseMatrix™ Technical Inquiry",
+    introduction: "Share the model you’re evaluating and the conditions you want to test.",
+    message: "Please confirm which PulseMatrix™ features and verification records are available for the pulse oximeter I’m evaluating.",
+  },
   {
     request: "moq-lead-time",
     title: "Fingertip Pulse Oximeter MOQ & Lead Time",
@@ -167,7 +188,7 @@ export default async function ContactPage({ searchParams }: PageProps<"/contact"
     <main className="bg-canvas text-ink">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify({ ...contactSchema, name: title }).replace(/</g, "\\u003c") }}
       />
       <section id="project-inquiry" className="site-container scroll-mt-24 py-9 sm:py-12" aria-labelledby="inquiry-title">
         <div className="mx-auto max-w-[46rem]">

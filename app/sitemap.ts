@@ -116,6 +116,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       "/technology/low-perfusion-spo2",
       "/technology/motion-artifact-rejection",
       "/technology/skin-tone-fairness",
+      "/case-studies",
       "/case-studies/private-label-pulse-oximeter-ym202",
       "/resources",
     ].map((path) => ({ url: siteUrl(path) })),

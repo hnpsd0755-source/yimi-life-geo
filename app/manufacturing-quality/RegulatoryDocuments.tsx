@@ -24,7 +24,7 @@ type DocumentDetails = {
 
 const qualitySystemDocument: DocumentDetails = {
   id: "iso-13485",
-  fileName: "iso13485-en",
+  fileName: regulatoryFiles.iso,
   title: "ISO 13485:2016",
   number: "CN25/00008755",
   issuer: "SGS United Kingdom Ltd",

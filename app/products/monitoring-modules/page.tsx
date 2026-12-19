@@ -8,8 +8,8 @@ import { getProductInquiryHref } from "@/data/productInquiries";
 import { spo2Modules, spo2ModulesCategory } from "@/data/spo2Modules";
 
 const canonical = siteUrl("/products/monitoring-modules");
-const title = spo2ModulesCategory + " | YimiLife";
-const description = "Compare YimiLife XM series SpO₂ modules for OEM integration, including standard, Bluetooth, advanced and wearable options.";
+const title = "SpO₂ Modules for OEM Integration | YimiLife";
+const description = "Explore OEM SpO₂ modules for oxygen concentrators, ventilators, vital signs monitors and wearable devices. Compatible probes and engineering support are available.";
 
 export const metadata: Metadata = {
   title,
@@ -121,7 +121,11 @@ const purchasingFaq = [
 export default function MonitoringModulesPage() {
   return (
     <ProductCategoryPage
-      title={spo2ModulesCategory}
+      catalog={{
+        section: "modules",
+        items: spo2Modules.map(({ title, id }) => ({ name: title, href: canonical + "#" + id })),
+      }}
+      title="SpO₂ Modules for Medical Devices"
       description="Choose a module for integrating oxygen saturation and pulse rate data into your device."
       breadcrumbs={<ProductTrail current={spo2ModulesCategory} />}
       modelsId="spo2-module"

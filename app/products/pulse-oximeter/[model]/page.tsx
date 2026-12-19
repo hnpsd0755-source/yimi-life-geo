@@ -1,3 +1,4 @@
+import { ProductSchema } from "@/components/products/CatalogSchema";
 import { ModelRegulatoryLinks } from "@/components/products/ModelRegulatoryLinks";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -29,12 +30,85 @@ export function generateStaticParams() {
   return pulseOximeterModels.map(({ model }) => ({ model: model.toLowerCase() }));
 }
 
+const modelMetadata: Partial<Record<string, { title: string; description: string }>> = {
+  YM101: {
+    title: "YM101 Fingertip Pulse Oximeter – Red LED",
+    description: "The YM101 Prime fingertip pulse oximeter features a 1.5-inch red LED display, consistent quality and excellent value for private-label projects.",
+  },
+  YM103: {
+    title: "YM103 Fingertip Pulse Oximeter – White LED",
+    description: "The YM103 Prime fingertip pulse oximeter combines a 1.5-inch white LED display with dependable performance and a cost-effective design for healthcare brands.",
+  },
+  YM201: {
+    title: "YM201 Fingertip Pulse Oximeter – OLED or TFT",
+    description: "Choose a 0.96-inch OLED or TFT display for the YM201 Prime fingertip pulse oximeter. A dependable, competitively priced option for private-label orders.",
+  },
+  YM301: {
+    title: "YM301 Fingertip Pulse Oximeter – 1.3-inch OLED",
+    description: "The YM301 Prime fingertip pulse oximeter features a 1.3-inch OLED display for viewing SpO₂ and pulse rate readings, with consistent quality for OEM projects.",
+  },
+  YM111: {
+    title: "YM111 Fingertip Pulse Oximeter – 1.3-inch LED",
+    description: "The YM111 Neo fingertip pulse oximeter pairs a 1.3-inch LED display with a distinctive black front panel, offering dependable performance and value.",
+  },
+  YM211: {
+    title: "YM211 Fingertip Pulse Oximeter – Optional Bluetooth",
+    description: "The YM211 Neo fingertip pulse oximeter offers a 0.96-inch OLED or TFT display, a built-in buzzer and optional Bluetooth connectivity for OEM projects.",
+  },
+  YM104: {
+    title: "YM104 Lite Fingertip Pulse Oximeter – LED",
+    description: "The YM104 Lite fingertip pulse oximeter features a white front panel and a 1.3-inch LED display, offering consistent quality and excellent value for OEM buyers.",
+  },
+  YM112: {
+    title: "YM112 Pro Fingertip Pulse Oximeter – LED",
+    description: "The YM112 Pro fingertip pulse oximeter combines an LED display, clean lines and a finely textured housing for a solid feel and a professional appearance.",
+  },
+  YM212: {
+    title: "YM212 Pro Fingertip Pulse Oximeter – OLED or TFT",
+    description: "The YM212 Pro fingertip pulse oximeter features a finely textured housing, an OLED or TFT display, and optional Bluetooth connectivity and voice prompts.",
+  },
+  YM401: {
+    title: "YM401 Chic Fingertip Pulse Oximeter – OLED or TFT",
+    description: "The YM401 Chic fingertip pulse oximeter features elegant curves, soft silicone finger cushions and a light-shielding design, with a 0.96-inch OLED or TFT display.",
+  },
+  YM403: {
+    title: "YM403 Chic Fingertip Pulse Oximeter – 1.14-inch TFT",
+    description: "The YM403 Chic fingertip pulse oximeter pairs a 1.14-inch TFT display with soft silicone finger cushions. Preview your brand colors and logo in 3D.",
+  },
+  YM501: {
+    title: "YM501 Fingertip Pulse Oximeter – Angular Design",
+    description: "The YM501 fingertip pulse oximeter combines bold, angular styling with flexible silicone finger cushions and a light-shielding design for outdoor use.",
+  },
+  YM503: {
+    title: "YM503 Fingertip Pulse Oximeter – 1.14-inch TFT",
+    description: "Explore the YM503 fingertip pulse oximeter with a bold angular housing, a 1.14-inch TFT display and adaptive silicone cushions. Customize your branding in 3D.",
+  },
+  YM202: {
+    title: "YM202 Fingertip Pulse Oximeter for Private Label",
+    description: "Explore the YM202 fingertip pulse oximeter with a 0.96-inch OLED or TFT display. See a real private-label project with custom branding and packaging.",
+  },
+  YM601: {
+    title: "YM601 Pediatric Fingertip Pulse Oximeter",
+    description: "The YM601 pediatric fingertip pulse oximeter features a smaller clip, gentle finger pressure and a 0.96-inch TFT display. Available in panda and frog designs.",
+  },
+  YM603: {
+    title: "YM603 Pediatric Fingertip Pulse Oximeter",
+    description: "The YM603 pediatric fingertip pulse oximeter is designed for smaller fingers, with a 0.96-inch TFT display and elephant, bear or solid-color designs.",
+  },
+};
+
+function modelHeading(model: string, targetUser: string) {
+  return `${model} ${targetUser === "Child" ? "Pediatric " : ""}Fingertip Pulse Oximeter`;
+}
+
 export async function generateMetadata({ params }: ModelPageProps): Promise<Metadata> {
   const selected = getPulseOximeterModel((await params).model);
   if (!selected) notFound();
 
-  const title = `${selected.model} Fingertip Pulse Oximeter | YimiLife`;
-  const description = `See the ${selected.model} ${selected.appearanceSeries} design, ${selected.displaySize ?? selected.displayType} display configuration and sample inquiry options.`;
+  const heading = modelHeading(selected.model, selected.targetUser);
+  const copy = modelMetadata[selected.model];
+  const title = `${copy?.title ?? heading} | YimiLife`;
+  const description = copy?.description ?? `Explore the ${heading}, its display options and model configuration.`;
   const url = getPulseOximeterDetailHref(selected.model);
   const photo = getPulseOximeterModelPhotos(selected.model)[0];
 
@@ -86,7 +160,7 @@ export default async function PulseOximeterModelPage({ params }: ModelPageProps)
       title: "Fingertip", href: "/products/fingertip-pulse-oximeter",
       parent: { title: "Pulse Oximeters", href: "/products/pulse-oximeter" },
     },
-    title: model + " Fingertip Pulse Oximeter",
+    title: modelHeading(model, targetUser),
     description,
     highlights: <>
       <AppearanceHighlights series={appearanceSeries} />
@@ -111,6 +185,11 @@ export default async function PulseOximeterModelPage({ params }: ModelPageProps)
   );
   return (
     <main className="bg-white text-ink">
+      <ProductSchema
+        section="fingertip" href={getPulseOximeterDetailHref(model)} model={model}
+        name={intro.title} description={description} image={photos[0]?.src}
+        properties={{ Display: displaySize ?? displayType, "Intended user": targetUser }}
+      />
       {targetUser === "Child" ? (
         <Suspense fallback={standardIntro}>
           <PediatricDetailIntro key={model} {...intro} photos={photos} />

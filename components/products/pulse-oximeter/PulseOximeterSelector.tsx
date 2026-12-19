@@ -178,16 +178,15 @@ export function PulseOximeterSelector() {
   const resultsTitle = useRef<HTMLHeadingElement>(null);
   const filtersTitle = useRef<HTMLHeadingElement>(null);
 
-  const matchingModels = useMemo(() => {
+  const rankedModels = useMemo(() => {
     const ranking = new Map(
       getPulseOximeterSelectorRecommendations(toSelectorInput(filters))
         .map(({ model }, index) => [model, index]),
     );
 
-    return pulseOximeterModels
-      .filter((model) => matchesFilters(model, filters))
-      .sort((a, b) => (ranking.get(a.model) ?? ranking.size) - (ranking.get(b.model) ?? ranking.size));
+    return [...pulseOximeterModels].sort((a, b) => (ranking.get(a.model) ?? ranking.size) - (ranking.get(b.model) ?? ranking.size));
   }, [filters]);
+  const matchingModels = rankedModels.filter((model) => matchesFilters(model, filters));
   const canExpand = !filters.appearanceSeries && matchingModels.length > previewLimit;
   const visibleModels = canExpand && !expanded ? matchingModels.slice(0, previewLimit) : matchingModels;
 
@@ -353,8 +352,11 @@ export function PulseOximeterSelector() {
             <div id="matching-fingertip-models" className={expanded
               ? "grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3 lg:gap-4"
               : "grid grid-cols-1 gap-2"}>
-              {visibleModels.map((model) => (
-                <RecommendedModelCard key={model.model} model={model} />
+              {/* Keep each detail link in the initial HTML. Only active results participate in the grid. */}
+              {rankedModels.map((model) => (
+                <div key={model.model} className={visibleModels.includes(model) ? "contents" : "hidden"}>
+                  <RecommendedModelCard model={model} />
+                </div>
               ))}
             </div>
             {expanded && (

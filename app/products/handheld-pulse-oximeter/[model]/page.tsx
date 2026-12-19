@@ -1,3 +1,4 @@
+import { ProductSchema } from "@/components/products/CatalogSchema";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { CompactLinkCard } from "@/components/cards/CompactLinkCard";
@@ -34,8 +35,16 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function HandheldDetailPage({ params }: Props) {
   const { model, image, display, enclosure, batteryLife } = getModel((await params).model);
+  const productName = model + " Handheld Pulse Oximeter";
+  const description = "A " + display + " display shows SpO₂ and pulse rate readings from an external finger sensor.";
   return (
     <main className="bg-white text-ink">
+      <ProductSchema
+        section="handheld" href={handheldDetailHref(model)} model={model}
+        name={productName} image={image}
+        description={description}
+        properties={{ Display: display, Enclosure: enclosure }}
+      />
       <SharedSpecificationBookmarks href={sharedSpecs} />
       <ProductDetailIntro
         model={model}
@@ -43,8 +52,8 @@ export default async function HandheldDetailPage({ params }: Props) {
           title: "Handheld", href: "/products/handheld-pulse-oximeter",
           parent: { title: "Pulse Oximeters", href: "/products/pulse-oximeter" },
         }}
-        title={model + " Handheld Pulse Oximeter"}
-        description={"A " + display + " display shows SpO₂ and pulse rate readings from an external finger sensor."}
+        title={productName}
+        description={description}
         gallery={<ModelPhotoGallery model={model} fullSize photos={[
           { label: "With sensor", src: image, alt: model + " with external finger sensor" },
           { label: "Front view", src: `/products/Pulse_oxmeter_1203/${model}/${model.toLowerCase()}-top-v01.png`, alt: model + " display and controls" },

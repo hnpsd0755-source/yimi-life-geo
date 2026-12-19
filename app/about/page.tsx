@@ -7,6 +7,7 @@ import { CompactLinkCard } from "@/components/cards/CompactLinkCard";
 import { EvidenceCard } from "@/components/cards/EvidenceCard";
 import { companyProfile } from "@/data/companyProfile";
 import { getPulseOximeterInquiryHref } from "@/data/pulseOximeterModels";
+import { ExhibitionGallery } from "./ExhibitionGallery";
 
 const factoryMapEmbedUrl = "https://www.google.com/maps?" + new URLSearchParams({
   q: "友利通科技园 深圳市坪山区青松路56号",
@@ -15,9 +16,9 @@ const factoryMapEmbedUrl = "https://www.google.com/maps?" + new URLSearchParams(
   output: "embed",
 });
 
-const pageTitle = "About Shenzhen YimiLife | Engineering-Led Medical Device Manufacturer";
+const pageTitle = "About YimiLife | Medical Device Manufacturer in Shenzhen";
 const pageDescription =
-  "Meet YimiLife’s Shenzhen medical device manufacturing and engineering team, explore our company history, and see how a private-label pulse oximeter project went from sample to production.";
+  "Meet YimiLife, a medical device manufacturer based in Shenzhen, China. Explore our factory, engineering team, international exhibitions and quality records.";
 
 export const metadata: Metadata = {
   title: pageTitle,
@@ -236,6 +237,16 @@ export default function AboutPage() {
             sizes="(min-width: 1280px) 710px, (min-width: 768px) 56vw, calc(100vw - 48px)"
             className="h-auto w-full rounded-xl border border-line md:col-start-1 md:row-start-1"
           />
+        </div>
+      </section>
+
+      <section id="international-exhibitions" className="site-section-compact scroll-mt-28 border-y border-line bg-white" aria-labelledby="exhibitions-title">
+        <div className="site-container">
+          <h2 id="exhibitions-title" className="text-3xl font-semibold tracking-tight sm:text-4xl">International Exhibitions</h2>
+          <p className="mt-3 max-w-4xl text-sm leading-6 text-copy sm:text-base">
+            We meet healthcare brands and distributors at medical exhibitions to discuss new products and OEM/ODM projects.
+          </p>
+          <ExhibitionGallery />
         </div>
       </section>
 

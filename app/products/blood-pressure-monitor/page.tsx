@@ -1,7 +1,7 @@
 import { SharedRegulatoryLinks } from "@/components/products/ModelRegulatoryLinks";
 import { specifications } from "./specifications";
 import { SharedSpecificationAnchor } from "./SharedSpecificationAnchor";
-import { siteOrigin, siteUrl } from "@/data/siteUrl";
+import { siteUrl } from "@/data/siteUrl";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ProductModelGrid, ProductTrail } from "@/components/products/ProductTemplates";
@@ -19,15 +19,6 @@ export const metadata: Metadata = {
   description,
   alternates: { canonical },
   openGraph: { title, description, url: canonical, siteName: "YimiLife", type: "website" },
-};
-
-const breadcrumbs = {
-  "@context": "https://schema.org",
-  "@type": "BreadcrumbList",
-  itemListElement: [
-    { "@type": "ListItem", position: 1, name: "Home", item: siteOrigin },
-    { "@type": "ListItem", position: 2, name: "Blood Pressure Monitors", item: canonical },
-  ],
 };
 
 const purchasingFaq = [
@@ -135,31 +126,32 @@ const purchasingFaq = [
 
 export default function BloodPressureMonitorProductPage() {
   return (
-    <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbs) }} />
-      <ProductCategoryPage
-        title="Upper-Arm Blood Pressure Monitors"
-        description="Choose from three front panels. All models share the same specifications and cuff options."
-        modelsId="bp-platforms"
-        breadcrumbs={<ProductTrail current="Blood Pressure Monitors" />}
-        modelCards={
-          <ProductModelGrid models={bloodPressureMonitorModels.map(({ model, detail, frontImage }) => ({
-            model,
-            description: detail,
-            image: frontImage,
-            href: getBloodPressureMonitorDetailHref(model),
-            quote: getProductInquiryHref("blood-pressure-monitor", model, "quote"),
-          }))} />
-        }
-        specifications={
-          <>
-            <SharedSpecificationAnchor />
-            <ProductSpecifications id="bp-specification" title="Shared Specifications" groups={specifications} />
-            <SharedRegulatoryLinks family="bloodPressure" />
-          </>
-        }
-        faq={purchasingFaq}
-      />
-    </>
+    <ProductCategoryPage
+      catalog={{
+        section: "pressure",
+        items: bloodPressureMonitorModels.map(({ model }) => ({ name: model, href: getBloodPressureMonitorDetailHref(model) })),
+      }}
+      title="Upper-Arm Blood Pressure Monitors"
+      description="Choose from three front panels. All models share the same specifications and cuff options."
+      modelsId="bp-platforms"
+      breadcrumbs={<ProductTrail current="Blood Pressure Monitors" />}
+      modelCards={
+        <ProductModelGrid models={bloodPressureMonitorModels.map(({ model, detail, frontImage }) => ({
+          model,
+          description: detail,
+          image: frontImage,
+          href: getBloodPressureMonitorDetailHref(model),
+          quote: getProductInquiryHref("blood-pressure-monitor", model, "quote"),
+        }))} />
+      }
+      specifications={
+        <>
+          <SharedSpecificationAnchor />
+          <ProductSpecifications id="bp-specification" title="Shared Specifications" groups={specifications} />
+          <SharedRegulatoryLinks family="bloodPressure" />
+        </>
+      }
+      faq={purchasingFaq}
+    />
   );
 }

@@ -6,7 +6,7 @@ import { TechnologyTopic, type TopicContent } from "../TechnologyTopic";
 const topic: TopicContent = {
   path: "/technology/low-perfusion-spo2",
   title: "PI 0.1% Low-Perfusion",
-  description: "What PI 0.1% means when evaluating a pulse oximeter for weak pulse signals and what to ask about your selected model.",
+  description: "Learn what a perfusion index of 0.1% means and what to check when evaluating a pulse oximeter for low-perfusion conditions.",
   intro: "When a finger is cold, the pulse signal can be weak. Low perfusion is one of the conditions we focus on with PulseMatrix™.",
   diagram: <WeakSignal />,
   caption: "Illustration of a weak pulse against background noise.",
@@ -25,7 +25,7 @@ const topic: TopicContent = {
   },
 };
 
-const title = `${topic.title} | YimiLife PulseMatrix™`;
+const title = "Low Perfusion in Pulse Oximeters – PI 0.1% | YimiLife";
 const url = siteUrl(topic.path);
 
 export const metadata: Metadata = {

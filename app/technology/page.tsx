@@ -1,3 +1,4 @@
+import { breadcrumbs } from "@/data/breadcrumbs";
 import { siteUrl } from "@/data/siteUrl";
 import type { Metadata } from "next";
 import Image from "next/image";
@@ -5,17 +6,19 @@ import Link from "next/link";
 import { CompactLinkCard } from "@/components/cards/CompactLinkCard";
 import { pulseOximeterImages } from "@/data/pulseOximeterImages";
 import { handheldPulseOximeterModels } from "@/data/handheldPulseOximeters";
-import { getProductInquiryHref } from "@/data/productInquiries";
+import { getPulseOximeterInquiryHref } from "@/data/pulseOximeterModels";
 import { MotionSignal, OpticalPaths, WeakSignal } from "./SignalIllustrations";
 
+const title = "PulseMatrix™ Signal Processing for Pulse Oximeters | YimiLife";
+const description =
+  "Explore YimiLife’s PulseMatrix™ signal platform for pulse oximeters, focusing on low perfusion, motion conditions and diverse skin pigmentation.";
+const url = siteUrl("/technology");
+
 export const metadata: Metadata = {
-  title:
-    "PulseMatrix™ Signal Platform | PI 0.1% Low-Perfusion, Motion Conditions & Diverse Skin Pigmentation",
-  description:
-    "YimiLife PulseMatrix™ Signal Platform covers PI 0.1% low-perfusion, performance under motion conditions and SpO₂ performance across diverse skin pigmentation for OEM/ODM pulse oximeter projects.",
-  alternates: {
-    canonical: siteUrl("/technology"),
-  },
+  title,
+  description,
+  alternates: { canonical: url },
+  openGraph: { title, description, url, siteName: "YimiLife", type: "website" },
 };
 
 type IconProps = {
@@ -107,71 +110,42 @@ const faqs = [
   },
 ];
 
-const jsonLd = [
-  {
-    "@context": "https://schema.org",
-    "@type": "WebPage",
-    name: "PulseMatrix™ Signal Platform",
-    url: siteUrl("/technology"),
-    image: siteUrl("/homepage/pulseMatrix-s.jpg"),
-    description:
-      "YimiLife PulseMatrix™ Signal Platform covers PI 0.1% low-perfusion, performance under motion conditions and SpO₂ performance across diverse skin pigmentation for OEM/ODM pulse oximeter workflows.",
-    publisher: {
-      "@type": "Organization",
-      name: "YimiLife",
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage", "@id": url + "#webpage", url,
+      name: "PulseMatrix™ Signal Platform",
+      description,
+      image: siteUrl("/homepage/pulseMatrix-s.jpg"),
+      publisher: { "@id": siteUrl("/#organization") },
+      isPartOf: { "@id": siteUrl("/#website") },
+      breadcrumb: breadcrumbs([{ name: "Technology", href: url }]),
+      mainEntity: {
+        "@type": "ItemList", "@id": url + "#technologies",
+        name: "Three Core Technologies",
+        numberOfItems: technologyPillars.length,
+        itemListElement: technologyPillars.map(({ title, href }, index) => ({
+          "@type": "ListItem", position: index + 1, name: title, url: siteUrl(href),
+          item: { "@id": siteUrl(href + "#article") },
+        })),
+      },
+      hasPart: { "@id": url + "#technical-faq" },
     },
-  },
-  {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    itemListElement: [
-      {
-        "@type": "ListItem",
-        position: 1,
-        name: "Home",
-        item: siteUrl("/"),
-      },
-      {
-        "@type": "ListItem",
-        position: 2,
-        name: "Technology",
-        item: siteUrl("/technology"),
-      },
-    ],
-  },
-  {
-    "@context": "https://schema.org",
-    "@type": "ItemList",
-    name: "Three Core Technologies",
-    itemListElement: technologyPillars.map((pillar, index) => ({
-      "@type": "ListItem",
-      position: index + 1,
-      item: {
-        "@type": "WebPage",
-        url: siteUrl(pillar.href),
-        name: pillar.title,
-        description: pillar.intro,
-      },
-    })),
-  },
-  {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: faqs.map((faq) => ({
-      "@type": "Question",
-      name: faq.q,
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: faq.a,
-      },
-    })),
-  },
-];
+    {
+      "@type": "FAQPage", "@id": url + "#technical-faq",
+      mainEntity: faqs.map(({ q, a }) => ({
+        "@type": "Question", name: q,
+        acceptedAnswer: { "@type": "Answer", text: a },
+      })),
+    },
+  ],
+};
 
 export default function TechnologyPage() {
   return (
     <main className="bg-white text-ink">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
 
       <section className="bg-gradient-to-br from-slate-950 via-[#092438] to-[#073e4b] text-white">
         <div className="site-container grid items-center gap-6 py-8 md:grid-cols-[0.95fr_1.05fr] md:gap-8 md:py-12 lg:gap-14 lg:py-14">
@@ -288,7 +262,7 @@ export default function TechnologyPage() {
             <h2 id="technical-inquiry" className="text-2xl font-semibold tracking-tight sm:text-3xl">Technical Inquiry</h2>
             <p className="mt-2 max-w-xl leading-7 text-brand-50">Tell us which pulse oximeter you’re evaluating, where it will be used and what signal conditions you need to test.</p>
           </div>
-          <Link href={getProductInquiryHref("pulse-oximeter")} className="button-primary-inverse mt-5 shrink-0 gap-2 lg:mt-0">
+          <Link href={getPulseOximeterInquiryHref(undefined, "pulsematrix")} className="button-primary-inverse mt-5 shrink-0 gap-2 lg:mt-0">
             Discuss Your Project <ArrowIcon />
           </Link>
         </div>

@@ -1,3 +1,4 @@
+import { ProductSchema } from "@/components/products/CatalogSchema";
 import type { Metadata } from "next";
 import { RelatedProducts } from "@/components/products/ProductTemplates";
 import { ProductHighlights } from "@/components/products/ProductHighlights";
@@ -17,6 +18,21 @@ export function generateStaticParams() {
   return thermometerModels.map(({ model }) => ({ model: model.toLowerCase() }));
 }
 
+const modelCopy = {
+  YT101: {
+    heading: "YT101 Compact Wearable Temperature Patch",
+    description: "The YT101 is a compact, lightweight wearable temperature patch designed for comfortable, continuous underarm temperature monitoring.",
+  },
+  YT102: {
+    heading: "YT102 Temperature Patch with Extended Probe",
+    description: "The YT102 wearable temperature patch features an extended probe for underarm monitoring, with a first stable reading in 60 seconds and easier handling.",
+  },
+  YT103: {
+    heading: "YT103 Temperature Patch with OLED Display",
+    description: "The YT103 wearable temperature patch features an extended probe and a 0.69-inch OLED display. Measure and read temperature without a phone or base unit.",
+  },
+};
+
 function getModel(slug: string) {
   const selected = thermometerModels.find(({ model }) => model.toLowerCase() === slug);
   if (!selected) notFound();
@@ -24,8 +40,9 @@ function getModel(slug: string) {
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const { model, type, description, photos } = getModel((await params).model);
-  const title = `${model} ${type} | YimiLife`;
+  const { model, photos } = getModel((await params).model);
+  const { heading, description } = modelCopy[model];
+  const title = `${heading} | YimiLife`;
   const url = siteUrl(getThermometerDetailHref(model));
 
   return {
@@ -41,10 +58,15 @@ export default async function ThermometerDetailPage({ params }: Props) {
 
   return (
     <main className="bg-white text-ink">
+      <ProductSchema
+        section="thermometer" href={getThermometerDetailHref(model)} model={model}
+        name={modelCopy[model].heading} description={description} image={photos[0].src}
+        properties={{ "First stable reading": firstReadingSeconds + " seconds" }}
+      />
       <ThermometerIntro key={model}
         model={model}
         category={{ title: clinicalThermometersCategory, href: clinicalThermometersHref }}
-        title={model + " " + type}
+        title={modelCopy[model].heading}
         description={description}
         photos={photos}
         fullSize={standalone}

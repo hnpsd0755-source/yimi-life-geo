@@ -6,8 +6,9 @@ import { getProductInquiryHref } from "@/data/productInquiries";
 import { siteUrl } from "@/data/siteUrl";
 import { clinicalThermometersCategory, clinicalThermometersHref, getThermometerDetailHref, thermometerModels } from "@/data/thermometerModels";
 
-const title = "Clinical Thermometers | YimiLife OEM/ODM";
-const description = "Compare YimiLife YT101, YT102 and YT103 wearable temperature patches for continuous underarm monitoring, including probe designs, reading times and display options.";
+const heading = "Wearable Temperature Patches";
+const title = `${heading} | YimiLife OEM/ODM`;
+const description = "Compare YT101, YT102 and YT103 wearable temperature patches for continuous underarm temperature monitoring. Choose from compact, extended-probe and OLED models.";
 const canonical = siteUrl(clinicalThermometersHref);
 
 export const metadata: Metadata = {
@@ -71,7 +72,11 @@ const purchasingFaq = [
 export default function ClinicalThermometersPage() {
   return (
     <ProductCategoryPage
-      title={clinicalThermometersCategory}
+      catalog={{
+        section: "thermometer",
+        items: thermometerModels.map(({ model }) => ({ name: model, href: getThermometerDetailHref(model) })),
+      }}
+      title={heading}
       description="Compare three wearable temperature patches for continuous underarm temperature monitoring."
       breadcrumbs={<ProductTrail current={clinicalThermometersCategory} />}
       modelsId="thermometer-models"

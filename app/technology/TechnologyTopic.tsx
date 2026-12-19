@@ -1,3 +1,4 @@
+import { publisherIdentity } from "@/data/organizationSchema";
 import type { ReactNode } from "react";
 import Link from "next/link";
 import { siteUrl } from "@/data/siteUrl";
@@ -15,19 +16,23 @@ export type TopicContent = {
   inquiry: { label: string; href: string };
 };
 
-function topicSchema({ path, title, description }: TopicContent) {
+function topicSchema({ path, title, description, intro }: TopicContent) {
   const url = siteUrl(path);
   const publisher = { "@id": siteUrl("/#organization") };
   return {
     "@context": "https://schema.org",
     "@graph": [
+      publisherIdentity,
       {
-        "@type": "TechArticle", "@id": url + "#article", headline: title, description,
+        "@type": "TechArticle", "@id": url + "#article", url, headline: title, description,
+        abstract: intro, articleSection: "PulseMatrix™ Signal Platform",
+        isPartOf: { "@id": siteUrl("/technology#webpage") },
         author: publisher, publisher, mainEntityOfPage: { "@id": url + "#webpage" },
       },
       {
         "@type": "WebPage", "@id": url + "#webpage", url, name: title, description,
-        isPartOf: { "@id": siteUrl("/#website") }, publisher,
+        isPartOf: { "@id": siteUrl("/technology#webpage") }, publisher,
+        mainEntity: { "@id": url + "#article" },
         breadcrumb: { "@id": url + "#breadcrumb" },
       },
       {
@@ -62,7 +67,7 @@ export function TechnologyTopic({ topic }: { topic: TopicContent }) {
   const media = topic.testMedia ?? (preview ? <TestMediaPlaceholder /> : null);
   return (
     <main className="bg-white text-ink">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(topicSchema(topic)) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(topicSchema(topic)).replace(/</g, "\\u003c") }} />
 
       <section className="bg-gradient-to-br from-slate-950 via-[#092438] to-[#073e4b] text-white">
         <div className="site-container grid items-center gap-6 pt-5 pb-8 md:grid-cols-2 md:gap-8 md:py-10 lg:gap-14 lg:py-14">

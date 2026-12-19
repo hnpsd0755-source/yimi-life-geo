@@ -1,3 +1,4 @@
+import { CollectionSchema, type Collection } from "./CatalogSchema";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { ProcurementFaq } from "./ProcurementFaq";
@@ -10,6 +11,7 @@ type ProductCategoryPageProps = {
   title: string;
   description: string;
   modelsId: string;
+  catalog: Collection;
   breadcrumbs: ReactNode;
   modelCards: ReactNode;
   specifications: ReactNode;
@@ -42,6 +44,7 @@ export function ProductCategoryPage({
   title,
   description,
   modelsId,
+  catalog,
   breadcrumbs,
   modelCards,
   specifications,
@@ -53,6 +56,7 @@ export function ProductCategoryPage({
 }: ProductCategoryPageProps) {
   return (
     <main className="bg-white text-ink">
+      <CollectionSchema {...catalog} name={title} description={description} />
       <section id={modelsId} className="site-container scroll-mt-28 pt-2 pb-8 sm:pt-4 sm:pb-12" aria-labelledby="product-category-title">
         <div className="mb-3 lg:mb-6">{breadcrumbs}</div>
         <h1 id="product-category-title" className="text-3xl font-semibold tracking-tight text-balance sm:text-5xl">{title}</h1>

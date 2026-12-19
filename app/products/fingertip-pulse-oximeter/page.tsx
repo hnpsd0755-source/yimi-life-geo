@@ -1,3 +1,4 @@
+import { CollectionSchema } from "@/components/products/CatalogSchema";
 import { fingertipMOQ, productionStart, productionTime, sampleStart, sampleTime, shippingNote, smallOrderNote } from "@/data/fingertipOrdering";
 import { SharedRegulatoryLinks } from "@/components/products/ModelRegulatoryLinks";
 import type { Metadata } from "next";
@@ -14,7 +15,7 @@ import { getPulseOximeterDetailHref, getPulseOximeterInquiryHref, pulseOximeterM
 import { fingertipDimensions, fingertipSpecificationsHref, fingertipTechnicalSpecifications } from "../pulse-oximeter/_data/fingertip-specifications";
 
 const title = "Fingertip Pulse Oximeter Manufacturer | YimiLife";
-const description = "Compare private-label fingertip pulse oximeters, optional Bluetooth configurations and model documents. Request an OEM quote from YimiLife.";
+const description = "Explore private-label fingertip pulse oximeters for adults and children. Over 5 million units shipped across the Prime, Neo and Lite series combined.";
 
 export const metadata: Metadata = {
   title,
@@ -174,6 +175,10 @@ function BuyerResources() {
 export default function FingertipPulseOximeterPage() {
   return (
     <main className="bg-white text-ink">
+      <CollectionSchema
+        section="fingertip" name="Fingertip Pulse Oximeters" description={description}
+        items={pulseOximeterModels.map(({ model }) => ({ name: model, href: getPulseOximeterDetailHref(model) }))}
+      />
       <div className="site-container pt-2 sm:pt-4">
         <ProductTrail category={{ title: "Pulse Oximeters", href: "/products/pulse-oximeter" }} current="Fingertip" />
         <h1 className="mt-3 text-3xl font-semibold tracking-tight sm:text-5xl lg:mt-6">Fingertip Pulse Oximeters</h1>

@@ -3,7 +3,7 @@ import { InsightCard } from "@/components/cards/InsightCard";
 import { expandedProjectWorkflowHref } from "@/data/oemWorkflowNavigation";
 import { getBuyingGuideHref, pulseOximeterBuyingGuides } from "@/data/pulseOximeterBuyingGuides";
 
-const relatedResources = [
+export const relatedResources = [
   { title: "Fingertip Pulse Oximeter MOQ & Lead Times", href: "/manufacturing-quality#ordering-terms" },
   { title: "OEM Customization Process", href: expandedProjectWorkflowHref },
   { title: "PulseMatrix™ Signal Platform", href: "/technology" },

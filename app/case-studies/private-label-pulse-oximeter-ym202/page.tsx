@@ -1,13 +1,15 @@
+import { breadcrumbs } from "@/data/breadcrumbs";
+import { publisherIdentity } from "@/data/organizationSchema";
 import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
 import { getPulseOximeterDetailHref, getPulseOximeterInquiryHref } from "@/data/pulseOximeterModels";
 import { siteUrl } from "@/data/siteUrl";
-import { ym202CaseHref, Ym202Comparison, Ym202Kit, Ym202Orders } from "../Ym202Case";
+import { ym202CaseHref, ym202ComparisonImage, ym202KitImage, ym202OrderSummary, Ym202Comparison, Ym202Kit, Ym202Orders } from "../Ym202Case";
 
-const title = "YM202 Private-Label Pulse Oximeter Case Study | YimiLife";
+const title = "38,000 Private-Label Pulse Oximeters: YM202 Case Study";
 const description =
-  "Follow a South American brand’s YM202 project from logo samples and Spanish manual layout to packaging approval, production and 38,000 units ordered.";
+  "See how a South American brand customized the YM202 pulse oximeter with its logo, Spanish manual and packaging, ordering 38,000 units across four orders.";
 
 export const metadata: Metadata = {
   title,
@@ -18,8 +20,46 @@ export const metadata: Metadata = {
     description,
     type: "article",
     url: siteUrl(ym202CaseHref),
-    images: ["/oem-odm/ym202-private-label-comparison.webp"],
+    images: [ym202ComparisonImage],
   },
+};
+
+const caseUrl = siteUrl(ym202CaseHref);
+const headline = "From 8,000 to 38,000 Units";
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    publisherIdentity,
+    {
+      "@type": "WebPage",
+      "@id": caseUrl + "#webpage",
+      url: caseUrl,
+      name: headline,
+      isPartOf: { "@id": siteUrl("/case-studies#webpage") },
+      mainEntity: { "@id": caseUrl + "#article" },
+      breadcrumb: breadcrumbs([
+        { name: "OEM/ODM Case Studies", href: "/case-studies" },
+        { name: "YM202", href: caseUrl },
+      ]),
+    },
+    {
+      "@type": "Article",
+      "@id": caseUrl + "#article",
+      url: caseUrl,
+      mainEntityOfPage: { "@id": caseUrl + "#webpage" },
+      headline,
+      description,
+      abstract: ym202OrderSummary,
+      articleSection: "OEM Case Studies",
+      image: [siteUrl(ym202ComparisonImage), siteUrl(ym202KitImage)],
+      author: { "@id": publisherIdentity["@id"] },
+      publisher: { "@id": publisherIdentity["@id"] },
+      about: [
+        { "@id": siteUrl(getPulseOximeterDetailHref("YM202") + "#product") },
+        { "@id": siteUrl("/oem-odm#existing-model-oem") },
+      ],
+    },
+  ],
 };
 
 function Chapter({ number, title }: { number: string; title: string }) {
@@ -49,6 +89,7 @@ const artwork = [
 export default function Ym202CasePage() {
   return (
     <main className="scroll-mt-32 bg-white text-ink">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
       <article className="text-sm leading-6 text-copy sm:text-base sm:leading-7">
         <div className="site-container pt-3 pb-8 sm:pt-5 sm:pb-12">
           <Link href="/oem-odm#ym202-case-study" className="text-link gap-2">
@@ -57,11 +98,14 @@ export default function Ym202CasePage() {
           <div className="mt-4 grid items-center gap-6 lg:grid-cols-[1fr_1.25fr] lg:gap-12">
             <div>
               <p className="text-xs font-semibold tracking-[0.16em] text-brand-700 uppercase">
-                OEM case study · Pulse oximeter
+                OEM case study · YM202 fingertip pulse oximeter
               </p>
               <h1 className="mt-3 font-serif text-4xl leading-[1.06] tracking-tight text-balance text-ink sm:text-5xl lg:text-6xl">
-                A new look for the YM202
+                {headline}
               </h1>
+              <p className="mt-3 max-w-2xl">
+                How a South American brand customized its pulse oximeter with a white logo, Spanish instruction manual and branded packaging.
+              </p>
               <div className="mt-5 rounded-xl border border-brand-100 bg-brand-50 py-4 sm:py-5 [&_dd]:font-bold [&_dl>div:last-child>dd]:text-brand-950">
                 <Ym202Orders />
               </div>

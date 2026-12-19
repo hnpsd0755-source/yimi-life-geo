@@ -1,3 +1,4 @@
+import { publisherIdentity } from "@/data/organizationSchema";
 import { fingertipMOQ } from "@/data/fingertipOrdering";
 import { siteUrl } from "@/data/siteUrl";
 import type { Metadata } from "next";
@@ -10,18 +11,18 @@ import { pulseOximeterImages } from "@/data/pulseOximeterImages";
 import { clinicalThermometersCategory, clinicalThermometersHref } from "@/data/thermometerModels";
 
 const pageTitle = "Pulse Oximeter & Blood Pressure Monitor OEM/ODM | YimiLife";
+const pageDescription =
+  "YimiLife manufactures pulse oximeters, blood pressure monitors and wearable monitoring devices in Shenzhen, China, for healthcare brands and distributors.";
 
 export const metadata: Metadata = {
   title: pageTitle,
-  description:
-    "YimiLife manufactures pulse oximeters, blood pressure monitors and wearable monitoring devices for healthcare brands and distributors. Explore models, quality documentation and private-label options.",
+  description: pageDescription,
   alternates: {
     canonical: siteUrl("/"),
   },
   openGraph: {
     title: pageTitle,
-    description:
-      "YimiLife manufactures pulse oximeters, blood pressure monitors and wearable monitoring devices for healthcare brands and distributors. Explore models, quality documentation and private-label options.",
+    description: pageDescription,
     url: siteUrl("/"),
     siteName: "YimiLife",
     type: "website",
@@ -56,26 +57,62 @@ const jsonLd = {
   "@context": "https://schema.org",
   "@graph": [
     {
+      ...publisherIdentity,
+      alternateName: companyProfile.legalNameChinese,
+      legalName: companyProfile.legalName,
+      foundingDate: companyProfile.foundingDate,
+      email: companyProfile.email,
+      telephone: companyProfile.telephone,
+      contactPoint: {
+        "@type": "ContactPoint",
+        name: companyProfile.contactName,
+        contactType: "OEM/ODM inquiries",
+        telephone: companyProfile.telephone,
+        email: companyProfile.email,
+      },
+      description:
+        "YimiLife is an ISO 13485 medical device OEM/ODM manufacturer in Shenzhen, China, supporting pulse oximeter, blood pressure monitor and wearable monitoring platforms for overseas healthcare buyers.",
+      address: {
+        "@type": "PostalAddress",
+        ...companyProfile.address,
+      },
+      knowsAbout: [
+        "Medical device OEM/ODM manufacturing",
+        "Pulse oximeter manufacturing",
+        "Blood pressure monitor manufacturing",
+        "Wearable monitoring and connected health device design",
+        "SpO2 monitoring",
+        "PI 0.1% low-perfusion",
+        "Performance under motion conditions",
+        "SpO₂ performance across diverse skin pigmentation",
+        "Bluetooth SDK integration",
+        "ISO 13485 quality management system",
+      ],
+    },
+    {
       "@type": "WebPage",
       "@id": siteUrl("/#webpage"),
       url: siteUrl("/"),
       name: metadata.title,
       description: metadata.description,
       isPartOf: { "@id": siteUrl("/#website") },
-      about: { "@id": siteUrl("/#organization") },
+      about: { "@id": publisherIdentity["@id"] },
+      mainEntity: { "@id": siteUrl("/#products") },
     },
     {
       "@type": "ItemList",
+      "@id": siteUrl("/#products"),
       name: "YimiLife product portfolio",
       itemListElement: productFamilies.map((item, index) => ({
         "@type": "ListItem",
         position: index + 1,
         item: {
-          "@type": "Product",
+          "@type": "CollectionPage",
+          "@id": siteUrl(item.href + "#webpage"),
           name: item.title,
           description: item.description,
           url: siteUrl(item.href),
-          brand: { "@type": "Brand", name: "YimiLife" },
+          isPartOf: { "@id": siteUrl("/#website") },
         },
       })),
     },
@@ -93,13 +130,13 @@ function ArrowIcon() {
 export default function HomePage() {
   return (
     <main className="bg-canvas text-ink">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
 
       <section className="border-b border-brand-100 bg-gradient-to-br from-white via-canvas to-brand-100">
         <div className="site-container grid items-center gap-5 py-8 sm:py-12 md:grid-cols-[0.93fr_1.07fr] md:gap-7 lg:gap-14 lg:py-16">
-          <div>
-            <h1 className="max-w-xl text-4xl font-semibold tracking-tight [text-wrap:balance] lg:text-5xl xl:text-[3.65rem] xl:leading-[1.05]">
-              Medical Device OEM/ODM Manufacturer
+          <div className="@container">
+            <h1 className="max-w-xl text-[clamp(1.5rem,9cqw,3rem)] leading-[1.1] font-semibold tracking-tight">
+              Pulse Oximeter &amp; <span className="inline-block">Blood Pressure Monitor</span> Manufacturer
             </h1>
             <p className="mt-4 max-w-lg text-base leading-7 text-copy lg:mt-5 lg:text-lg lg:leading-8">
               YimiLife manufactures pulse oximeters, blood pressure monitors and wearable monitoring devices in Shenzhen, China, for healthcare brands and distributors.

@@ -1,3 +1,4 @@
+import { ProductSchema } from "@/components/products/CatalogSchema";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -27,9 +28,11 @@ function getDesign(slug: string) {
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const { label, slug, image } = getDesign((await params).design);
+  const { code, label, slug, image, dimensions } = getDesign((await params).design);
   const title = `YN10 ${label} Compressor Nebulizer | YimiLife`;
-  const description = `View the YimiLife YN10 ${label} compressor nebulizer, available power options, specifications and product photos.`;
+  const description = code === "A"
+    ? `The YN10 Design A compressor nebulizer measures ${dimensions}. Choose a 220 V/50 Hz or 120 V/60 Hz model for your target market.`
+    : `The YN10 Design B compressor nebulizer features a gray lower housing and measures ${dimensions}. Available in 220 V/50 Hz and 120 V/60 Hz versions.`;
   const url = siteUrl(getNebulizerDetailHref(slug));
 
   return {
@@ -51,8 +54,15 @@ export default async function NebulizerDetailPage({ params }: Props) {
   ];
   const powerVariants = nebulizerModels.filter((model) => model.design.code === design.code);
 
+  const productName = name + " Compressor Nebulizer";
+  const description = "Housing dimensions (L × W × H) are " + design.dimensions + ". Choose the power supply for your market.";
   return (
     <main className="bg-white text-ink">
+      <ProductSchema
+        section="nebulizer" href={getNebulizerDetailHref(design.slug)} design={name}
+        name={productName} image={design.image.src} variants={powerVariants}
+        description={description}
+      />
       <SharedSpecificationBookmarks href={sharedSpecs} aliases={{
         "nebulizer-specifications": sharedSpecs,
         "nebulizer-specifications-title": sharedSpecs,
@@ -61,8 +71,8 @@ export default async function NebulizerDetailPage({ params }: Props) {
       <ProductDetailIntro
         model={name}
         category={{ title: "Nebulizers", href: "/products/nebulizers" }}
-        title={name + " Compressor Nebulizer"}
-        description={"Housing dimensions (L × W × H) are " + design.dimensions + ". Choose the power supply for your market."}
+        title={productName}
+        description={description}
         gallery={<>
           <ModelPhotoGallery key={design.slug} model={name} photos={photos} />
           <a href="#nebulizer-box-title" className="text-link mt-1 gap-2">What’s in the Box <span aria-hidden="true">↓</span></a>
