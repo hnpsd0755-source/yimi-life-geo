@@ -34,12 +34,6 @@ export const metadata: Metadata = {
   },
 };
 
-const technologyDirections = [
-  { label: "PI 0.1% low-perfusion", href: "/technology#low-perfusion" },
-  { label: "Performance under motion conditions", href: "/technology#motion-artifact" },
-  { label: "SpO₂ performance across diverse skin pigmentation", href: "/technology#skin-pigmentation" },
-];
-
 const linkClass = "inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-brand-800 underline decoration-brand-300 underline-offset-4 hover:decoration-current";
 
 const jsonLd = {
@@ -134,7 +128,7 @@ function RegulatoryEvidence() {
                   <p className="text-sm leading-6 text-copy">{scope}</p>
                   {sourceUrl ? (
                     <a href={sourceUrl} aria-label={`Read FDA decision letter ${number} (PDF)`} className={linkClass}>
-                      {number} <ArrowIcon />
+                      {number} (PDF) <ArrowIcon />
                     </a>
                   ) : (
                     <p className="mt-1 text-sm font-medium text-copy">{number}</p>
@@ -265,24 +259,6 @@ export default function AboutPage() {
           }>
             <p className="text-sm font-semibold text-ink">Fingertip pulse oximeter enclosure design in CAD</p>
           </EvidenceCard>
-        </div>
-      </section>
-
-      <section id="pulsematrix" className="site-section-compact scroll-mt-28 border-t border-brand-100 bg-brand-50" aria-labelledby="pulsematrix-title">
-        <div className="site-container grid gap-5 lg:grid-cols-2 lg:items-start lg:gap-10">
-          <div>
-            <h2 id="pulsematrix-title" className="text-3xl font-semibold tracking-tight sm:text-4xl">PulseMatrix™ Signal Platform</h2>
-            <p className="mt-2 max-w-xl text-sm leading-6 text-copy sm:text-base">Three engineering focus areas for SpO₂ signal acquisition and interpretation.</p>
-          </div>
-          <ul className="divide-y divide-brand-200 border-y border-brand-200">
-            {technologyDirections.map((direction) => (
-              <li key={direction.href}>
-                <Link href={direction.href} className="flex min-h-11 items-center justify-between gap-3 py-2 text-sm font-semibold leading-6 text-brand-800 hover:underline hover:underline-offset-4">
-                  {direction.label} <ArrowIcon />
-                </Link>
-              </li>
-            ))}
-          </ul>
         </div>
       </section>
 

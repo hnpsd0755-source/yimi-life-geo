@@ -1,9 +1,16 @@
+import { fingertipMOQ, productionStart, productionTime, sampleStart, sampleTime, shippingNote, smallOrderNote } from "@/data/fingertipOrdering";
 import { siteUrl } from "@/data/siteUrl";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { EvidenceCard } from "@/components/cards/EvidenceCard";
-import { bloodPressureMonitorModels, getBloodPressureMonitorDetailHref } from "@/data/bloodPressureMonitorModels";
+import { bloodPressureMonitorModels } from "@/data/bloodPressureMonitorModels";
+import { handheldPulseOximeterModels } from "@/data/handheldPulseOximeters";
+import { getProductInquiryHref, wearablePulseOximeterModels } from "@/data/productInquiries";
+import { thermometerModels } from "@/data/thermometerModels";
+import { nebulizerModels } from "@/data/nebulizerModels";
+import { spo2Modules } from "@/data/spo2Modules";
+import { fdaK240092ModelNames } from "@/data/regulatoryRecords";
 import { companyProfile } from "@/data/companyProfile";
 import { getPulseOximeterDetailHref, pulseOximeterModels } from "@/data/pulseOximeterModels";
 import type { ReactNode } from "react";
@@ -81,37 +88,116 @@ const workstations: Workstation[] = [
   },
 ];
 
-const modelGroups = [
+const listedFingertipModels = pulseOximeterModels
+  .map(({ model }) => model)
+  .filter((model) => fdaK240092ModelNames.has(model))
+  .sort();
+
+const sharedDocumentGroups = [
   {
     title: "Fingertip Pulse Oximeters",
-    models: pulseOximeterModels.map(({ model }) => ({
-      model,
-      href: `${getPulseOximeterDetailHref(model)}#model-documents`,
-    })),
+    models: pulseOximeterModels.filter(({ model }) => !fdaK240092ModelNames.has(model)),
+    href: "/products/fingertip-pulse-oximeter#model-documents",
   },
   {
     title: "Upper-Arm Blood Pressure Monitors",
-    models: bloodPressureMonitorModels.map(({ model }) => ({
-      model,
-      href: `${getBloodPressureMonitorDetailHref(model)}#model-documents`,
-    })),
+    models: bloodPressureMonitorModels,
+    href: "/products/blood-pressure-monitor#model-documents",
+  },
+  {
+    title: "Handheld Pulse Oximeters",
+    models: handheldPulseOximeterModels,
+    href: "/products/handheld-pulse-oximeter#model-documents",
   },
 ];
+
+const requestGroups = [
+  { title: "Wearable Pulse Oximeters", product: "pulse-oximeter", models: wearablePulseOximeterModels },
+  { title: "Clinical Thermometers", product: "wearable-temperature-patch", models: thermometerModels.map(({ model }) => model) },
+  { title: "Nebulizers", product: "nebulizers", models: nebulizerModels.map(({ id }) => id) },
+  { title: "SpO₂ Modules", product: "monitoring-modules", models: spo2Modules.map(({ model }) => model) },
+] as const;
+
+const modelLinkClass = "inline-flex min-h-11 items-center justify-center rounded-lg border border-line px-2.5 text-sm font-semibold text-brand-800 hover:border-brand-500 hover:bg-brand-50";
+
+function DocumentsByModel() {
+  return (
+    <section id="documents-by-model" className="site-container scroll-mt-28 pb-8 sm:pb-12 lg:pb-16" aria-labelledby="documents-by-model-title">
+      <div className="flex flex-wrap items-center justify-between gap-x-4">
+        <h2 id="documents-by-model-title" className="text-2xl font-semibold tracking-tight sm:text-3xl">Find Documents by Model</h2>
+        <Link href="#credential-documents" className="text-link underline">Browse by market <ArrowIcon className="ml-2 size-4" /></Link>
+      </div>
+      <div className="mt-4 grid divide-y divide-line rounded-2xl border border-line bg-white lg:grid-cols-[1fr_1fr_1.15fr] lg:divide-x lg:divide-y-0">
+        <div className="min-w-0 p-4 sm:p-5">
+          <h3 className="text-lg font-semibold">Model-specific links</h3>
+          <p className="mt-1 text-sm leading-6 text-copy">Fingertip pulse oximeters listed in the FDA 510(k) decision letter K240092.</p>
+          <ul className="mt-3 flex flex-wrap gap-1.5">
+            {listedFingertipModels.map((model) => (
+              <li key={model}>
+                <Link href={getPulseOximeterDetailHref(model) + "#model-documents"} aria-label={`${model} documents including K240092`} className={modelLinkClass}>
+                  {model}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div className="min-w-0 p-4 sm:p-5">
+          <h3 className="text-lg font-semibold">Shared documents</h3>
+          <p className="mt-1 text-sm leading-6 text-copy">Check each document for the exact models and markets it covers.</p>
+          <ul className="mt-2 divide-y divide-line">
+            {sharedDocumentGroups.map(({ title, models, href }) => (
+              <li key={title}>
+                <Link href={href} className="group flex min-h-11 items-center justify-between gap-2 py-3 text-sm">
+                  <span>
+                    <span className="block font-semibold text-brand-800 group-hover:underline">{title}</span>
+                    <span className="mt-1 block text-copy">
+                      {models.map(({ model }) => model).join(" · ")}
+                    </span>
+                  </span>
+                  <ArrowIcon className="size-4 shrink-0 text-brand-800" />
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div className="min-w-0 p-4 sm:p-5">
+          <h3 className="text-lg font-semibold">Request documents</h3>
+          <p className="mt-1 text-sm leading-6 text-copy">Select a model to ask which documents are available for your market.</p>
+          {requestGroups.map(({ title, product, models }) => (
+            <div key={product} className="mt-3">
+              <h4 className="text-sm font-semibold">{title}</h4>
+              <ul className={product === "nebulizers" ? "mt-1.5 grid grid-cols-2 gap-1.5 [&_a]:w-full" : "mt-1.5 flex flex-wrap gap-1.5"}>
+                {models.map((model) => (
+                  <li key={model}>
+                    <Link href={getProductInquiryHref(product, model, product === "monitoring-modules" ? "module-documents" : "documents")}
+                      aria-label={`Request documents for ${model}`} className={modelLinkClass}>
+                      {model}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
 
 function ProductionTesting() {
   return (
     <section
       id="production-calibration"
       aria-labelledby="test-workstations"
-      className="site-container scroll-mt-28 pb-12 lg:pb-16"
+      className="site-container scroll-mt-28 pb-8 sm:pb-12 lg:pb-16"
     >
       <h2 id="test-workstations" className="scroll-mt-28 text-3xl font-semibold tracking-tight text-slate-950">
         Production Testing &amp; Calibration
       </h2>
       <p className="mt-3 max-w-2xl text-sm leading-7 text-slate-600">
-        100% calibrated with Fluke simulator or test device.
+        We calibrate every fingertip pulse oximeter with a Fluke simulator. Production calibration alone does not establish clinical accuracy.
       </p>
-      <div className="mt-5 grid gap-5 md:grid-cols-2">
+      <div className="site-card-grid mt-5 md:grid-cols-2">
         {workstations.map(({ title, review, photo }) => (
           <EvidenceCard key={title} as="figure" media={
             <div className="relative aspect-[3/2]">
@@ -137,7 +223,7 @@ export default function ManufacturingQualityPage() {
   return (
     <main className="min-h-screen bg-[#f7fafb] text-slate-900">
       <section className="border-b border-slate-200 bg-slate-950">
-        <div className="site-container py-20 text-white lg:py-24">
+        <div className="site-container py-9 text-white sm:py-20 lg:py-24">
           <div className="max-w-4xl">
             <Badge>Manufacturing & Quality</Badge>
             <h1 className="mt-5 text-4xl font-semibold tracking-tight md:text-6xl">
@@ -156,17 +242,24 @@ export default function ManufacturingQualityPage() {
                 <ArrowIcon className="ml-2 h-4 w-4" />
               </Link>
               <Link
-                href="#quality-system"
+                href="#documents-by-model"
                 className="inline-flex min-h-11 items-center text-sm font-semibold text-cyan-100 underline underline-offset-4 hover:text-white"
               >
-                View Quality System
+                Documents by Model
                 <ArrowIcon className="ml-2 h-4 w-4" />
               </Link>
               <Link
                 href="#credential-documents"
                 className="inline-flex min-h-11 items-center text-sm font-semibold text-cyan-100 underline underline-offset-4 hover:text-white"
               >
-                View Regulatory Documents
+                Documents by Market
+                <ArrowIcon className="ml-2 h-4 w-4" />
+              </Link>
+              <Link
+                href="#quality-system"
+                className="inline-flex min-h-11 items-center text-sm font-semibold text-cyan-100 underline underline-offset-4 hover:text-white"
+              >
+                View Quality System
                 <ArrowIcon className="ml-2 h-4 w-4" />
               </Link>
             </div>
@@ -174,7 +267,7 @@ export default function ManufacturingQualityPage() {
         </div>
       </section>
 
-      <section id="manufacturing-operations" className="site-container scroll-mt-28 py-12 lg:py-16">
+      <section id="manufacturing-operations" className="site-container site-section-compact scroll-mt-28">
         <div className="grid overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm lg:grid-cols-2">
           <Image
             src="/homepage/P2/selected/manufacturing-production-line.jpg"
@@ -196,26 +289,35 @@ export default function ManufacturingQualityPage() {
             <div id="ordering-terms" className="mt-6 scroll-mt-28 border-t border-slate-200 pt-5">
               <h3 className="text-lg font-semibold text-slate-950">MOQ &amp; Lead Time</h3>
               <p className="mt-1 text-sm text-slate-600">Fingertip pulse oximeters</p>
-              <dl className="mt-3 space-y-2 text-sm leading-6">
-                <div className="grid grid-cols-[minmax(0,2fr)_minmax(0,3fr)] gap-3">
-                  <dt className="font-medium text-slate-950">Minimum order quantity (MOQ)</dt>
-                  <dd className="text-slate-600">500 units</dd>
-                </div>
-                <div className="grid grid-cols-[minmax(0,2fr)_minmax(0,3fr)] gap-3">
-                  <dt className="font-medium text-slate-950">Standard sample</dt>
-                  <dd className="text-slate-600">3 days</dd>
-                </div>
-                <div className="grid grid-cols-[minmax(0,2fr)_minmax(0,3fr)] gap-3">
-                  <dt className="font-medium text-slate-950">Customized sample</dt>
-                  <dd className="text-slate-600">Lead time confirmed once artwork is finalized.</dd>
-                </div>
-                <div className="grid grid-cols-[minmax(0,2fr)_minmax(0,3fr)] gap-3">
-                  <dt className="font-medium text-slate-950">Production lead time</dt>
-                  <dd className="text-slate-600">21 days from receipt of advance payment.</dd>
-                </div>
+              <dl className="mt-3 divide-y divide-line text-sm leading-6">
+                {[
+                  ["Standard products", fingertipMOQ.standard],
+                  ["Logo printing, startup logo, lens color or custom box and manual", fingertipMOQ.branding],
+                  ["Custom housing color, with or without logo and packaging", fingertipMOQ.housing],
+                ].map(([option, minimum]) => (
+                  <div key={option} className="flex items-baseline justify-between gap-4 py-2">
+                    <dt className="text-slate-600">{option}</dt>
+                    <dd className="shrink-0 font-semibold text-slate-950">{minimum}</dd>
+                  </div>
+                ))}
               </dl>
+              <p className="text-sm leading-6 text-slate-600">{smallOrderNote}</p>
+              <dl className="mt-4 space-y-2 border-t border-line pt-4 text-sm leading-6">
+                {[
+                  ["Standard samples", `${sampleTime} ${sampleStart}`],
+                  ["Custom samples", "Timing depends on the project and starts when you approve the artwork."],
+                  ["Standard bulk orders", `${productionTime} ${productionStart}`],
+                  ["OEM orders", "We confirm the schedule based on your customization requirements."],
+                ].map(([order, timing]) => (
+                  <div key={order} className="grid gap-x-3 sm:grid-cols-[2fr_3fr]">
+                    <dt className="font-medium text-slate-950">{order}</dt>
+                    <dd className="text-slate-600">{timing}</dd>
+                  </div>
+                ))}
+              </dl>
+              <p className="mt-3 text-sm leading-6 text-slate-600">{shippingNote}</p>
               <Link
-                href="/contact#project-inquiry"
+                href="/contact?product=pulse-oximeter&request=moq-lead-time#project-inquiry"
                 className="mt-2 inline-flex min-h-11 items-center text-sm font-semibold text-brand-800 underline underline-offset-4"
               >
                 Request MOQ &amp; Lead Time
@@ -236,38 +338,11 @@ export default function ManufacturingQualityPage() {
       </section>
 
       <ProductionTesting />
-      <QualitySystemDocuments />
+      <DocumentsByModel />
       <RegulatoryDocuments />
+      <QualitySystemDocuments />
 
-      <section id="documents-by-model" className="site-container scroll-mt-28 pb-12 lg:pb-16" aria-labelledby="documents-by-model-title">
-        <h2 id="documents-by-model-title" className="text-3xl font-semibold tracking-tight text-slate-950">Find Documents by Model</h2>
-        <div className="mt-5 grid gap-5 rounded-xl border border-line bg-white p-4 md:grid-cols-[1.45fr_0.8fr_0.8fr] sm:p-5">
-          {modelGroups.map(({ title, models }) => (
-            <div key={title} className="min-w-0">
-              <h3 className="text-sm font-semibold">{title}</h3>
-              <ul className="mt-2 flex flex-wrap gap-1.5">
-                {models.map(({ model, href }) => (
-                  <li key={model}>
-                    <Link href={href} aria-label={`View documents for ${model}`} className="inline-flex min-h-11 items-center rounded-lg border border-line px-2.5 text-sm font-semibold text-brand-800 hover:border-brand-400">
-                      {model}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
-          <div>
-            <h3 className="text-sm font-semibold">Handheld Pulse Oximeters</h3>
-            <p className="mt-2 text-sm text-copy">YH01 and YH02</p>
-            <div className="flex flex-wrap gap-x-4">
-              <a href="/manufacturing-quality/documents/eu-mdr-qms.pdf#page=3" target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center text-sm font-semibold text-brand-800 underline underline-offset-4">EU MDR device scope (PDF)</a>
-              <a href="/manufacturing-quality/documents/cn-handheld-registration.pdf" target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center text-sm font-semibold text-brand-800 underline underline-offset-4">China registration (PDF)</a>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section id="outgoing-inspection" className="site-container scroll-mt-28 pb-16 lg:pb-24">
+      <section id="outgoing-inspection" className="site-container scroll-mt-28 pb-8 sm:pb-16 lg:pb-24">
         <div className="rounded-2xl bg-[#075e63] p-8 text-white shadow-xl md:p-10">
           <div className="grid gap-6 lg:grid-cols-[1fr_auto] lg:items-center">
             <div>
@@ -281,7 +356,7 @@ export default function ManufacturingQualityPage() {
               </p>
             </div>
             <Link
-              href="/contact#project-inquiry"
+              href="/contact?request=quality-documents#project-inquiry"
               className="inline-flex items-center justify-center rounded-xl bg-white px-5 py-3 text-sm font-semibold text-[#075e63] transition hover:bg-cyan-50"
             >
               Request Quality or Model Documents

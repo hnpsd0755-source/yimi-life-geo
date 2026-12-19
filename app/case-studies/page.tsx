@@ -5,10 +5,11 @@ import Link from "next/link";
 import { CompactLinkCard } from "@/components/cards/CompactLinkCard";
 import { EvidenceCard } from "@/components/cards/EvidenceCard";
 import { expandedProjectWorkflowHref } from "@/data/oemWorkflowNavigation";
+import { brandingNote, ym202CaseHref, Ym202Comparison, Ym202Orders } from "./Ym202Case";
 
 const pageTitle = "OEM/ODM Case Studies";
 const pageDescription =
-  "See how a buyer reviewed a private-label pulse oximeter sample, agreed on a configuration change and signed off on mass production.";
+  "Explore two pulse oximeter projects. One buyer ordered 38,000 private-label YM202 units. Another approved a revised spring for a blue model.";
 
 export const metadata: Metadata = {
   title: `${pageTitle} | YimiLife`,
@@ -94,13 +95,38 @@ export default function CaseStudiesPage() {
         </div>
       </section>
 
-      <section id="private-label-pulse-oximeter" className="site-section-compact scroll-mt-28" aria-labelledby="private-label-project-title">
+      <section id="ym202-case-study" className="site-container scroll-mt-28 pt-8 sm:pt-10" aria-labelledby="ym202-case-title">
+        <EvidenceCard>
+          <div className="group relative grid items-center gap-5 md:grid-cols-2 md:gap-8 lg:gap-12">
+            <div>
+              <h2 id="ym202-case-title" className="text-2xl font-semibold tracking-tight text-balance text-ink sm:text-3xl">
+                Private-label YM202 pulse oximeter
+              </h2>
+              <p className="mt-3 text-sm leading-6 text-copy sm:text-base">
+                A South American brand chose a black front panel with a white logo. See how the buyer approved the logo, Spanish manual and retail packaging before production.
+              </p>
+              <div className="mt-5 rounded-lg bg-brand-50 px-1 py-4 sm:px-3 max-[360px]:[&_dd]:text-sm">
+                <Ym202Orders />
+              </div>
+            </div>
+            <Ym202Comparison />
+            <div className="flex flex-col items-start gap-1 border-t border-line pt-3 md:col-span-2 md:flex-row md:items-center md:justify-between md:gap-6">
+              <p className="text-xs leading-5 text-copy">{brandingNote}</p>
+              <Link href={ym202CaseHref} className="text-link shrink-0 gap-2 after:absolute after:inset-0 group-hover:underline">
+                Read the YM202 case study <ArrowIcon />
+              </Link>
+            </div>
+          </div>
+        </EvidenceCard>
+      </section>
+
+      <section id="private-label-pulse-oximeter" className="scroll-mt-44 pt-6 pb-10 sm:scroll-mt-48 lg:pb-14" aria-labelledby="private-label-project-title">
         <div className="site-container">
           <EvidenceCard>
             <div className="grid items-center gap-5 sm:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] sm:gap-8 lg:gap-12">
               <div>
                 <h2 id="private-label-project-title" className="text-2xl font-semibold tracking-tight text-slate-950 sm:text-3xl">
-                  Private-label pulse oximeter
+                  Pulse oximeter with a blue housing and revised spring
                 </h2>
                 <dl className="mt-4 divide-y divide-line border-y border-line text-sm leading-5">
                   <div className="grid grid-cols-[6rem_minmax(0,1fr)] gap-2 py-3 sm:grid-cols-[7rem_minmax(0,1fr)]">
@@ -133,7 +159,7 @@ export default function CaseStudiesPage() {
             </div>
             <section id="buyer-email-excerpts" className="mt-6 scroll-mt-28 border-t border-line pt-5" aria-labelledby="buyer-email-excerpts-title">
               <h3 id="buyer-email-excerpts-title" className="text-lg font-semibold text-ink">Buyer email excerpts</h3>
-              <div className="mt-3 grid gap-4 sm:grid-cols-2">
+              <div className="site-card-grid mt-3 sm:grid-cols-2">
                 <EvidenceCard>
                   <div>
                     <p className="text-sm font-semibold text-ink">Request to keep the spring configuration</p>
@@ -162,7 +188,7 @@ export default function CaseStudiesPage() {
               </div>
             </section>
             <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-2">
-              <Link href="/contact#project-inquiry" className="button-primary gap-2">
+              <Link href="/contact?product=pulse-oximeter&request=blue-housing-project#project-inquiry" className="button-primary gap-2">
                 Discuss a Similar Project
                 <ArrowIcon />
               </Link>

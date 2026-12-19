@@ -1,3 +1,5 @@
+export const fingertipSpecificationsHref = "/products/fingertip-pulse-oximeter#fingertip-specifications";
+
 // Shared fingertip specifications from the V3 product parameter workbook.
 export const fingertipTechnicalSpecifications = [
   ["SpO₂ measurement range", "35–100%"],
@@ -17,7 +19,7 @@ export const fingertipTechnicalSpecifications = [
 ] as const;
 
 export const fingertipDimensions = [
-  [["YM01 Prime", "YM01 Neo", "YM02 Pro"], "57 × 30 × 31 mm"],
+  [["YM01 Prime", "YM01 Neo", "YM01C Lite", "YM02 Pro"], "57 × 30 × 31 mm"],
   [["YM03 Chic"], "62 × 34 × 35 mm"],
   [["YM04 Male"], "63 × 36 × 37 mm"],
   [["YM06 Child"], "54 × 32 × 31 mm"],

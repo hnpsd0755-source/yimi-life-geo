@@ -1,7 +1,10 @@
+import { getProductInquiryHref } from "@/data/productInquiries";
 import type { ComponentProps, ReactNode } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ProductPageHero } from "@/components/products/ProductPageHero";
+import { CompactLinkCard } from "@/components/cards/CompactLinkCard";
+import { ProductHighlights } from "@/components/products/ProductHighlights";
+import { ProductDetailIntro, ProductTrail, RelatedProducts } from "@/components/products/ProductTemplates";
 import { ProductSpecifications, SpecificationSection } from "@/components/products/ProductSpecifications";
 import { getPulseOximeterInquiryHref } from "@/data/pulseOximeterModels";
 
@@ -13,9 +16,8 @@ type WearableProductDetailProps = {
   photo?: {
     src: string;
     alt: string;
-    reference?: { label: string; href: string };
   };
-  children: ReactNode;
+  children?: ReactNode;
 };
 
 export function WearableProductDetail({
@@ -26,49 +28,87 @@ export function WearableProductDetail({
   photo,
   children,
 }: WearableProductDetailProps) {
+  const wrist = model === "YW01";
+  const category = {
+    title: "Wearable", href: "/products/wearable-monitoring",
+    parent: { title: "Pulse Oximeters", href: "/products/pulse-oximeter" },
+  };
+  const documents = getProductInquiryHref("pulse-oximeter", model, "documents");
+  const quote = getPulseOximeterInquiryHref(model, "quote");
+  const sample = getPulseOximeterInquiryHref(model, "sample");
+
   return (
     <main className="bg-white text-ink">
-      <ProductPageHero
-        title={title}
-        description={description}
-        media={
-          <figure className="grid aspect-[16/10] grid-rows-[minmax(0,1fr)_auto] place-items-center overflow-hidden rounded-2xl border border-line bg-canvas">
-            {photo ? (
+      {photo ? (
+        <>
+          <ProductDetailIntro
+            model={model}
+            category={category}
+            title={title}
+            description={description}
+            gallery={
               <>
-                <div className="relative size-full">
+                <figure className="relative aspect-[4/3] overflow-hidden rounded-2xl border border-line bg-canvas">
                   <Image
                     src={photo.src}
                     alt={photo.alt}
                     fill
                     preload
-                    unoptimized={Boolean(photo.reference)}
                     sizes="(min-width: 1280px) 680px, (min-width: 1024px) 55vw, calc(100vw - 48px)"
                     className="object-contain p-4 mix-blend-multiply"
                   />
-                </div>
-                {photo.reference && (
-                  <figcaption className="w-full border-t border-line bg-white px-3 py-2 text-sm text-copy">
-                    Layout reference only.{" "}
-                    <a href={photo.reference.href} className="font-semibold text-brand-800 underline underline-offset-4">{photo.reference.label}</a>
-                  </figcaption>
+                </figure>
+                {wrist && (
+                  <nav aria-label="YW01 features" className="mt-2 flex flex-wrap justify-center gap-x-5">
+                    <a className="text-link underline" href="#yw01-sensors">Finger Probe</a>
+                    <a className="text-link underline" href="#yw01-records">Recording</a>
+                    <a className="text-link underline" href="#yw01-sync">App Sync</a>
+                  </nav>
                 )}
               </>
-            ) : (
-              <p className="px-4 text-center text-sm font-medium text-copy">{model} product photography pending</p>
-            )}
-          </figure>
-        }
-      >
-        <Link href={getPulseOximeterInquiryHref(model)} className="button-primary">Ask About {model}</Link>
-        <a href="#specification-title" className="button-secondary">View Specifications</a>
-        <Link href="/products/wearable-monitoring#wearable-pulse-oximeters" className="inline-flex min-h-11 items-center text-sm font-semibold text-brand-800 underline underline-offset-4">View Wearable Pulse Oximeters</Link>
-      </ProductPageHero>
-
-      <SpecificationSection titleId="specification-title" title="Product Specifications">
-        <ProductSpecifications id="technical-specifications" title={`${model} Specification`} groups={specifications} expanded />
-      </SpecificationSection>
-
+            }
+            highlights={wrist && <ProductHighlights label={model} highlights={[
+              { text: "OLED display and Bluetooth 5.3 BLE." },
+              { text: "Up to four recordings, up to 15 hours each." },
+              { text: "Sync recordings to the YiMi Health app." },
+            ]} />}
+            quote={quote}
+            sample={sample}
+            documents={{ href: documents, kind: "request" }}
+          />
+          <SpecificationSection titleId="specification-title" title="Product Specifications">
+            <ProductSpecifications id="technical-specifications" title={wrist ? "YW01 Specifications" : "YS01 Product Identification"} groups={specifications} />
+          </SpecificationSection>
+        </>
+      ) : (
+        <section className="site-container pt-2 sm:pt-4" aria-labelledby="model-title">
+          <ProductTrail category={category} current={model} />
+          <div className="mt-5 grid items-center gap-6 lg:mt-8 lg:grid-cols-[1.2fr_1fr] lg:gap-12">
+            <div>
+              <h1 id="model-title" className="text-3xl font-semibold tracking-tight text-balance sm:text-5xl">{title}</h1>
+              <p className="mt-3 max-w-xl text-base leading-7 text-copy sm:text-lg">{description}</p>
+            </div>
+            <div id="technical-specifications" className="scroll-mt-28 rounded-xl border border-brand-200 bg-brand-50 p-5 sm:p-6">
+              <h2 id="specification-title" className="scroll-mt-28 text-xl font-semibold tracking-tight">Specifications &amp; documents</h2>
+              <p className="mt-2 text-sm leading-6 text-copy">Tell us your target market and which specifications or documents you need for your project.</p>
+              <Link id="model-documents" href={documents} className="button-primary mt-4 scroll-mt-28">Request Documents</Link>
+              <div className="mt-1 flex flex-wrap gap-x-5">
+                <Link href={quote} className="text-link underline">Request a Quote</Link>
+                <Link href={sample} className="text-link underline">Request a Sample</Link>
+              </div>
+            </div>
+          </div>
+        </section>
+      )}
       {children}
+      <RelatedProducts single title="Other Wearable Models">
+        {wrist ? (
+          <CompactLinkCard title="YS01 · Infant Pulse Oximeter" description="Foot-worn sensor for infants" href="/products/wearable-monitoring/ys01" />
+        ) : (
+          <CompactLinkCard title="YW01 · Wrist Pulse Oximeter" description="Wrist display with a wired finger probe" href="/products/wearable-monitoring/yw01"
+            image={{ src: "/products/wearable/yw01-wrist-oximeter-with-probe.webp", alt: "" }} />
+        )}
+      </RelatedProducts>
     </main>
   );
 }

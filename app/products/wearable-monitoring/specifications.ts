@@ -48,3 +48,15 @@ export const yw01Specs = [
     ],
   },
 ] as const;
+
+export const ys01Specs = [
+  {
+    title: "Product Identification",
+    rows: [
+      ["Model", "YS01"],
+      ["Product type", "Infant foot-worn pulse oximeter"],
+      ["Wearing position", "Foot"],
+      ["Measurement", "SpO₂"],
+    ],
+  },
+] as const;

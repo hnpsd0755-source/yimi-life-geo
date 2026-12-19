@@ -15,7 +15,7 @@ export const bloodPressureMonitorModels = [
   },
   {
     model: "YP7202",
-    detail: "White front panel shown with its display lit",
+    detail: "White front panel with dark digits",
     image: "/products/blood-pressure/yp7202.webp",
     frontImage: "/products/blood-pressure/yp7202-front.webp",
     sideImage: "/products/blood-pressure/yp7202-side.webp",

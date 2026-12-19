@@ -38,10 +38,11 @@ export const odmProductFamilies = [
   { product: "blood-pressure-monitor", label: "Blood Pressure Monitors", scope: odmDeviceScope },
 ] as const satisfies readonly { product: ProductKey; label: string; scope: string }[];
 
-export function getProductInquiryHref(product: ProductKey, interest?: string, request?: "module-documents" | "odm") {
+export function getProductInquiryHref(product: ProductKey, interest?: string, request?: "documents" | "module-documents" | "odm" | "sample" | "quote", color?: string) {
   const query = new URLSearchParams({ product });
   if (interest) query.set("interest", interest);
   if (request) query.set("request", request);
+  if (color) query.set("color", color);
   return `/contact?${query}#project-inquiry`;
 }
 

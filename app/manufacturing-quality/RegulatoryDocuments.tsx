@@ -4,10 +4,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { EvidenceCard } from "@/components/cards/EvidenceCard";
 import { useState } from "react";
-import { fdaK240092ModelNames } from "@/data/regulatoryRecords";
+import { fdaK240092ModelNames, regulatoryFiles, regulatoryDirectory as documentDirectory } from "@/data/regulatoryRecords";
 import { getPulseOximeterDetailHref, pulseOximeterModels } from "@/data/pulseOximeterModels";
-
-const documentDirectory = "/manufacturing-quality/documents";
 
 type DocumentDetails = {
   id: string;
@@ -42,7 +40,7 @@ const credentialDocuments: (DocumentDetails & { market: string; products: string
     id: "eu-mdr-documentation",
     market: "eu",
     products: ["pulse-oximeter", "blood-pressure-monitor"],
-    fileName: "eu-mdr-qms",
+    fileName: regulatoryFiles.euScope,
     title: "EU MDR Quality Management System Certificate",
     number: "FI26/1008021",
     issuer: "SGS Fimko Oy",
@@ -52,15 +50,15 @@ const credentialDocuments: (DocumentDetails & { market: string; products: string
     imageWidth: 557,
     pages: 3,
     reference: {
-      href: `${documentDirectory}/eu-mdr-qms.pdf#page=3`,
-      label: "View device scope (page 3)",
+      href: `${documentDirectory}/${regulatoryFiles.euScope}.pdf#page=3`,
+      label: "View Device Scope (PDF, page 3)",
     },
   },
   {
     id: "fda-documentation",
     market: "us",
     products: ["pulse-oximeter"],
-    fileName: "fda-k240092-letter",
+    fileName: regulatoryFiles.fda,
     title: "U.S. FDA 510(k) Decision Letter",
     number: "K240092",
     issuer: "U.S. Food and Drug Administration",
@@ -81,7 +79,7 @@ const credentialDocuments: (DocumentDetails & { market: string; products: string
     id: "china-documentation",
     market: "china",
     products: ["pulse-oximeter"],
-    fileName: "cn-fingertip-registration",
+    fileName: regulatoryFiles.fingertip,
     title: "China Registration: Fingertip Pulse Oximeter",
     number: "粤械注准20242070721",
     issuer: "Guangdong Medical Products Administration",
@@ -95,7 +93,7 @@ const credentialDocuments: (DocumentDetails & { market: string; products: string
     id: "china-handheld-documentation",
     market: "china",
     products: ["pulse-oximeter"],
-    fileName: "cn-handheld-registration",
+    fileName: regulatoryFiles.handheld,
     title: "China Registration: Handheld Pulse Oximeter",
     number: "粤械注准20252070501",
     issuer: "Guangdong Medical Products Administration",
@@ -109,7 +107,7 @@ const credentialDocuments: (DocumentDetails & { market: string; products: string
     id: "china-blood-pressure-documentation",
     market: "china",
     products: ["blood-pressure-monitor"],
-    fileName: "cn-blood-pressure-registration",
+    fileName: regulatoryFiles.bloodPressure,
     title: "China Registration: Upper Arm Electronic Blood Pressure Monitor",
     number: "粤械注准20262070786",
     issuer: "Guangdong Medical Products Administration",
@@ -172,7 +170,7 @@ function DocumentCard({
           </p>
           {document.catalogModels && document.catalogModels.length > 0 && (
             <details className="mt-3 rounded-lg border border-slate-200 bg-slate-50">
-              <summary className="cursor-pointer px-3 py-2.5 text-sm font-semibold text-slate-900">
+              <summary className="min-h-11 cursor-pointer px-3 py-3 text-sm font-semibold text-slate-900">
                 FDA-listed models with product pages
               </summary>
               <ul className="flex flex-wrap gap-x-4 border-t border-slate-200 px-3 text-sm">
@@ -238,7 +236,7 @@ function DocumentCard({
 
 export function QualitySystemDocuments() {
   return (
-    <section id="quality-system" aria-labelledby="quality-system-title" className="site-container scroll-mt-28 pb-12 lg:pb-16">
+    <section id="quality-system" aria-labelledby="quality-system-title" className="site-container scroll-mt-28 pb-8 sm:pb-12 lg:pb-16">
       <h2 id="quality-system-title" className="mb-5 text-3xl font-semibold tracking-tight text-slate-950">
         Quality System
       </h2>
@@ -257,11 +255,14 @@ export function RegulatoryDocuments() {
     (market === "all" || document.market === market),
   );
   return (
-    <section id="credential-documents" className="site-container scroll-mt-28 pb-12 lg:pb-16">
+    <section id="credential-documents" className="site-container scroll-mt-28 pb-8 sm:pb-12 lg:pb-16">
       <div id="model-documentation" className="mb-6 scroll-mt-28">
-        <h2 className="text-3xl font-semibold tracking-tight text-slate-950">
-          Regulatory Documents
-        </h2>
+        <div className="flex flex-wrap items-center justify-between gap-x-4">
+          <h2 className="text-3xl font-semibold tracking-tight text-slate-950">
+            Regulatory Documents by Market
+          </h2>
+          <Link href="#documents-by-model" className="text-link underline">Browse by model <span aria-hidden="true" className="ml-2">↑</span></Link>
+        </div>
         <p className="mt-2 text-sm leading-6 text-slate-600">
           25+ FDA / MDR / NMPA certified models. Check the relevant document for the model and market you are evaluating.
         </p>
@@ -301,11 +302,12 @@ export function RegulatoryDocuments() {
 
       {matchingDocuments.length === 0 && (
         <p className="rounded-xl border border-slate-200 bg-white p-4 text-sm text-slate-700">
-          No documents are listed for this combination. Change a filter or request model documents below.
+          No documents are listed for this combination. Change a filter or{" "}
+          <Link href="/contact?request=quality-documents#project-inquiry" className="text-link underline">request documents for your market</Link>.
         </p>
       )}
 
-      <div className="grid gap-5 md:grid-cols-2">
+      <div className="site-card-grid md:grid-cols-2">
         {matchingDocuments.map((document) => (
           <DocumentCard
             key={document.id}

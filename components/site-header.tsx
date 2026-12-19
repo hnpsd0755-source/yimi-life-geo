@@ -58,6 +58,13 @@ const productLinks = [
   },
 ];
 
+const mainLinks = [
+  { label: "OEM/ODM", href: "/oem-odm" },
+  { label: "Manufacturing & Quality", href: "/manufacturing-quality" },
+  { label: "Insights", href: "/resources" },
+  { label: "About", href: "/about" },
+];
+
 type DesktopMenu = "products" | null;
 
 function isPathActive(pathname: string, href: string) {
@@ -69,7 +76,7 @@ function isPathActive(pathname: string, href: string) {
 
   if (
     path === "/products/pulse-oximeter" &&
-    ["/products/handheld-pulse-oximeter", "/products/pediatric-pulse-oximeter", "/products/wearable-monitoring"].some(
+    ["/products/fingertip-pulse-oximeter", "/products/handheld-pulse-oximeter", "/products/pediatric-pulse-oximeter", "/products/wearable-monitoring"].some(
       (category) => pathname === category || pathname.startsWith(`${category}/`),
     )
   ) {
@@ -99,10 +106,17 @@ function DesktopDropdown({
   onNavigate: () => void;
 }) {
   return (
-    <div className="relative">
+    <div
+      className="relative"
+      onBlur={(event) => {
+        if (open && event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) {
+          onNavigate();
+        }
+      }}
+    >
       <button
         type="button"
-        aria-haspopup="menu"
+        aria-controls="product-links"
         aria-expanded={open}
         data-active={active || undefined}
         onClick={onToggle}
@@ -115,12 +129,11 @@ function DesktopDropdown({
       <div
         className={`${open ? "visible pointer-events-auto opacity-100" : "invisible pointer-events-none opacity-0"} absolute top-full z-50 w-[280px] pt-3 transition duration-150 ${align === "right" ? "right-0" : "left-0"}`}
       >
-        <div role="menu" className="grid rounded-lg border border-slate-200 bg-white p-2 whitespace-normal shadow-xl ring-1 ring-black/5">
+        <div id="product-links" className="grid rounded-lg border border-slate-200 bg-white p-2 whitespace-normal shadow-xl ring-1 ring-black/5">
           {links.map((item) => (
             <Link
               key={item.href}
               href={item.href}
-              role="menuitem"
               aria-current={isPathActive(pathname, item.href) ? "page" : undefined}
               onClick={onNavigate}
               className="nav-menu-item"
@@ -142,7 +155,7 @@ function MobileSection({
   children: React.ReactNode;
 }) {
   return (
-    <div className="border-t border-slate-100 pt-3">
+    <div className="border-t border-slate-100 pt-3 first:border-0 first:pt-0">
       <p className="px-3 text-xs font-semibold text-slate-500">{title}</p>
       <div className="mt-2 grid gap-1">{children}</div>
     </div>
@@ -177,7 +190,6 @@ export function SiteHeader() {
   const headerRef = useRef<HTMLElement>(null);
   const mobileMenuRef = useRef<HTMLDetailsElement>(null);
   const [openMenu, setOpenMenu] = useState<DesktopMenu>(null);
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const closeMobileMenu = () => {
     if (mobileMenuRef.current) {
@@ -211,6 +223,7 @@ export function SiteHeader() {
 
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
+        headerRef.current?.querySelector<HTMLButtonElement>('button[aria-expanded="true"]')?.focus();
         setOpenMenu(null);
 
         if (mobileMenuRef.current?.open) {
@@ -220,10 +233,17 @@ export function SiteHeader() {
       }
     };
 
+    const desktop = window.matchMedia("(min-width: 48rem)");
+    const resetMenus = () => {
+      setOpenMenu(null);
+      closeMobileMenu();
+    };
+    desktop.addEventListener("change", resetMenus);
     document.addEventListener("pointerdown", handlePointerDown);
     document.addEventListener("keydown", handleKeyDown);
 
     return () => {
+      desktop.removeEventListener("change", resetMenus);
       document.removeEventListener("pointerdown", handlePointerDown);
       document.removeEventListener("keydown", handleKeyDown);
     };
@@ -234,14 +254,9 @@ export function SiteHeader() {
   return (
     <header
       ref={headerRef}
-      onBlur={(event) => {
-        if (!event.currentTarget.contains(event.relatedTarget as Node | null)) {
-          setOpenMenu(null);
-        }
-      }}
       className="sticky top-0 z-50 border-b border-slate-200 bg-white/94 backdrop-blur-xl"
     >
-      <nav className="site-container flex items-center justify-between gap-4 py-3.5 sm:max-lg:flex-wrap sm:max-lg:gap-y-0 sm:max-lg:py-1" aria-label="Main navigation">
+      <nav className="site-container flex items-center justify-between gap-2 py-2.5 lg:gap-4 lg:py-3.5" aria-label="Main navigation">
         <Link
           href="/"
           onClick={closeAllMenus}
@@ -254,13 +269,13 @@ export function SiteHeader() {
             width={3041}
             height={649}
             sizes="148px"
-            className="h-auto w-[148px]"
+            className="h-auto w-[112px] min-[360px]:w-[148px] md:max-lg:w-[120px]"
             preload
           />
-          <p className="text-xs font-medium text-slate-500">Medical Device OEM/ODM</p>
+          <p className="hidden text-xs font-medium text-slate-600 min-[360px]:block md:max-lg:hidden">Medical Device OEM/ODM</p>
         </Link>
 
-        <div className="site-nav-links hidden items-center gap-1 whitespace-nowrap sm:flex sm:max-lg:basis-full sm:max-lg:justify-between sm:max-lg:gap-0">
+        <div className="site-nav-links hidden items-center gap-1 whitespace-nowrap md:flex md:max-lg:gap-0">
           <DesktopDropdown
             label="Products"
             links={productLinks}
@@ -273,112 +288,52 @@ export function SiteHeader() {
             onNavigate={closeAllMenus}
           />
 
-          <Link
-            href="/oem-odm"
-            aria-current={isPathActive(pathname, "/oem-odm") ? "page" : undefined}
-            onClick={closeAllMenus}
-            className="nav-item"
-          >
-            OEM/ODM
-          </Link>
-
-          <Link
-            href="/manufacturing-quality"
-            aria-current={isPathActive(pathname, "/manufacturing-quality") ? "page" : undefined}
-            onClick={closeAllMenus}
-            className="nav-item"
-          >
-            Manufacturing & Quality
-          </Link>
-
-          <Link
-            href="/resources"
-            aria-current={isPathActive(pathname, "/resources") ? "page" : undefined}
-            onClick={closeAllMenus}
-            className="nav-item"
-          >
-            Insights
-          </Link>
-
-          <Link
-            href="/about"
-            aria-current={isPathActive(pathname, "/about") ? "page" : undefined}
-            onClick={closeAllMenus}
-            className="nav-item"
-          >
-            About
-          </Link>
-
-          <Link
-            href="/contact"
-            aria-current={isPathActive(pathname, "/contact") ? "page" : undefined}
-            onClick={closeAllMenus}
-            className="button-primary whitespace-nowrap"
-          >
-            Contact
-            <ArrowIcon className="ml-2 h-4 w-4" />
-          </Link>
+          {mainLinks.map(({ label, href }) => (
+            <Link
+              key={href}
+              href={href}
+              aria-current={isPathActive(pathname, href) ? "page" : undefined}
+              onClick={closeAllMenus}
+              className="nav-item"
+            >
+              {label}
+            </Link>
+          ))}
         </div>
 
-        <details ref={mobileMenuRef} onToggle={(event) => setMobileMenuOpen(event.currentTarget.open)} className="relative sm:hidden">
-          <summary className="site-control flex cursor-pointer list-none items-center border border-slate-200 px-4 py-2 text-sm font-semibold text-slate-800">
+        <Link
+          href="/contact"
+          aria-current={pathname === "/contact" ? "page" : undefined}
+          onClick={closeAllMenus}
+          className="button-primary ml-auto md:ml-0"
+        >
+          Contact
+          <ArrowIcon className="ml-2 hidden h-4 w-4 lg:block" />
+        </Link>
+
+        <details
+          ref={mobileMenuRef}
+          className="relative md:hidden"
+          onBlur={(event) => {
+            if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) {
+              closeMobileMenu();
+            }
+          }}
+        >
+          <summary className="site-control flex cursor-pointer list-none items-center border border-slate-200 px-3 py-2 text-sm font-semibold text-slate-800">
             Menu
           </summary>
-
-          {mobileMenuOpen && <div className="absolute right-0 top-12 z-50 max-h-[82vh] w-[calc(100vw-3rem)] max-w-[340px] overflow-y-auto rounded-lg border border-slate-200 bg-white p-4 shadow-xl">
-            <div className="grid gap-2">
-              <MobileSection title="Products">
-                {productLinks.map((item) => (
-                  <MobileLink
-                    key={item.href}
-                    href={item.href}
-                    active={isPathActive(pathname, item.href)}
-                    onNavigate={closeAllMenus}
-                  >
-                    {item.label}
+          <div className="absolute right-0 top-12 z-50 grid max-h-[calc(100dvh-5rem)] w-[calc(100vw-3rem)] max-w-[340px] gap-2 overflow-y-auto overscroll-contain rounded-lg border border-slate-200 bg-white p-4 shadow-xl">
+            {[{ title: "Products", links: productLinks }, { title: "Main pages", links: mainLinks }].map(({ title, links }) => (
+              <MobileSection key={title} title={title}>
+                {links.map(({ label, href }) => (
+                  <MobileLink key={href} href={href} active={isPathActive(pathname, href)} onNavigate={closeAllMenus}>
+                    {label}
                   </MobileLink>
                 ))}
               </MobileSection>
-
-              <MobileSection title="Main pages">
-                <MobileLink
-                  href="/oem-odm"
-                  active={isPathActive(pathname, "/oem-odm")}
-                  onNavigate={closeAllMenus}
-                >
-                  OEM/ODM
-                </MobileLink>
-                <MobileLink
-                  href="/manufacturing-quality"
-                  active={isPathActive(pathname, "/manufacturing-quality")}
-                  onNavigate={closeAllMenus}
-                >
-                  Manufacturing & Quality
-                </MobileLink>
-                <MobileLink
-                  href="/resources"
-                  active={isPathActive(pathname, "/resources")}
-                  onNavigate={closeAllMenus}
-                >
-                  Insights
-                </MobileLink>
-                <MobileLink
-                  href="/about"
-                  active={pathname === "/about"}
-                  onNavigate={closeAllMenus}
-                >
-                  About
-                </MobileLink>
-                <MobileLink
-                  href="/contact"
-                  active={isPathActive(pathname, "/contact")}
-                  onNavigate={closeAllMenus}
-                >
-                  Contact
-                </MobileLink>
-              </MobileSection>
-            </div>
-          </div>}
+            ))}
+          </div>
         </details>
       </nav>
     </header>

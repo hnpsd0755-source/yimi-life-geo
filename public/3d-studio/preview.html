@@ -9,8 +9,9 @@
 </head>
 <body>
 <header><img src="brand.png" alt="YimiLife"><span>3D Customization Studio</span>
+<a class="oem-link" href="/oem-odm#customization-studio" target="_blank" rel="noopener" aria-label="Back to OEM/ODM (opens in a new tab)"><span aria-hidden="true">←</span> OEM/ODM</a>
 <button id="reset" aria-label="Reset design" title="Reset design"><svg viewBox="0 0 24 24"><path d="M3 4v6h6M3 10a9 9 0 1 1 2 8"/></svg><span>Reset</span></button>
-<button id="download" class="solid" disabled><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>Download<span> preview</span></button>
+<button id="download" aria-label="Download preview" disabled><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg><span>Download preview</span></button>
 </header>
 <main>
 <section class="stage" aria-label="Interactive model">
@@ -24,19 +25,29 @@
 </section>
 <aside>
 <nav class="segments" aria-label="Design sections"><button aria-pressed="true">Colors</button><button>Logo</button><button>Summary</button></nav>
+<div class="order-bar">
+  <div id="moq" role="status" aria-atomic="true">
+    <span>Estimated MOQ</span>
+    <strong id="moq-value">…</strong>
+    <p id="moq-reason"></p>
+  </div>
+  <a class="solid" id="quote" target="_blank" rel="opener" aria-label="Request a quote for this configuration (opens in a new tab)">Request a Quote <span aria-hidden="true">↗</span></a>
+</div>
 <section id="colors" class="panel">
-<h2>Color palettes</h2><div id="palettes"></div>
+<h2>Color palettes</h2>
+<button id="standard" aria-pressed="true"><span class="chip"></span>Standard colors</button>
+<div id="palettes"></div>
 <h2>Customize colors</h2>
 <div id="regions"></div>
 <label class="match"><input type="checkbox" id="match-lens" checked> Match button to lens</label>
-<div class="note">Upper and lower shells change together. Both middle frame pieces share a separate color.</div>
+<div class="note">Upper and lower shells change together. Both middle frame pieces share a separate color. We quote independent button colors separately.</div>
 <button class="next solid" data-to="1">Add your logo <span>→</span></button>
 </section>
 <section id="branding" class="panel" hidden>
 <h2>Logo on the lens</h2>
 <p>Preview your brand above the display, in place of the standard OXIMETER print.</p>
 <div id="method" class="segments"><button aria-pressed="true">Brand name</button><button>Upload logo</button></div>
-<div id="typed"><label>Brand name<input id="brand" type="text" maxlength="32" value="YOUR BRAND" autocomplete="off"></label></div>
+<div id="typed"><label>Brand name<input id="brand" type="text" maxlength="32" placeholder="Your brand name" autocomplete="off"></label></div>
 <div id="uploaded" hidden><label>Logo file<input id="file" type="file" accept="image/png,image/jpeg"></label>
 <small>PNG or JPG · Up to 5 MB. A transparent PNG works best. Your file stays in this browser.</small>
 <p role="status" id="message"></p>
@@ -49,11 +60,21 @@
 <section class="panel" id="summary" hidden>
 <h2>Your configuration</h2>
 <div id="review"></div>
-<a class="next solid" id="quote" target="_blank" rel="opener" href="/contact?interest=YM403&amp;request=quote#project-inquiry">Request a Custom Quote <span aria-hidden="true">↗</span></a>
 <p class="note" id="quote-info">Review your design details in the quote form before submitting.</p>
 <div class="actions"><button id="copy">Copy configuration</button><button data-to="0">Edit colors</button></div>
-<div class="terms"><strong>Typical customization MOQ · 3,000 units</strong>
-<p>For housing colors, lens colors or logo printing. Smaller orders may incur extra charges.</p></div>
+<div class="terms" id="ordering-terms">
+<details><summary>All minimum order quantities</summary>
+<p><b data-tier="standard">100 units</b> · Standard product without customization</p>
+<p><b data-tier="branding">1,000 units</b> · Logo printing, startup logo, custom lens color or custom box and manual</p>
+<p><b data-tier="housing">3,000 units</b> · Custom housing or middle frame color, with or without logo and packaging</p>
+<p>We quote independent button colors separately. A button matched to the lens follows the lens MOQ.</p>
+</details>
+<p>Smaller orders may incur extra charges based on actual customization costs.</p>
+<p><strong>Lead times</strong></p>
+<p>We confirm custom sample and OEM production times for each project. Custom sample timing starts when you approve the artwork.</p>
+<p>Standard samples take 3 business days from the day after we confirm your sample request. Standard bulk orders take 21 business days after receipt of advance payment.</p>
+<p>Shipping time is excluded. We confirm rush orders separately.</p>
+</div>
 <p class="note">On-screen colors are approximate. Our team will review Pantone references and confirm production feasibility before sampling.</p>
 
 </section>

@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { CapabilityCard } from "@/components/cards/CapabilityCard";
 import { notFound } from "next/navigation";
-import { ModelRegulatoryLinks } from "@/components/products/ModelRegulatoryLinks";
-import { ProductPageHero } from "@/components/products/ProductPageHero";
 import { ModelPhotoGallery } from "@/components/products/pulse-oximeter/ModelPhotoGallery";
+import { relatedModels } from "@/data/relatedProducts";
 import { bloodPressureMonitorModels, getBloodPressureMonitorDetailHref } from "@/data/bloodPressureMonitorModels";
 import { getProductInquiryHref } from "@/data/productInquiries";
+import { CompactLinkCard } from "@/components/cards/CompactLinkCard";
+import { ProductDetailIntro, RelatedProducts } from "@/components/products/ProductTemplates";
 
 type Props = { params: Promise<{ model: string }> };
 
@@ -25,7 +25,7 @@ function getModel(slug: string) {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { model, detail, image } = getModel((await params).model);
   const title = `${model} Upper-Arm Blood Pressure Monitor | YimiLife`;
-  const description = `See the ${model} upper-arm blood pressure monitor from three angles. ${detail}. Review cuff options and request a private-label quote.`;
+  const description = `See the ${model} upper-arm blood pressure monitor from three angles. ${detail}. View shared specifications or request a private-label quote.`;
   const url = getBloodPressureMonitorDetailHref(model);
   return {
     title,
@@ -44,42 +44,39 @@ export default async function BloodPressureMonitorDetailPage({ params }: Props) 
     { label: "Side Angle", src: sideImage, alt: `${model} monitor housing from the side` },
   ];
 
+  const gallery = (
+    <>
+      <ModelPhotoGallery key={model} model={model} photos={photos} />
+      {model === "YP7202" && <p className="mt-2 text-sm text-copy">The display is lit in these photos.</p>}
+      <Link href="/products/blood-pressure-monitor#cuff-options" className="text-link mt-1 gap-2">Standard &amp; Optional Cuff Sizes <span aria-hidden="true">→</span></Link>
+    </>
+  );
+  const quote = getProductInquiryHref("blood-pressure-monitor", model, "quote");
+
   return (
     <main className="bg-white text-ink">
-      <ProductPageHero
+      <ProductDetailIntro
+        model={model}
+        category={{ title: "Blood Pressure Monitors", href: "/products/blood-pressure-monitor" }}
         title={productName}
-        description={`${detail}.`}
-        media={<ModelPhotoGallery key={model} model={model} photos={photos} />}
-      >
-        <Link href={getProductInquiryHref("blood-pressure-monitor", model)} className="button-primary">Request a Quote</Link>
-        <Link href="/products/blood-pressure-monitor#bp-specification" className="button-secondary">View Specifications</Link>
-      </ProductPageHero>
-      <div className="site-section-compact site-container grid gap-4 md:grid-cols-2 lg:gap-5">
-        <CapabilityCard
-          id="technical-specifications"
-          as="section"
-          heading="h2"
-          titleId="specification-title"
-          title="Cuff Sizes"
-          description="Choose a cuff for a 22–32 cm or 22–36 cm arm circumference. Include your preferred size when requesting a sample or quote."
-        />
-        <CapabilityCard
-          id="model-documents"
-          as="section"
-          heading="h2"
-          titleId="model-documentation-title"
-          title="Model Documentation"
-          description={`The records below list ${model}. Ask which documents apply to your brand and destination market.`}
-        >
-          <ModelRegulatoryLinks model={model} />
-        </CapabilityCard>
-      </div>
-      <nav className="border-t border-line bg-canvas" aria-label="More blood pressure monitor resources">
-        <div className="site-container flex flex-wrap gap-x-6 gap-y-1 py-4">
-          <Link href="/products/blood-pressure-monitor#bp-platforms" className="inline-flex min-h-11 items-center text-sm font-semibold text-brand-800 underline underline-offset-4">Compare All Blood Pressure Monitors</Link>
-          <Link href="/oem-odm#existing-model-oem" className="inline-flex min-h-11 items-center text-sm font-semibold text-brand-800 underline underline-offset-4">View OEM Customization</Link>
-        </div>
-      </nav>
+        description={detail + "."}
+        gallery={gallery}
+        specificationsHref="/products/blood-pressure-monitor#bp-specification"
+        quote={quote}
+        sample={getProductInquiryHref("blood-pressure-monitor", model, "sample")}
+        documents={{ href: "/products/blood-pressure-monitor#model-documents", kind: "shared" }}
+      />
+      <RelatedProducts>
+        {relatedModels(bloodPressureMonitorModels, model).map((item) => (
+          <CompactLinkCard
+            key={item.model}
+            href={getBloodPressureMonitorDetailHref(item.model)}
+            title={item.model + " · Upper-Arm Monitor"}
+            description={item.detail}
+            image={{ src: item.image, alt: "" }}
+          />
+        ))}
+      </RelatedProducts>
     </main>
   );
 }

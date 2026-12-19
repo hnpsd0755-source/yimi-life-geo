@@ -234,7 +234,6 @@ export const pulseOximeterModels: PulseOximeterModel[] = [
     appearanceName: "Professional Fingertip Design",
     appearanceDescription: "Major YM01-derived update with a clean professional style.",
     displayType: "LED",
-    displaySize: "LED, size not restricted",
     platform: "YM10",
     bluetooth: "No",
     sound: "No",
@@ -251,7 +250,6 @@ export const pulseOximeterModels: PulseOximeterModel[] = [
     appearanceName: "Professional Fingertip Design",
     appearanceDescription: "Major YM01-derived update with a clean professional style.",
     displayType: "OLED/TFT",
-    displaySize: "OLED/TFT, size not restricted",
     platform: "YM21",
     bluetooth: "Optional",
     sound: "Yes",
@@ -425,11 +423,12 @@ export function getPulseOximeterDetailHref(modelCode: string) {
   return `/products/pulse-oximeter/${modelCode.toLowerCase()}`;
 }
 
-export function getPulseOximeterInquiryHref(selection?: string, request?: "sample" | "quote") {
+export function getPulseOximeterInquiryHref(selection?: string, request?: "sample" | "quote" | "quality-documents", appearance?: string) {
   const query = new URLSearchParams();
   if (selection) query.set("interest", selection);
   else query.set("product", "pulse-oximeter");
   if (request) query.set("request", request);
+  if (appearance) query.set("appearance", appearance);
   return `/contact?${query}#project-inquiry`;
 }
 

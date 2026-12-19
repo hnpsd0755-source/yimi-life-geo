@@ -4,48 +4,42 @@ import Link from "next/link";
 export function InsightCard({
   title,
   image,
-  imageAlt = "",
-  category,
+  imageAlt,
   href,
   description,
   containImage,
-  related,
-  status,
 }: {
   title: string;
-  image?: string;
-  imageAlt?: string;
-  category?: string;
-  href?: string;
-  description?: string;
-  containImage?: boolean;
-  related?: { href: string; label: string };
-  status?: string;
+  image: string;
+  imageAlt: string;
+  href: string;
+  description: string;
+  containImage: boolean;
 }) {
-  const cover = image && (
-    <Image
-      src={image}
-      alt={imageAlt}
-      fill
-      sizes="(min-width: 1280px) 390px, (min-width: 1024px) 32vw, (min-width: 640px) 48vw, calc(100vw - 48px)"
-      className={containImage ? "object-contain p-3 mix-blend-multiply" : "object-cover"}
-    />
-  );
-
   return (
-    <article className="flex h-full min-w-0 flex-col border-b border-line pb-5">
-      {cover && <div className="relative aspect-video overflow-hidden rounded-xl bg-canvas">{cover}</div>}
-      {category && <p className="mt-3 text-xs font-semibold tracking-wide text-brand-800">{category}</p>}
-      <h2 className="mt-1.5 text-lg leading-snug font-semibold text-pretty sm:text-xl">
-        {href ? <Link href={href} className="underline-offset-4 hover:text-brand-800 hover:underline">{title}</Link> : title}
-      </h2>
-      {description && <p className="mt-2 text-sm leading-6 text-copy">{description}</p>}
-      {status && <p className="mt-2 text-xs text-muted">{status}</p>}
-      {related && (
-        <Link href={related.href} className="mt-auto inline-flex min-h-11 items-center pt-1 text-sm font-semibold text-brand-800 underline underline-offset-4">
-          {related.label}
-        </Link>
-      )}
+    <article className="h-full min-w-0">
+      <Link
+        href={href}
+        aria-label={title}
+        className="group flex h-full flex-col rounded-xl border border-line bg-white transition-colors hover:border-brand-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600"
+      >
+        <div className="relative aspect-video overflow-hidden rounded-t-xl border-b border-line bg-canvas">
+          <Image
+            src={image}
+            alt={imageAlt}
+            fill
+            sizes="(min-width: 1280px) 600px, (min-width: 640px) 48vw, calc(100vw - 48px)"
+            className={containImage ? "object-contain p-3" : "object-cover"}
+          />
+        </div>
+        <div className="flex flex-1 flex-col p-4 sm:p-5">
+          <h3 className="text-lg leading-snug font-semibold text-pretty group-hover:text-brand-800 sm:text-xl">{title}</h3>
+          <p className="mt-2 text-sm leading-6 text-copy">{description}</p>
+          <span className="mt-auto pt-4 text-sm font-semibold text-brand-800">
+            Read Guide <span aria-hidden="true" className="ml-1">→</span>
+          </span>
+        </div>
+      </Link>
     </article>
   );
 }

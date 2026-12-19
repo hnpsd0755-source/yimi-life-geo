@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { ProductCard } from "@/components/cards/ProductCard";
+import { ProductModelGrid, ProductTrail } from "@/components/products/ProductTemplates";
 import { ProductCategoryPage } from "@/components/products/ProductCategoryPage";
 import { SpecificationTable } from "@/components/products/ProductSpecifications";
 import { getProductInquiryHref } from "@/data/productInquiries";
@@ -7,7 +7,7 @@ import { siteUrl } from "@/data/siteUrl";
 import { clinicalThermometersCategory, clinicalThermometersHref, getThermometerDetailHref, thermometerModels } from "@/data/thermometerModels";
 
 const title = "Clinical Thermometers | YimiLife OEM/ODM";
-const description = "Compare YimiLife wearable temperature patches YT101 and YT102 and request model information for your OEM/ODM project.";
+const description = "Compare YimiLife YT101, YT102 and YT103 wearable temperature patches for continuous underarm monitoring, including probe designs, reading times and display options.";
 const canonical = siteUrl(clinicalThermometersHref);
 
 export const metadata: Metadata = {
@@ -18,53 +18,87 @@ export const metadata: Metadata = {
 };
 
 const purchasingFaq = [
-  { question: "What is the difference between YT101 and YT102?", answer: "YT101 has a compact, panda-shaped housing. YT102 has an extended probe and a cat motif." },
-  { question: "How do I obtain technical specifications?", answer: "Request the specification sheet for YT101 or YT102. Include your destination market and any documentation you need for evaluation." },
-  { question: "How do I start a private-label thermometer project?", answer: "Share the model, destination market, estimated quantity and branding requirements so we can review the available options." },
+  {
+    question: "What is the minimum order quantity (MOQ)?",
+    answer: "We confirm the MOQ for each model and project. Please tell us which model you need and whether you want a custom logo, housing color or packaging.",
+  },
+  {
+    question: "What are the sample and production lead times?",
+    answer: "We confirm sample and production lead times separately based on the model, order quantity and customization requirements. Please include your target delivery date in your inquiry.",
+  },
+  {
+    question: "What are the differences between YT101, YT102 and YT103?",
+    answer: (
+      <>
+        <div className="hidden sm:block [&_th:first-child]:w-1/5 [&_th:nth-child(2)]:w-3/10">
+          <SpecificationTable
+            title="Wearable temperature patch comparison"
+            columns={["Model", "Design", "Key Benefits"]}
+            rows={thermometerModels.map(({ model, design, benefits }) => ({
+              key: model, label: model, values: [design, benefits],
+            }))}
+          />
+        </div>
+        <dl className="divide-y divide-line sm:hidden">
+          {thermometerModels.map(({ model, design, benefits }) => (
+            <div key={model} className="py-3 first:pt-0 last:pb-0">
+              <dt className="font-medium text-ink"><strong>{model}</strong> · {design}</dt>
+              <dd className="mt-1">{benefits}</dd>
+            </div>
+          ))}
+        </dl>
+      </>
+    ),
+  },
+  {
+    question: "How accurate are your wearable temperature patches?",
+    answer: "For accuracy specifications, please tell us which model and temperature range you need to evaluate. We can then confirm the applicable accuracy limits and which test documents are available for review.",
+  },
+  {
+    question: "Can YimiLife support local product registration under my own brand?",
+    answer: "Please share your target market, model and registration checklist. We’ll review which documents and support we can provide for your private-label project and confirm any applicable fees.",
+  },
+  {
+    question: "Are the temperature patches reusable?",
+    answer: "Yes. The temperature monitoring device is reusable, and replacement adhesive patches can be purchased separately.",
+  },
+  {
+    question: "What is the warranty period?",
+    answer: <>The main unit and charging base are covered by a <strong>12-month warranty</strong> from the date of shipment. Adhesive patches and other consumables are excluded.</>,
+  },
 ];
 
 export default function ClinicalThermometersPage() {
   return (
     <ProductCategoryPage
       title={clinicalThermometersCategory}
-      description="Compare two wearable temperature patches for OEM/ODM projects."
+      description="Compare three wearable temperature patches for continuous underarm temperature monitoring."
+      breadcrumbs={<ProductTrail current={clinicalThermometersCategory} />}
       modelsId="thermometer-models"
       modelCards={
-        <div className="grid max-w-5xl gap-4 sm:grid-cols-2 sm:gap-5">
-          {thermometerModels.map(({ model, description: modelDescription, photos }) => (
-            <ProductCard
-              key={model}
-              title={model}
-              description={modelDescription}
-              heading="h2"
-              image={{ src: photos[0].src, alt: photos[0].alt, sizes: "(min-width: 1100px) 502px, (min-width: 640px) 46vw, calc(100vw - 48px)" }}
-              href={getThermometerDetailHref(model)}
-              linkLabel="View Details"
-              linkAriaLabel={"View details for " + model}
-              imageLinkLabel={"Open " + model + " product details"}
-              inquiry={{ href: getProductInquiryHref("wearable-temperature-patch", model), label: "Request Information", ariaLabel: "Request information for " + model }}
-            />
-          ))}
-        </div>
+        <ProductModelGrid models={thermometerModels.map(({ model, design, photos, firstReadingSeconds, standalone }) => ({
+          model, image: photos[0].src, alt: photos[0].alt,
+          description: <>
+            <p>First stable reading · <strong className="text-ink">{firstReadingSeconds} s</strong></p>
+            <p>Standalone use · <strong className="text-ink">{standalone ? "Yes" : "No"}</strong></p>
+            <p className="mt-1 text-brand-800">{design}</p>
+          </>,
+          href: getThermometerDetailHref(model),
+          quote: getProductInquiryHref("wearable-temperature-patch", model, "quote"),
+        }))} />
       }
       specifications={
-        <SpecificationTable title="Thermometer Configurations" rows={[
-          { key: "format", label: "Product format", values: ["Wearable temperature patch"] },
-          { key: "yt101", label: "YT101 design", values: ["Compact housing"] },
-          { key: "yt102", label: "YT102 design", values: ["Extended probe"] },
-        ]} />
+        <div className="[&_th:first-child]:w-1/4 max-sm:[&_th]:px-2 max-sm:[&_td]:px-2">
+          <SpecificationTable
+            title="Temperature patch specifications"
+            columns={["Model", "Time to First Stable Reading", "Standalone Use"]}
+            rows={thermometerModels.map(({ model, firstReadingSeconds, standalone }) => ({
+              key: model, label: model, values: [firstReadingSeconds + " seconds", standalone ? "Yes" : "No"],
+            }))}
+            note={{ id: "standalone-note", text: "Standalone models measure and display temperature without a base unit or smartphone app." }}
+          />
+        </div>
       }
-      privateLabel={{
-        description: "Share your model, destination market, estimated order quantity and branding needs to review the available private-label options.",
-        links: [{ label: "OEM Customization", href: "/oem-odm#existing-model-oem" }],
-      }}
-      documents={{
-        description: "Request the model specification sheet and applicable documents for your destination market.",
-        links: thermometerModels.map(({ model }) => ({
-          label: "Request " + model + " documents",
-          href: getProductInquiryHref("wearable-temperature-patch", model),
-        })),
-      }}
       faq={purchasingFaq}
     />
   );

@@ -18,12 +18,12 @@ export const pediatricPulseOximeterDesigns = {
 const pediatricDetailPhotos = {
   YM601: [
     ...pediatricPulseOximeterDesigns.YM601,
-    { label: "Panda top view", src: `${pulseOximeterImageDirectory}/YM601/panda-top.webp` },
-    { label: "Frog top view", src: `${pulseOximeterImageDirectory}/YM601/frog-top.webp` },
+    { label: "Panda top view", design: "Panda", src: `${pulseOximeterImageDirectory}/YM601/panda-top.webp` },
+    { label: "Frog top view", design: "Frog", src: `${pulseOximeterImageDirectory}/YM601/frog-top.webp` },
   ],
   YM603: [
     ...pediatricPulseOximeterDesigns.YM603,
-    { label: "Elephant side view", src: `${pulseOximeterImageDirectory}/YM603/elephant-side.webp` },
+    { label: "Elephant side view", design: "Blue elephant", src: `${pulseOximeterImageDirectory}/YM603/elephant-side.webp` },
   ],
 } as const;
 
@@ -50,7 +50,7 @@ type AlternateView = readonly [view: "Side view" | "Top view", file: string];
 
 const alternateViews: Partial<Record<keyof typeof pulseOximeterImages, readonly AlternateView[]>> = {
   YM101: [["Side view", "YM101/ym101-side-v01.png"], ["Top view", "YM101/ym101-top-v01.png"]],
-  YM103: [["Side view", "YM103/ym103-side-v01.png"], ["Top view", "YM103/ym103-top-v01.png"]],
+  YM103: [["Top view", "YM103/ym103-top-v01.png"], ["Side view", "YM103/ym103-side-v01.png"]],
   YM111: [["Side view", "YM111/YM111(color)-side-v01.png"], ["Top view", "YM111/YM111(color)-top-v01.png"]],
   YM201: [["Side view", "YM201/ym201-oled-side-20261013-p1.webp"], ["Top view", "YM201/ym201-oled-top-20261013-p1.webp"]],
   YM211: [["Side view", "YM211/ym211(TFT)-side-v01.png"], ["Top view", "YM211/ym211(TFT)-top-v01.png.png"]],

@@ -1,3 +1,7 @@
+import { customTiming, fingertipMinimums, shippingNote, standardTiming } from "@/data/fingertipOrdering";
+import { expandedProjectWorkflowHref } from "@/data/oemWorkflowNavigation";
+import { fdaK240092ModelNames, regulatoryDirectory, regulatoryFiles } from "@/data/regulatoryRecords";
+
 export const pulseOximeterGuideSlugs = {
   fda: "verify-fda-510k-pulse-oximeter",
   manufacturing: "pulse-oximeter-manufacturing-process",
@@ -8,65 +12,77 @@ export function getBuyingGuideHref(slug: string) {
 }
 
 type GuideLink = { href: string; label: string };
+type GuidePhoto = { src: string; alt: string };
 
 type BuyingGuide = {
   slug: string;
   title: string;
   description: string;
-  image: { src: string; alt: string; fit: "cover" | "contain" };
-  sections: readonly { title: string; paragraphs: readonly string[]; links?: readonly GuideLink[] }[];
+  image: GuidePhoto & { fit: "cover" | "contain" };
+  record?: { number: string; date: string; url: string; pdf: string; modelCount: number };
+  sections: readonly {
+    id: string;
+    label: string;
+    title: string;
+    paragraphs: readonly string[];
+    links: readonly GuideLink[];
+    photo?: GuidePhoto;
+  }[];
 };
 
 export const pulseOximeterBuyingGuides: readonly BuyingGuide[] = [
   {
     slug: pulseOximeterGuideSlugs.fda,
     title: "How to Verify FDA 510(k) Clearance for a Pulse Oximeter",
-    description: "A private-label buyer’s guide to checking the FDA record, matching the model and reviewing the configuration before requesting a quote.",
+    description: "Use K240092 as an example to check the applicant, the exact model on your quote and the intended use.",
     image: {
-      src: "/manufacturing-quality/documents/fda-k240092-letter.webp",
-      alt: "First page of the FDA 510(k) decision letter K240092 for YimiLife pulse oximeters",
+      src: `${regulatoryDirectory}/${regulatoryFiles.fda}.webp`,
+      alt: "First page of the FDA 510(k) decision letter for K240092",
       fit: "contain",
+    },
+    record: {
+      number: "K240092",
+      date: "October 25, 2024",
+      url: "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K240092",
+      pdf: `${regulatoryDirectory}/${regulatoryFiles.fda}.pdf`,
+      modelCount: fdaK240092ModelNames.size,
     },
     sections: [
       {
-        title: "Find the original FDA record",
+        id: "record",
+        label: "FDA record",
+        title: "Check the original FDA record",
         paragraphs: [
-          "Ask the supplier for the 510(k) number and look up the record in Devices@FDA. Check the applicant, decision, device name and model list against the information in your proposal. Save the link and the decision letter alongside the specification you are evaluating.",
-          "YimiLife’s decision K240092 was issued on October 25, 2024, to Shenzhen Yimi Life Technology Co., Ltd. The FDA record lists 24 pulse oximeter models, including YM104, YM403 and YM503.",
+          "Ask the supplier for the 510(k) number. In the FDA database, match the applicant and device name to the supplier’s documents. Check the decision and its date, then save the record with your quote.",
         ],
-        links: [
-          { href: "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K240092", label: "Open K240092 in Devices@FDA" },
-          { href: "/manufacturing-quality#fda-documentation", label: "View the decision letter and links to listed models" },
-        ],
+        links: [{ href: "/manufacturing-quality#fda-documentation", label: "View the letter and listed models" }],
       },
       {
-        title: "Match the proposed model and configuration",
+        id: "model",
+        label: "Model & use",
+        title: "Match the model and intended use",
         paragraphs: [
-          "Use the exact model identifier on the quote, including any suffix. A product family or housing style can contain several models. Ask the supplier to identify the quoted configuration, including options such as the display or Bluetooth, and which documentation applies to it.",
-          "For example, a buyer considering YM403 can start with the model page, check the product configuration, then follow its regulatory links to the original records. Keep the proposed configuration with the inquiry so it can be reviewed together with the intended use.",
+          "Look for the full model number, including any suffix. For example, K240092 lists YM403. A similar housing or a shared product name alone cannot confirm that another model is covered.",
+          "Read the indications for use in the decision letter. Ask which documents apply to the exact display, connectivity options and intended use in your proposal.",
         ],
-        links: [{ href: "/products/pulse-oximeter/ym403", label: "See the YM403 model, specifications and documents" }],
+        links: [{ href: "/products/pulse-oximeter/ym403", label: "Review the YM403 configuration" }],
       },
       {
-        title: "Review branding and market responsibilities",
+        id: "private-label",
+        label: "Private label",
+        title: "Agree on labeling responsibilities",
         paragraphs: [
-          "For a private-label project, share the destination market, proposed brand and any changes to the product, carton, labels or instructions for use. Ask which records the supplier can provide and which documentation and labeling responsibilities each party will handle.",
-          "Use the FDA record to check the U.S. 510(k) decision and evaluate the proposed project against the documents for its destination market. YimiLife’s document library lets you open the relevant records by product and market.",
+          "Share your brand, destination market and proposed changes to the device, packaging or instructions. Agree in writing who will supply the documents and review the labels for that market.",
+          "A U.S. 510(k) record addresses the device and use it describes. Check the documentation for each additional market separately.",
         ],
-        links: [{ href: "/manufacturing-quality#model-documentation", label: "Browse model documents by market" }],
-      },
-      {
-        title: "Request a quote for the models you can use",
-        paragraphs: [
-          "Include your target market, estimated first-order quantity and any required features. If you already have a model in mind, add it to the request. If you are still comparing, YimiLife can recommend models and send an indicative quote for the proposed scope.",
-        ],
+        links: [{ href: "/manufacturing-quality#credential-documents", label: "Browse documents by market" }],
       },
     ],
   },
   {
     slug: pulseOximeterGuideSlugs.manufacturing,
     title: "Fingertip Pulse Oximeter Manufacturing Process",
-    description: "See what to review from incoming inspection and assembly to Fluke production calibration, batch traceability and private-label order approval.",
+    description: "Five checks for a private-label order, from approving a branded sample to agreeing on batch records and delivery terms.",
     image: {
       src: "/homepage/P2/selected/manufacturing-production-line.jpg",
       alt: "YimiLife assembly line at the Shenzhen manufacturing facility",
@@ -74,44 +90,58 @@ export const pulseOximeterBuyingGuides: readonly BuyingGuide[] = [
     },
     sections: [
       {
-        title: "Confirm the model and branded sample",
+        id: "sample",
+        label: "Sample",
+        title: "Approve the sample and artwork",
         paragraphs: [
-          "Start with the model and the configuration to be quoted. Confirm the housing color, logo, display and any selected features. The buyer can adapt YimiLife’s gift box template or supply its own artwork for print review and sampling.",
-          "Use the approved device and packaging samples to record the agreed appearance, gift box, instructions for use and labels. Resolve any revisions before approving production so the order, artwork and samples refer to the same configuration.",
+          "Keep the approved sample, artwork revision and written approval together. Check the model, display, housing color and logo against the order. Confirm the box, labels and instructions before production.",
         ],
-        links: [{ href: "/oem-odm?expand=project-workflow#project-workflow", label: "See the OEM customization process" }],
+        links: [
+          { href: expandedProjectWorkflowHref, label: "OEM customization process" },
+          { href: "/case-studies/private-label-pulse-oximeter-ym202", label: "YM202 packaging case" },
+        ],
       },
       {
-        title: "Review incoming inspection and assembly",
+        id: "assembly",
+        label: "Assembly",
+        title: "Check incoming parts and assembly",
         paragraphs: [
-          "At its Shenzhen facility, YimiLife uses incoming inspection, PCBA process control and assembly for its medical device manufacturing. For an OEM order, ask how the agreed model and options are identified in production, and which inspection records are available for your order.",
-          "An agreed sample gives purchasing teams a reference for reviewing the housing, labeling and packaging. The selected display, Bluetooth option and other model features belong in the order specification so the configuration is clear at release.",
+          "Ask how the factory identifies the parts for your order. For models with the same housing, check how the assembly team distinguishes display and Bluetooth options. Confirm which incoming inspection records you can review.",
         ],
-        links: [{ href: "/manufacturing-quality#manufacturing-operations", label: "View the Shenzhen manufacturing facility" }],
+        links: [{ href: "/manufacturing-quality#manufacturing-operations", label: "See the Shenzhen facility" }],
       },
       {
-        title: "Review production testing and calibration",
+        id: "calibration",
+        label: "Calibration",
+        title: "Review production test records",
         paragraphs: [
-          "YimiLife’s fingertip pulse oximeters are 100% calibrated with a Fluke simulator. Ask which functional checks and production verification records are available for the proposed model and configuration.",
-          "For purchasing review, match the agreed production checks to the order specification, and request model-specific performance documentation for the requirements of your market and intended use.",
+          "Ask for the checks and records available for your model. YimiLife calibrates each fingertip pulse oximeter with a Fluke simulator. Request clinical performance evidence separately.",
         ],
-        links: [{ href: "/manufacturing-quality#production-calibration", label: "View production testing and calibration" }],
+        photo: {
+          src: "/manufacturing-quality/test-workstations/pulse-oximeter.webp",
+          alt: "A technician checks fingertip pulse oximeters at the YimiLife production workstation",
+        },
+        links: [{ href: "/manufacturing-quality#production-calibration", label: "Production testing and calibration" }],
       },
       {
-        title: "Agree on batch traceability and outgoing checks",
+        id: "traceability",
+        label: "Traceability",
+        title: "Link the shipment to its batch",
         paragraphs: [
-          "Before approving the order, agree which configuration, artwork revision, labeling and packaging checks apply at release. Discuss the lot references and outgoing inspection records your team needs to link a shipment to its production batch.",
-          "If your team has its own sampling or traceability requirements, share them with the factory while the quote and inspection scope are being agreed.",
+          "Agree on the lot number and outgoing inspection records you need. Specify how to check labels and packaging against the approved artwork. Share any sampling requirements before the factory quotes the order.",
         ],
-        links: [{ href: "/manufacturing-quality#outgoing-inspection", label: "Review outgoing inspection and traceability" }],
+        links: [{ href: "/manufacturing-quality#outgoing-inspection", label: "Outgoing inspection and traceability" }],
       },
       {
-        title: "Plan the first private-label order",
+        id: "order-terms",
+        label: "MOQ & lead times",
+        title: "Confirm order quantities and lead times",
         paragraphs: [
-          "Standard fingertip orders start at 500 units. Standard samples take 3 days and production takes 21 days from receipt of advance payment. YimiLife confirms the private-label MOQ by model and the custom sample timing after artwork is finalized.",
-          "Provide your target market and estimated first-order quantity when you request a quote. You can specify a model or ask for a recommendation, and include branding or inspection requirements if you already have them.",
+          fingertipMinimums,
+          standardTiming,
+          `${customTiming} ${shippingNote}`,
         ],
-        links: [{ href: "/manufacturing-quality#ordering-terms", label: "Review ordering terms and lead times" }],
+        links: [{ href: "/manufacturing-quality#ordering-terms", label: "Review ordering terms" }],
       },
     ],
   },

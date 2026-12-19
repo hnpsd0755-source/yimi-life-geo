@@ -1,6 +1,7 @@
 import { siteUrl } from "@/data/siteUrl";
 import type { Metadata } from "next";
-import { ProductCard } from "@/components/cards/ProductCard";
+import Link from "next/link";
+import { ProductModelGrid, ProductTrail } from "@/components/products/ProductTemplates";
 import { ProductCategoryPage } from "@/components/products/ProductCategoryPage";
 import { SpecificationTable } from "@/components/products/ProductSpecifications";
 import { getProductInquiryHref } from "@/data/productInquiries";
@@ -17,10 +18,104 @@ export const metadata: Metadata = {
   openGraph: { title, description, url: canonical, siteName: "YimiLife", type: "website" },
 };
 
+const integrationLink = { label: "Explore Module Integration", href: "/oem-odm#joint-development" };
+
 const purchasingFaq = [
-  { question: "What devices can we discuss module integration for?", answer: "Typical projects include oxygen concentrators, ventilators, vital signs monitors and wearable devices. Share the host device, required measurements and intended use." },
-  { question: "What information do you need to assess a module interface?", answer: "Share the host connection, available space, power budget, required data outputs and optical sensor requirements. Interface specifications and verification scope are confirmed during technical review." },
-  { question: "What affects sample timing, MOQ and documentation?", answer: "Module configuration, integration requirements and the destination market determine which samples and documents are relevant. Include the anticipated order quantity and project schedule in your inquiry." },
+  {
+    question: "What is the minimum order quantity (MOQ) for SpO₂ modules?",
+    answer: (
+      <div className="space-y-3">
+        <p>We support orders at different stages of product development, from initial evaluation to mass production. The same MOQ policy applies to all four standard modules.</p>
+        <div className="[&_col:first-child]:w-3/5">
+          <SpecificationTable
+            title="Minimum order quantities for standard SpO₂ modules"
+            columns={["Order Type", "MOQ"]}
+            rows={[
+              { key: "samples", label: "Evaluation samples", values: ["1 unit"] },
+              { key: "pilot", label: "Pilot orders", values: ["20 units"] },
+              { key: "volume", label: "Volume orders", values: ["100 units"] },
+            ]}
+          />
+        </div>
+        <p>The MOQ for customized modules is confirmed on a project basis.</p>
+      </div>
+    ),
+  },
+  {
+    question: "Can I order samples for evaluation, and what are the lead times?",
+    answer: (
+      <div className="space-y-3">
+        <p>Yes. Evaluation samples are available with compatible SpO₂ probes, testing software and engineering support.</p>
+        <div className="max-sm:[&_col:first-child]:w-1/2 max-sm:[&_th]:px-2 max-sm:[&_td]:px-2">
+          <SpecificationTable
+            title="SpO₂ module sample and production lead times"
+            columns={["Order Type", "Lead Time"]}
+            rows={[
+              { key: "samples", label: "Standard samples", values: ["3 working days"] },
+              { key: "pilot", label: "Pilot orders", values: ["7 working days"] },
+              { key: "volume", label: "Standard volume orders", values: ["21 working days"] },
+              { key: "custom", label: "Customized modules", values: ["Confirmed on a project basis"] },
+            ]}
+          />
+        </div>
+        <p>Lead times exclude shipping. Rush orders are subject to individual confirmation.</p>
+      </div>
+    ),
+  },
+  {
+    question: "Which devices can your SpO₂ modules be integrated into?",
+    answer: (
+      <div className="space-y-2">
+        <p>Our SpO₂ modules can be evaluated for integration into:</p>
+        <ul className="list-disc space-y-1 pl-5">
+          <li>Oxygen concentrators</li>
+          <li>Ventilators</li>
+          <li>Vital signs monitors</li>
+          <li>Wearable devices</li>
+        </ul>
+        <p>Our engineering team can recommend a suitable module based on your application requirements.</p>
+      </div>
+    ),
+  },
+  {
+    question: "Do you supply compatible SpO₂ probes?",
+    answer: (
+      <div className="space-y-2">
+        <p>Yes. SpO₂ modules and compatible probes can be purchased <strong>together or separately</strong>.</p>
+        <p>We can also evaluate compatibility with your existing probes and discuss custom sensor requirements on a project basis.</p>
+      </div>
+    ),
+  },
+  {
+    question: "What technical and regulatory documents are available?",
+    answer: (
+      <div className="space-y-2">
+        <p>We provide module datasheets, communication protocols, mechanical drawings and integration guides.</p>
+        <p>Additional technical documentation and test reports to support your device registration are available on a project basis. Confidential documents require a <strong>signed NDA</strong>.</p>
+      </div>
+    ),
+  },
+  {
+    question: "Can the SpO₂ modules be customized for our devices?",
+    answer: (
+      <div className="space-y-2">
+        <p>Yes. We can customize the hardware, firmware and communication protocols to meet your device requirements. Specific customization requests are evaluated on a project basis.</p>
+        <p>Our engineering team provides technical support from sample evaluation through mass production.</p>
+        <Link href={integrationLink.href} className="text-link gap-2 underline">
+          {integrationLink.label} <span aria-hidden="true">→</span>
+        </Link>
+      </div>
+    ),
+  },
+  {
+    question: "Do you offer long-term supply and after-sales support?",
+    answer: (
+      <div className="space-y-2">
+        <p>Yes. We support long-term supply and ongoing technical assistance for OEM projects. Customers are notified in advance of significant product changes or planned discontinuation.</p>
+        <p>All SpO₂ modules come with a <strong>12-month warranty</strong> from the date of shipment. Warranty terms for probes are confirmed separately.</p>
+      </div>
+    ),
+  },
 ];
 
 export default function MonitoringModulesPage() {
@@ -28,22 +123,16 @@ export default function MonitoringModulesPage() {
     <ProductCategoryPage
       title={spo2ModulesCategory}
       description="Choose a module for integrating oxygen saturation and pulse rate data into your device."
+      breadcrumbs={<ProductTrail current={spo2ModulesCategory} />}
       modelsId="spo2-module"
       modelCards={
-        <div className="grid gap-4 min-[560px]:grid-cols-2 xl:grid-cols-4">
-          {spo2Modules.map((module) => (
-            <ProductCard
-              key={module.id}
-              id={module.id}
-              title={<><span className="block text-sm text-brand-800">{module.model}</span>{module.name}</>}
-              description={module.useCase}
-              heading="h2"
-              compact
-              media={<div aria-hidden="true" className="grid aspect-square place-items-center rounded-lg border border-dashed border-line bg-canvas px-1 text-center text-xs leading-tight text-copy">Photo pending</div>}
-              inquiry={{ href: getProductInquiryHref("monitoring-modules", module.model), label: "Inquire", ariaLabel: "Inquire about " + module.model }}
-            />
-          ))}
-        </div>
+        <ProductModelGrid models={spo2Modules.map(({ model, name, useCase, id }) => ({
+          id, model, name,
+          description: useCase,
+          href: getProductInquiryHref("monitoring-modules", model, "module-documents"),
+          detailLabel: "Request Documents",
+          quote: getProductInquiryHref("monitoring-modules", model, "quote"),
+        }))} />
       }
       specifications={
         <SpecificationTable title="Module Configurations" rows={[
@@ -53,16 +142,10 @@ export default function MonitoringModulesPage() {
           { key: "integration", label: "Integration review", values: ["Host interface, optical probe, space and power"] },
         ]} />
       }
-      privateLabel={{
-        description: "For your branded host device, discuss module integration and any project-specific hardware, software or communication requirements.",
-        links: [{ label: "ODM Module Integration", href: "/oem-odm#joint-development" }],
-      }}
-      documents={{
-        description: "Request the module datasheet and available integration documents for your selected model.",
-        links: spo2Modules.map(({ model }) => ({
-          label: "Request " + model + " documents",
-          href: getProductInquiryHref("monitoring-modules", model, "module-documents"),
-        })),
+      integration={{
+        title: "ODM Integration",
+        description: "Tell us how your host device connects to the module. We can adapt the hardware, software and communication protocol to your requirements.",
+        links: [integrationLink],
       }}
       faq={purchasingFaq}
     />

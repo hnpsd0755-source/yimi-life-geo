@@ -1,130 +1,45 @@
-"use client";
-
+import { CompactLinkCard } from "@/components/cards/CompactLinkCard";
 import { InsightCard } from "@/components/cards/InsightCard";
-import { useState } from "react";
+import { expandedProjectWorkflowHref } from "@/data/oemWorkflowNavigation";
+import { getBuyingGuideHref, pulseOximeterBuyingGuides } from "@/data/pulseOximeterBuyingGuides";
 
-const categories = {
-  "industry-trends": "Industry Trends",
-  "buying-guides": "Buying Guides",
-  "product-insights": "Product Insights",
-} as const;
-
-type Category = keyof typeof categories;
-
-export type PublishedGuideCard = {
-  title: string;
-  description: string;
-  href: string;
-  image: string;
-  imageAlt: string;
-  containImage: boolean;
-};
-
-type InsightTopic = {
-  category: Category;
-  title: string;
-  image: string;
-  sectionStart?: boolean;
-  containImage?: boolean;
-  imageAlt?: string;
-  href?: string;
-  description?: string;
-  related?: { href: string; label: string };
-};
-
-const upcomingTopics: readonly InsightTopic[] = [
-  {
-    category: "buying-guides",
-    title: "Pulse Oximeter MOQ, Samples and Lead Times",
-    image: "/oem-odm/process-sample-ai-v5.webp",
-    related: { href: "/manufacturing-quality#ordering-terms", label: "View Fingertip Ordering Terms" },
-  },
-  {
-    category: "product-insights",
-    sectionStart: true,
-    title: "How PulseMatrix™ Approaches Low Perfusion, Motion and Skin Pigmentation",
-    image: "/homepage/P2/selected/pulsematrix-technology.jpg",
-    containImage: true,
-    imageAlt: "PulseMatrix optical sensing and signal processing illustration",
-    related: { href: "/technology", label: "Explore PulseMatrix™" },
-  },
-  {
-    category: "industry-trends",
-    sectionStart: true,
-    title: "Choosing Between Connected and Standalone Home Monitors",
-    image: "/homepage/P2/selected/home-hero-product-family.jpg",
-  },
-  {
-    category: "buying-guides",
-    title: "How to Approve an OEM Pulse Oximeter Sample",
-    image: "/oem-odm/process-release-ai-v5.webp",
-    related: { href: "/oem-odm?expand=project-workflow#project-workflow", label: "View the OEM Process" },
-  },
-  {
-    category: "product-insights",
-    title: "How the YW01 Wrist Pulse Oximeter Works with Its External Finger Sensor",
-    image: "/products/wearable/yw01-wrist-oximeter-with-probe.webp",
-    containImage: true,
-    imageAlt: "YW01 wrist pulse oximeter with its wired finger probe",
-    related: { href: "/products/wearable-monitoring/yw01", label: "View YW01 Specifications" },
-  },
-  {
-    category: "industry-trends",
-    title: "What the FDA Pulse Oximeter Draft Guidance Means for Buyers",
-    image: "/manufacturing-quality/test-workstations/pulse-oximeter.webp",
-    imageAlt: "Fingertip pulse oximeter and simulator at a production test workstation",
-  },
+const relatedResources = [
+  { title: "Fingertip Pulse Oximeter MOQ & Lead Times", href: "/manufacturing-quality#ordering-terms" },
+  { title: "OEM Customization Process", href: expandedProjectWorkflowHref },
+  { title: "PulseMatrix™ Signal Platform", href: "/technology" },
+  { title: "YW01 Wrist Pulse Oximeter Specifications", href: "/products/wearable-monitoring/yw01#specification-title" },
 ];
 
-const filters = [["all", "All Topics"], ...Object.entries(categories)] as const;
-
-export function InsightsFeed({ publishedGuides }: { publishedGuides: readonly PublishedGuideCard[] }) {
-  const [selected, setSelected] = useState<string>("all");
-  const topics: readonly InsightTopic[] = [
-    ...publishedGuides.map((guide, index) => ({
-      ...guide,
-      category: "buying-guides" as const,
-      sectionStart: index === 0,
-    })),
-    ...upcomingTopics,
-  ];
-  const visibleTopics = selected === "all" ? topics : topics.filter(({ category }) => category === selected);
-
+export function InsightsFeed() {
   return (
-    <div className="site-container pb-10 sm:pb-14">
-      <div role="group" aria-label="Filter insights by topic" className="flex flex-wrap gap-x-5 gap-y-1 border-b border-line sm:gap-x-8">
-        {filters.map(([id, label]) => (
-          <button
-            key={id}
-            type="button"
-            aria-pressed={id === selected}
-            aria-controls="insights-topics"
-            onClick={() => setSelected(id)}
-            className="inline-flex min-h-12 cursor-pointer items-center border-b-2 border-transparent text-sm font-semibold text-copy hover:text-brand-800 focus-visible:outline-2 focus-visible:outline-brand-600 aria-pressed:border-brand-600 aria-pressed:text-brand-800"
-          >
-            {label}
-          </button>
-        ))}
-      </div>
-
-      <p className="sr-only" role="status">{visibleTopics.length} topics shown</p>
-      <ul id="insights-topics" role="list" aria-label="Insights topics" className="mt-6 grid gap-x-6 gap-y-7 sm:grid-cols-2 lg:grid-cols-3">
-        {visibleTopics.map(({ category, containImage, image, imageAlt, sectionStart, title, href, description, related }) => (
-          <li key={title} id={sectionStart ? category : undefined} className="min-w-0 scroll-mt-28">
-            <InsightCard
-              title={title}
-              category={categories[category]}
-              image={image}
-              imageAlt={imageAlt}
-              containImage={containImage}
-              href={href}
-              description={description}
-              related={related}
-              status={href ? undefined : "Planned"}
-            />
-          </li>
-        ))}
-      </ul>
-    </div>
+    <>
+      {pulseOximeterBuyingGuides.length > 0 && (
+        <section id="buying-guides" aria-labelledby="buying-guides-title" className="site-container scroll-mt-28 pb-9 sm:pb-12">
+          <h2 id="buying-guides-title" className="text-2xl font-semibold tracking-tight sm:text-3xl">Buying Guides</h2>
+          <ul id="insights-topics" role="list" className="site-card-grid mt-5 sm:grid-cols-2">
+            {pulseOximeterBuyingGuides.map(({ slug, title, description, image }) => (
+              <li key={slug} className="min-w-0">
+                <InsightCard
+                  title={title}
+                  description={description}
+                  href={getBuyingGuideHref(slug)}
+                  image={image.src}
+                  imageAlt={image.alt}
+                  containImage={image.fit === "contain"}
+                />
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+      <section aria-labelledby="related-resources-title" className="border-t border-line bg-canvas">
+        <div className="site-container py-8 sm:py-10">
+          <h2 id="related-resources-title" className="text-2xl font-semibold tracking-tight sm:text-3xl">Related Resources</h2>
+          <div className="mt-5 grid gap-3 sm:grid-cols-2">
+            {relatedResources.map((resource) => <CompactLinkCard key={resource.href} {...resource} />)}
+          </div>
+        </div>
+      </section>
+    </>
   );
 }

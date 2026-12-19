@@ -22,7 +22,7 @@ export default function YW01DetailPage() {
     <WearableProductDetail
       model="YW01"
       title="YW01 Wrist Pulse Oximeter"
-      description="Wrist-worn SpO₂ and pulse rate monitoring with a wired finger probe, an OLED display and Bluetooth 5.3 BLE."
+      description="The wrist unit displays SpO₂ and pulse rate readings from a wired finger probe."
       specifications={yw01Specs}
       photo={{ src: image, alt: "YimiLife YW01 wrist pulse oximeter connected to its wired finger probe" }}
     >
@@ -44,7 +44,7 @@ export default function YW01DetailPage() {
           </div>
         </div>
       </section>
-      <section className="border-y border-line bg-canvas" aria-labelledby="yw01-records">
+      <section className="border-y border-line bg-canvas [&_h2]:scroll-mt-32" aria-labelledby="yw01-records">
         <div className="site-container grid gap-3 py-7 sm:grid-cols-2">
           <CapabilityCard
             as="article"
@@ -56,19 +56,13 @@ export default function YW01DetailPage() {
           <CapabilityCard
             as="article"
             heading="h2"
+            titleId="yw01-sync"
             title="Bluetooth App Sync"
             description="Sync recorded data to the YiMi Health app over Bluetooth 5.3 BLE. The app supports iOS 16.0 or later and Android 6.0 or later."
           />
-        </div>
-      </section>
-      <section className="border-y border-line bg-canvas" aria-labelledby="model-documents">
-        <div className="site-container py-7">
-          <h2 id="model-documents" className="text-xl font-semibold tracking-tight">Model Documentation &amp; Integration</h2>
-          <p className="mt-2 max-w-3xl text-sm leading-6 text-copy">Request YW01 documentation for your intended use and destination market. Include any Bluetooth data and system integration requirements in your inquiry.</p>
-          <div className="flex flex-wrap gap-x-5">
-            <Link href="/manufacturing-quality#model-documentation" className="inline-flex min-h-11 items-center text-sm font-semibold text-brand-800 underline underline-offset-4">View Document Library</Link>
-            <Link href="/oem-odm#bluetooth-sdk" className="inline-flex min-h-11 items-center text-sm font-semibold text-brand-800 underline underline-offset-4">View ODM Connectivity</Link>
-            <Link href="/technology#wearable-applications" className="inline-flex min-h-11 items-center text-sm font-semibold text-brand-800 underline underline-offset-4">Explore Wearable Engineering</Link>
+          <div className="flex flex-wrap gap-x-5 sm:col-span-2">
+            <Link href="/oem-odm#bluetooth-sdk" className="text-link underline">Bluetooth Integration</Link>
+            <Link href="/technology#wearable-applications" className="text-link underline">Wearable Engineering</Link>
           </div>
         </div>
       </section>

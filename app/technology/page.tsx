@@ -1,10 +1,12 @@
 import { siteUrl } from "@/data/siteUrl";
 import type { Metadata } from "next";
-import type { ReactNode } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { CompactLinkCard } from "@/components/cards/CompactLinkCard";
-import { ProcessStepCard } from "@/components/cards/ProcessStepCard";
+import { pulseOximeterImages } from "@/data/pulseOximeterImages";
+import { handheldPulseOximeterModels } from "@/data/handheldPulseOximeters";
+import { getProductInquiryHref } from "@/data/productInquiries";
+import { MotionSignal, OpticalPaths, WeakSignal } from "./SignalIllustrations";
 
 export const metadata: Metadata = {
   title:
@@ -36,160 +38,72 @@ const ArrowIcon = ({ className = "h-4 w-4" }: IconProps) => (
   </svg>
 );
 
-const Badge = ({
-  children,
-  tone = "cyan",
-}: {
-  children: ReactNode;
-  tone?: "cyan" | "amber" | "slate" | "emerald";
-}) => {
-  const tones = {
-    cyan: "border-cyan-200 bg-cyan-50 text-cyan-700",
-    amber: "border-amber-300/40 bg-amber-300/10 text-amber-200",
-    slate: "border-slate-200 bg-slate-100 text-slate-700",
-    emerald: "border-emerald-200 bg-emerald-50 text-emerald-700",
-  };
-
-  return (
-    <span
-      className={`inline-flex rounded-full border px-3 py-1 text-xs font-semibold uppercase tracking-[0.18em] ${tones[tone]}`}
-    >
-      {children}
-    </span>
-  );
-};
-
-const platformAnchors = [
-  {
-    id: "low-perfusion",
-    title: "PI 0.1% Low-Perfusion",
-    href: "#low-perfusion",
-  },
-  {
-    id: "motion-artifact",
-    title: "Motion Conditions",
-    href: "#motion-artifact",
-  },
-  {
-    id: "skin-pigmentation",
-    title: "SpO₂ Performance Across Diverse Skin Pigmentation",
-    href: "#skin-pigmentation",
-  },
-];
-
 const technologyPillars = [
   {
     id: "low-perfusion",
-    eyebrow: "Pillar 01",
     title: "PI 0.1% Low-Perfusion",
-    intro:
-      "Weak PPG signal acquisition and interpretation under PI 0.1% low-perfusion conditions.",
-    problem:
-      "When perfusion is very low, the pulse signal becomes weak and harder to separate from noise.",
-    response:
-      "PulseMatrix™ supports PI 0.1% low-perfusion signal handling for pulse oximeter projects that require stronger weak-signal performance.",
-    controls: [
-      "LED drive",
-      "Optical sensing",
-      "Analog front-end noise",
-      "Ambient-light suppression",
-      "Waveform quality",
-      "Low-perfusion calibration workflows",
-    ],
-    productRelevance:
-      "Relevant for OEM/ODM customers who need better low-perfusion performance for fingertip pulse oximeter projects.",
+    intro: "What does PI 0.1% mean for a pulse oximeter?",
+    href: "/technology/low-perfusion-spo2",
+    Diagram: WeakSignal,
   },
   {
     id: "motion-artifact",
-    eyebrow: "Pillar 02",
     title: "Motion Conditions",
-    intro:
-      "Waveform quality checks and filtering help interpret PPG signals disturbed by movement.",
-    problem:
-      "Finger movement, loose contact or changing pressure can disturb the PPG waveform and make readings harder to interpret.",
-    response:
-      "PulseMatrix™ uses motion algorithm processing to support signal interpretation under motion conditions.",
-    controls: [
-      "Waveform quality checks",
-      "Pulse-cycle continuity",
-      "Abnormal segment handling",
-      "Filtering strategy",
-      "Finger-contact stability",
-      "Motion/static comparison testing",
-    ],
-    productRelevance:
-      "Relevant for home-use, pharmacy retail, pediatric or unstable-contact measurement scenarios where users may not keep perfectly still.",
+    intro: "Why does the type of movement matter when choosing a pulse oximeter?",
+    href: "/technology/motion-artifact-rejection",
+    Diagram: MotionSignal,
   },
   {
     id: "skin-pigmentation",
-    eyebrow: "Pillar 03",
     title: "SpO₂ Performance Across Diverse Skin Pigmentation",
-    intro:
-      "Optical path design and red/infrared signal interpretation affect SpO₂ measurements across diverse skin pigmentation.",
-    problem:
-      "Different skin pigmentation may affect how red and infrared light are absorbed and scattered, which can influence PPG signal interpretation.",
-    response:
-      "PulseMatrix™ considers tissue light absorption when selecting optical and signal-processing parameters. Review performance evidence for the specific device and configuration.",
-    controls: [
-      "Emitter wavelength consistency",
-      "Photodiode response",
-      "Optical path design",
-      "Shielding",
-      "Ambient-light control",
-      "Signal-processing parameters",
-      "Future validation planning",
-    ],
-    productRelevance:
-      "Relevant for B2B customers serving North American, European and global markets with diverse user populations.",
+    intro: "What should you ask about performance across different skin tones?",
+    href: "/technology/skin-tone-fairness",
+    Diagram: OpticalPaths,
   },
 ];
 
 const productMapping = [
   {
     family: "Fingertip Pulse Oximeters",
-    relevance:
-      "PI 0.1% low-perfusion, performance under motion conditions and optional advanced signal tiers for configurable fingertip models.",
-    href: "/products/pulse-oximeter",
+    relevance: "Compare displays, sound and Bluetooth options.",
+    image: pulseOximeterImages.YM403,
+    href: "/products/fingertip-pulse-oximeter",
   },
   {
     family: "Handheld Pulse Oximeters",
-    relevance:
-      "YH01 and YH02 handheld models use an external SpO₂ sensor and offer a choice of LED or TFT display.",
+    relevance: "Compare YH01 and YH02 with wired finger probes.",
+    image: handheldPulseOximeterModels[0].image,
     href: "/products/handheld-pulse-oximeter",
   },
   {
     family: "YW01 Wrist Pulse Oximeter",
-    relevance:
-      "The external finger sensor supplies SpO₂ and pulse rate measurements to the wrist unit, which has an OLED display, local storage and Bluetooth 5.3 BLE.",
+    relevance: "Explore the finger probe, recording and app sync.",
+    image: "/products/wearable/yw01-wrist-oximeter-with-probe.webp",
     href: "/products/wearable-monitoring/yw01",
     anchor: "wearable-applications",
   },
 ];
 
 const workflowSteps = [
-  "Optical structure design",
-  "Hardware front-end configuration",
-  "Signal-processing logic",
-  "Internal verification",
-  "Production calibration and verification",
+  ["Optical design", "Plan the light path between the LEDs and the detector."],
+  ["Signal acquisition", "Configure the sensor electronics to capture the pulse signal."],
+  ["Signal processing", "Check waveform quality and filter interference."],
+  ["Design verification", "Evaluate the selected configuration under defined conditions."],
+  ["Production testing", "Calibrate and verify devices on the production line."],
 ];
 
 const faqs = [
   {
-    q: "What is the PulseMatrix™ Signal Platform?",
-    a: "PulseMatrix™ is YimiLife’s signal platform for PPG acquisition and interpretation around PI 0.1% low-perfusion, performance under motion conditions and SpO₂ performance across diverse skin pigmentation in pulse oximeter development.",
+    q: "Do all models support the same signal processing?",
+    a: "Capabilities depend on the sensor, electronics and firmware. Share your preferred model and use conditions so our engineers can review the configuration.",
   },
   {
-    q: "How does PulseMatrix™ support PI 0.1% low-perfusion?",
-    a: "PulseMatrix™ supports PI 0.1% low-perfusion discussions through waveform extraction, signal filtering and selected hardware front-end configurations. Specific PI targets and performance levels depend on the product model and verification scope.",
+    q: "Does the PI 0.1% target apply to my model?",
+    a: "The perfusion index (PI) target and test conditions depend on the model and configuration. Ask us to confirm the applicable range and available verification records for your device.",
   },
   {
-    q: "What does SpO₂ performance across diverse skin pigmentation mean?",
-    a: "Optical path design and signal processing account for how red and infrared light interact with tissue. Ask for verification evidence specific to the device and configuration.",
-  },
-  {
-    q: "Does PulseMatrix™ apply to all YimiLife pulse oximeter models?",
-    a: "PulseMatrix™ represents YimiLife’s signal platform and engineering direction. Specific signal-processing tiers and hardware front-end configurations may vary by product model, project scope and verification requirements.",
+    q: "What evidence can I review for my target market?",
+    a: "Send us the model, target market and the conditions you need to evaluate, such as motion or skin pigmentation. We’ll confirm which model-specific records are available. Production calibration alone does not establish clinical performance.",
   },
 ];
 
@@ -228,12 +142,13 @@ const jsonLd = [
   {
     "@context": "https://schema.org",
     "@type": "ItemList",
-    name: "PulseMatrix™ Signal Platform pillars",
+    name: "Three Core Technologies",
     itemListElement: technologyPillars.map((pillar, index) => ({
       "@type": "ListItem",
       position: index + 1,
       item: {
-        "@type": "Thing",
+        "@type": "WebPage",
+        url: siteUrl(pillar.href),
         name: pillar.title,
         description: pillar.intro,
       },
@@ -255,224 +170,127 @@ const jsonLd = [
 
 export default function TechnologyPage() {
   return (
-    <main className="bg-slate-50 text-slate-900">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-      />
+    <main className="bg-white text-ink">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
-      <section className="mx-auto max-w-7xl px-6 pt-10 lg:px-8 lg:pt-14">
-        <div className="overflow-hidden rounded-[2.25rem] bg-slate-950 p-5 text-white shadow-xl md:p-7 lg:p-8">
-          <div className="grid gap-7 lg:grid-cols-[0.42fr_0.58fr] lg:items-center">
-            <div className="lg:pr-2">
-              <Badge tone="amber">YimiLife Technology Platform</Badge>
-              <h1 className="mt-5 text-4xl font-semibold leading-tight tracking-tight text-white md:text-6xl">
-                PulseMatrix™ Signal Platform
-              </h1>
-              <p className="mt-5 max-w-xl text-base leading-8 text-slate-300 md:text-lg">
-                A focused PPG signal platform for PI 0.1% low-perfusion,
-                performance under motion conditions and SpO₂ performance across
-                diverse skin pigmentation.
-              </p>
-            </div>
-
-            <div className="rounded-[1.8rem] border border-white/10 bg-white/[0.04] p-3 shadow-2xl">
-              <div className="relative aspect-[2/1] overflow-hidden rounded-[1.35rem]">
-                <Image
-                  src="/homepage/pulseMatrix-s.jpg"
-                  alt="YimiLife PulseMatrix signal platform for PI 0.1% low-perfusion and production calibration workflow."
-                  fill
-                  loading="eager"
-                  sizes="(min-width: 1280px) 582px, (min-width: 1024px) 48vw, calc(100vw - 96px)"
-                  className="object-cover"
-                />
-              </div>
-
-              <div className="mt-3 grid gap-2 sm:grid-cols-3">
-                {platformAnchors.map((item) => (
-                  <a
-                    key={item.id}
-                    href={item.href}
-                    className="rounded-full border border-amber-300/45 bg-amber-300/10 px-4 py-2.5 text-center text-xs font-semibold leading-5 text-amber-100 shadow-[inset_0_0_0_1px_rgba(251,191,36,0.06)] transition hover:border-amber-200 hover:bg-amber-300/18 hover:text-white"
-                  >
-                    {item.title}
-                  </a>
-                ))}
-              </div>
-            </div>
+      <section className="bg-gradient-to-br from-slate-950 via-[#092438] to-[#073e4b] text-white">
+        <div className="site-container grid items-center gap-6 py-8 md:grid-cols-[0.95fr_1.05fr] md:gap-8 md:py-12 lg:gap-14 lg:py-14">
+          <div>
+            <p className="flex items-center gap-3 text-xs font-semibold tracking-[0.15em] text-brand-200 uppercase">
+              <span className="h-0.5 w-8 bg-brand-500" aria-hidden="true" />
+              YimiLife Engineering
+            </p>
+            <h1 className="mt-4 text-4xl leading-[1.06] font-semibold tracking-tight lg:text-5xl xl:text-6xl">
+              PulseMatrix™ <span className="block">Signal Platform</span>
+            </h1>
+            <p className="mt-4 max-w-lg text-base leading-7 text-slate-200 lg:text-lg">
+              YimiLife combines optical design and signal processing to capture and interpret the pulse signals used in SpO₂ measurement.
+            </p>
+            <a href="#product-applications" className="text-link-inverse mt-3 gap-2">
+              View Product Applications <ArrowIcon className="size-4 rotate-90" />
+            </a>
           </div>
+          <Image
+            src="/homepage/pulseMatrix-s.jpg"
+            alt="PulseMatrix™ concept diagram showing signal interference, processing and a pulse waveform."
+            width={900}
+            height={453}
+            preload
+            sizes="(min-width: 1280px) 610px, (min-width: 768px) 49vw, (min-width: 600px) 550px, 90vw"
+            className="mx-auto h-auto w-full max-w-[550px] md:max-w-none"
+            style={{ clipPath: "polygon(1.6% 5%, 2.6% 3%, 97% 15.3%, 97.7% 16%, 97.7% 85%, 97% 86%, 2.6% 97%, 1.6% 95%)" }}
+          />
         </div>
       </section>
 
-      <section className="mx-auto max-w-7xl px-6 py-12 lg:px-8">
-        <div className="max-w-3xl">
-          <Badge>PulseMatrix™ Pillars</Badge>
-          <h2 className="mt-4 text-3xl font-semibold tracking-tight text-slate-950 md:text-5xl">
-            Three PulseMatrix™ Signal Pillars
-          </h2>
-          <p className="mt-5 text-lg leading-9 text-slate-600">
-            PulseMatrix™ focuses on three real-world signal challenges in pulse
-            oximeter design: PI 0.1% low-perfusion, performance under motion
-            conditions, and SpO₂ performance across diverse skin pigmentation.
-          </p>
-          <p className="mt-4 text-lg leading-9 text-slate-600">
-            These pillars help OEM/ODM customers understand how YimiLife
-            approaches weak signals, unstable measurement behavior and global
-            user diversity in pulse oximeter projects.
-          </p>
+      <section className="site-container py-9 lg:py-12" aria-labelledby="technologies">
+        <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
+          <h2 id="technologies" className="text-3xl font-semibold tracking-tight sm:text-4xl">Three Core Technologies</h2>
+          <p className="text-sm text-copy">Diagrams illustrate concepts only. They do not show test results.</p>
         </div>
-
-        <div className="mt-8 space-y-5">
-          {technologyPillars.map((pillar) => (
-            <article
-              key={pillar.id}
-              id={pillar.id}
-              className="scroll-mt-28 overflow-hidden rounded-xl border border-line bg-white"
+        <div className="site-card-grid mt-5 md:grid-cols-3">
+          {technologyPillars.map(({ id, title, intro, href, Diagram }) => (
+            <Link
+              key={id}
+              id={id}
+              href={href}
+              aria-labelledby={`${id}-title`}
+              className="group flex min-w-0 scroll-mt-28 flex-col overflow-hidden rounded-2xl border border-line transition-colors hover:border-brand-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600"
             >
-              <div className="grid gap-0 lg:grid-cols-[0.36fr_0.64fr]">
-                <div className="bg-slate-950 p-5 text-white lg:p-6">
-                  <div>
-                    <p className="text-xs font-semibold uppercase tracking-[0.18em] text-cyan-300">
-                      {pillar.eyebrow}
-                    </p>
-                    <h3 className="mt-2 text-2xl font-semibold leading-tight tracking-tight md:text-3xl">
-                      {pillar.title}
-                    </h3>
-                    <p className="mt-3 text-sm leading-6 text-slate-300">
-                      {pillar.intro}
-                    </p>
-                  </div>
-                </div>
-
-                <dl className="divide-y divide-line p-4 sm:p-5 lg:p-6">
-                  <div className="pb-3">
-                    <dt className="text-sm font-semibold text-ink">Problem</dt>
-                    <dd className="mt-1 text-sm leading-6 text-copy">{pillar.problem}</dd>
-                  </div>
-                  <div className="py-3">
-                    <dt className="text-sm font-semibold text-brand-800">PulseMatrix™ Response</dt>
-                    <dd className="mt-1 text-sm leading-6 text-copy">{pillar.response}</dd>
-                  </div>
-                  <div className="py-3">
-                    <dt className="text-sm font-semibold text-ink">Engineering Controls</dt>
-                    <dd>
-                      <ul className="mt-1 list-disc space-y-1 pl-4 text-sm leading-6 text-copy marker:text-brand-600">
-                        {pillar.controls.map((point) => <li key={point}>{point}</li>)}
-                      </ul>
-                    </dd>
-                  </div>
-                  <div className="pt-3">
-                    <dt className="text-sm font-semibold text-ink">Product Relevance</dt>
-                    <dd className="mt-1 text-sm leading-6 text-copy">{pillar.productRelevance}</dd>
-                  </div>
-                </dl>
+              <Diagram />
+              <div className="flex flex-1 flex-col p-4 pb-3 lg:p-5 lg:pb-4">
+                <h3 id={`${id}-title`} className="text-lg leading-tight font-semibold tracking-tight text-balance group-hover:text-brand-800 lg:text-xl">{title}</h3>
+                <p className="mt-2 mb-2 text-sm leading-6 text-copy">{intro}</p>
+                <span className="mt-auto inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-brand-700 group-hover:underline group-hover:underline-offset-4">
+                  Explore Technology <ArrowIcon />
+                </span>
               </div>
-            </article>
+            </Link>
           ))}
         </div>
       </section>
 
-      <section className="mx-auto max-w-7xl px-6 py-12 lg:px-8">
-        <div className="overflow-hidden rounded-[2rem] border border-slate-200 bg-white shadow-sm">
-          <div className="border-b border-slate-200 bg-slate-950 p-6 text-white md:p-8">
-            <Badge tone="amber">Platform-to-Product Mapping</Badge>
-            <h2 className="mt-4 text-3xl font-semibold tracking-tight md:text-5xl">
-              How PulseMatrix™ maps to YimiLife product families
-            </h2>
-            <p className="mt-5 max-w-3xl text-base leading-8 text-slate-300">
-              PulseMatrix™ is not presented as a standalone claim. It is mapped
-              to product families, form factors and a production-verification
-              layer that supports repeatable manufacturing execution.
-            </p>
-          </div>
-
-          <div className="border-b border-slate-200 bg-amber-50/60 p-6 md:p-8">
-            <div className="grid gap-6 lg:grid-cols-[0.36fr_0.64fr] lg:items-start">
-              <div>
-                <p className="text-xs font-semibold uppercase tracking-[0.18em] text-amber-700">
-                  Production verification layer
-                </p>
-                <h3 className="mt-3 text-2xl font-semibold tracking-tight text-slate-950">
-                  Verification follows the product path
-                </h3>
-                <p className="mt-4 text-sm leading-7 text-slate-700">
-                  Production-line calibration and verification are connected to
-                  the selected product configuration. Simulator-based workflows,
-                  including Fluke Index 2 where applicable, support consistent
-                  production execution without turning verification into a
-                  clinical validation claim.
-                </p>
-              </div>
-              <ol role="list" className="grid gap-2 sm:grid-cols-2 xl:grid-cols-5">
-                {workflowSteps.map((step, index) => (
-                  <ProcessStepCard key={step} title={step} number={index + 1} />
-                ))}
-              </ol>
-            </div>
-          </div>
-
-          <div className="grid gap-2 px-4 pb-4 sm:grid-cols-2 lg:px-6 xl:grid-cols-4">
+      <section id="product-applications" aria-labelledby="products-heading" className="scroll-mt-20 border-y border-line bg-canvas">
+        <div className="site-container py-9 lg:py-12">
+          <h2 id="products-heading" className="text-3xl font-semibold tracking-tight sm:text-4xl">Product Applications</h2>
+          <p className="mt-2 leading-7 text-copy">Explore the device formats below. Signal processing and verification vary by model and configuration.</p>
+          <div className="mt-5 grid gap-3 lg:grid-cols-3">
             {productMapping.map((row) => (
-              <CompactLinkCard key={row.family} id={row.anchor} href={row.href} title={row.family} description={row.relevance} />
+              <CompactLinkCard
+                key={row.family}
+                id={row.anchor}
+                href={row.href}
+                title={row.family}
+                description={row.relevance}
+                image={{ src: row.image, alt: "" }}
+              />
             ))}
           </div>
         </div>
       </section>
 
-      <section className="mx-auto max-w-7xl px-6 py-12 lg:px-8">
-        <div className="grid gap-8 lg:grid-cols-[0.38fr_0.62fr] lg:items-start">
+      <section className="site-container py-9 lg:py-12" aria-labelledby="engineering">
+        <h2 id="engineering" className="text-3xl font-semibold tracking-tight sm:text-4xl">Engineering &amp; Verification</h2>
+        <ol className="mt-6 grid md:grid-cols-5">
+          {workflowSteps.map(([step, description], index) => (
+            <li key={step} className="group relative flex gap-4 pb-5 last:pb-0 md:block md:pr-4 md:pb-0">
+              <span className="absolute top-9 bottom-0 left-[17px] border-l border-brand-300 group-last:hidden md:inset-x-0 md:top-[17px] md:bottom-auto md:border-t md:border-l-0" aria-hidden="true" />
+              <span aria-hidden="true" className="relative grid size-9 shrink-0 place-items-center rounded-full bg-brand-700 text-sm font-semibold text-white">0{index + 1}</span>
+              <div className="md:mt-3">
+                <h3 className="font-semibold">{step}</h3>
+                <p className="mt-1 text-sm leading-5 text-copy">{description}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+        <Link href="/manufacturing-quality#production-calibration" className="text-link mt-4 gap-2">
+          See Production Testing &amp; Calibration <ArrowIcon />
+        </Link>
+      </section>
+
+      <section className="site-container pb-10 lg:pb-14" aria-labelledby="technical-faq">
+        <div className="grid gap-5 border-t border-line pt-9 lg:grid-cols-[1fr_2fr] lg:pt-12">
+          <h2 id="technical-faq" className="text-3xl font-semibold tracking-tight sm:text-4xl">Technical FAQs</h2>
+          <div className="divide-y divide-line rounded-xl border border-line">
+            {faqs.map(({ q, a }) => (
+              <details key={q} className="px-4 sm:px-5">
+                <summary className="cursor-pointer py-4 font-semibold text-brand-800">{q}</summary>
+                <p className="pb-4 text-sm leading-6 text-copy">{a}</p>
+              </details>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="site-container pb-10 lg:pb-14" aria-labelledby="technical-inquiry">
+        <div className="rounded-2xl bg-brand-700 p-6 text-white sm:p-9 lg:flex lg:items-center lg:justify-between lg:gap-10">
           <div>
-            <Badge tone="slate">FAQ</Badge>
-            <h2 className="mt-4 text-3xl font-semibold tracking-tight text-slate-950 md:text-5xl">
-              PulseMatrix™ Signal Platform questions
-            </h2>
-            <p className="mt-5 text-lg leading-9 text-slate-600">
-              Written for product managers and sourcing teams that need to
-              understand the platform without reading an internal engineering
-              document.
-            </p>
+            <h2 id="technical-inquiry" className="text-2xl font-semibold tracking-tight sm:text-3xl">Technical Inquiry</h2>
+            <p className="mt-2 max-w-xl leading-7 text-brand-50">Tell us which pulse oximeter you’re evaluating, where it will be used and what signal conditions you need to test.</p>
           </div>
-          <div className="space-y-4">
-            {faqs.map((faq) => (
-              <article
-                key={faq.q}
-                className="rounded-[1.5rem] border border-slate-200 bg-white p-6 shadow-sm"
-              >
-                <h3 className="text-lg font-semibold tracking-tight text-slate-950">
-                  {faq.q}
-                </h3>
-                <p className="mt-3 text-sm leading-7 text-slate-600">{faq.a}</p>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="mx-auto max-w-7xl px-6 pb-16 pt-8 lg:px-8 lg:pb-24">
-        <div className="rounded-[2.5rem] bg-cyan-700 p-8 text-center text-white shadow-xl md:p-12">
-          <h2 className="mx-auto max-w-3xl text-3xl font-semibold tracking-tight md:text-5xl">
-            Need to discuss SpO2 signal performance for your product project?
-          </h2>
-          <p className="mx-auto mt-5 max-w-2xl text-base leading-8 text-cyan-50">
-            Talk with YimiLife about PI 0.1% low-perfusion, performance under
-            motion conditions, SpO₂ performance across diverse skin pigmentation
-            and pulse oximeter product configuration.
-          </p>
-          <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
-            <Link
-              href="/contact"
-              className="inline-flex items-center justify-center rounded-full bg-white px-6 py-3.5 text-sm font-semibold text-cyan-800 transition hover:bg-cyan-50"
-            >
-              Discuss SpO2 Signal Requirements
-              <ArrowIcon className="ml-2 h-4 w-4" />
-            </Link>
-            <Link
-              href="/products/pulse-oximeter"
-              className="inline-flex items-center justify-center rounded-full border border-white/35 px-6 py-3.5 text-sm font-semibold text-white transition hover:bg-white/10"
-            >
-              View Pulse Oximeter Product Options
-            </Link>
-          </div>
+          <Link href={getProductInquiryHref("pulse-oximeter")} className="button-primary-inverse mt-5 shrink-0 gap-2 lg:mt-0">
+            Discuss Your Project <ArrowIcon />
+          </Link>
         </div>
       </section>
     </main>

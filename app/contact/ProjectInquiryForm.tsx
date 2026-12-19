@@ -3,22 +3,27 @@
 import { useEffect, useRef, useState, useSyncExternalStore, type FormEvent } from "react";
 import { inquiryFields, isInquiryFieldRequired, privateLabelQuoteType, productCategories } from "./inquiry-fields";
 
-const fieldClass = "min-w-0 rounded-lg border border-line bg-white px-3 py-2.5 text-sm text-ink focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-brand-600";
+const fieldClass = "min-w-0 rounded-lg border border-line bg-white px-3 py-2.5 max-sm:text-base! text-ink focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-brand-600";
 const labelClass = "grid min-w-0 gap-1.5 text-sm font-semibold text-ink";
 const sendError = "We could not confirm your submission. Your details are still here. Please try again.";
 const subscribeToHydration = () => () => {};
 
 type SubmissionStatus =
-  | { kind: "idle" | "submitting" | "success" }
+  | { kind: "idle" | "submitting" }
+  | { kind: "success"; category: string; models: string; quantity: string }
   | { kind: "error"; message: string };
 
 export function ProjectInquiryForm({
+  preferenceLine,
+  isQuote = false,
   selectedInterest,
   selectedCategory,
   initialRequest,
   studioDesignId,
   isPrivateLabelQuote = false,
 }: {
+  preferenceLine?: string;
+  isQuote?: boolean;
   selectedInterest?: string;
   selectedCategory?: string;
   initialRequest?: string;
@@ -33,6 +38,12 @@ export function ProjectInquiryForm({
   const feedback = useRef<HTMLParagraphElement>(null);
   const notes = useRef<HTMLTextAreaElement>(null);
   const [designReceived, setDesignReceived] = useState(false);
+  const initialNotes = [initialRequest, preferenceLine].filter(Boolean).join("\n");
+
+  function clearPreference() {
+    if (!preferenceLine || !notes.current) return;
+    notes.current.value = notes.current.value.split("\n").filter((line) => line !== preferenceLine).join("\n");
+  }
 
   useEffect(() => {
     if (!studioDesignId || !window.opener) return;
@@ -54,7 +65,10 @@ export function ProjectInquiryForm({
   }, [studioDesignId]);
 
   useEffect(() => {
-    feedback.current?.focus();
+    const message = feedback.current;
+    if (!message) return;
+    message.focus({ preventScroll: true });
+    message.scrollIntoView({ behavior: "instant", block: "center" });
   }, [status]);
 
   async function submitInquiry(event: FormEvent<HTMLFormElement>) {
@@ -80,9 +94,13 @@ export function ProjectInquiryForm({
       const result = await response.json();
 
       if (response.ok && result.ok === true) {
-        form.reset();
         draft.current = null;
-        setStatus({ kind: "success" });
+        setStatus({
+          kind: "success",
+          category: String(fields.category).trim(),
+          models: String(fields.models ?? "").trim(),
+          quantity: String(fields.quantity ?? "").trim(),
+        });
       } else {
         setStatus({ kind: "error", message: result.message ?? sendError });
       }
@@ -91,6 +109,20 @@ export function ProjectInquiryForm({
     } finally {
       submitting.current = false;
     }
+  }
+
+  if (status.kind === "success") {
+    return (
+      <div className="mt-6 rounded-2xl border border-brand-200 bg-brand-50 p-5 sm:p-7">
+        <p ref={feedback} role="status" tabIndex={-1} className="wrap-anywhere text-base text-ink">
+          <strong className="block text-xl text-brand-800">{isQuote ? "Quote request submitted" : "Inquiry submitted"}</strong>
+          <span className="mt-2 block">{status.category}{status.models && ` · ${status.models}`}</span>
+          {status.quantity && <span className="block">Quantity: {status.quantity}</span>}
+          <span className="mt-3 block">We will follow up by email.</span>
+        </p>
+        <a href="/contact" className="text-link mt-3 underline">Start another inquiry</a>
+      </div>
+    );
   }
 
   return (
@@ -131,7 +163,7 @@ export function ProjectInquiryForm({
           ) : (
             <label className={labelClass}>
               Product Category *
-              <select name="category" required defaultValue={selectedCategory ?? ""} className={fieldClass}>
+              <select name="category" required defaultValue={selectedCategory ?? ""} className={fieldClass} onChange={clearPreference}>
                 <option value="">Select a product category</option>
                 {productCategories.map((category) => (
                   <option key={category} value={category}>{category}</option>
@@ -141,20 +173,24 @@ export function ProjectInquiryForm({
           )}
           <label className={labelClass}>
             {isPrivateLabelQuote ? "Models of Interest (optional)" : "Models of Interest"}
-            <input name="models" defaultValue={selectedInterest} maxLength={inquiryFields.models.maxLength} aria-describedby={isPrivateLabelQuote ? "quote-model-help" : undefined} className={fieldClass} />
+            <input name="models" defaultValue={selectedInterest} maxLength={inquiryFields.models.maxLength} aria-describedby={isPrivateLabelQuote ? "quote-model-help" : undefined} className={fieldClass}
+              onChange={(event) => {
+                if (event.target.value.trim().toUpperCase() !== selectedInterest) clearPreference();
+              }}
+            />
             {isPrivateLabelQuote && <span id="quote-model-help" className="text-xs font-normal text-copy">Leave blank if you would like us to recommend a model.</span>}
           </label>
         </div>
 
         <label className={`${labelClass} mt-4`}>
           {studioDesignId ? "Design Details & Project Notes" : isPrivateLabelQuote ? "Project Notes (optional)" : "What Do You Need From Us? *"}
-          {studioDesignId && status.kind !== "success" && (
+          {studioDesignId && (
             <span role="status" className="text-xs font-normal text-copy">
               {designReceived ? "Your 3D design details are included below. You can edit them before submitting."
                 : "If your design is missing, use Copy configuration in the studio and paste it here."}
             </span>
           )}
-          <textarea ref={notes} name="request" required={isInquiryFieldRequired("request", isPrivateLabelQuote)} rows={studioDesignId ? 9 : 3} maxLength={inquiryFields.request.maxLength} defaultValue={initialRequest} placeholder={isPrivateLabelQuote ? "e.g. Bluetooth option, branded packaging or market documents." : "Quote, samples, specifications or another request."} className={fieldClass} />
+          <textarea ref={notes} name="request" required={isInquiryFieldRequired("request", isPrivateLabelQuote)} rows={studioDesignId ? 9 : initialNotes.length > 70 ? 5 : 3} maxLength={inquiryFields.request.maxLength} defaultValue={initialNotes} placeholder={isPrivateLabelQuote ? "e.g. Bluetooth option, branded packaging or market documents." : "Quote, samples, specifications or another request."} className={fieldClass} />
         </label>
 
         <details className="group mt-4 border-y border-line">
@@ -190,7 +226,7 @@ export function ProjectInquiryForm({
           disabled={!canSubmit}
           className="button-primary mt-5 w-full cursor-pointer disabled:cursor-wait disabled:opacity-60 sm:w-auto"
         >
-          {!canSubmit ? "Loading form..." : status.kind === "submitting" ? "Submitting..." : isPrivateLabelQuote ? "Submit Quote Request" : "Submit Inquiry"}
+          {!canSubmit ? "Loading form..." : status.kind === "submitting" ? "Submitting..." : isQuote ? "Submit Quote Request" : "Submit Inquiry"}
         </button>
       </fieldset>
 
@@ -198,11 +234,6 @@ export function ProjectInquiryForm({
         <p className="mt-4 text-sm text-copy">Enable JavaScript to submit this form.</p>
       </noscript>
 
-      {status.kind === "success" && (
-        <p ref={feedback} role="status" tabIndex={-1} className="mt-4 rounded-lg bg-brand-50 p-3 text-sm text-brand-800">
-          {isPrivateLabelQuote ? "Your quote request was submitted. We will follow up by email." : "Your inquiry was submitted. We will follow up by email."}
-        </p>
-      )}
       {status.kind === "error" && (
         <p ref={feedback} role="alert" tabIndex={-1} className="mt-4 rounded-lg bg-red-50 p-3 text-sm text-red-800">
           {status.message}

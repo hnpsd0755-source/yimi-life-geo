@@ -61,7 +61,7 @@ export function NebulizerDesignComparison() {
                     {nebulizerModels.filter((model) => model.power.code === power.code).map(({ id }) => (
                       <td key={id} className="px-1.5 text-center sm:px-4">
                         <Link
-                          href={getProductInquiryHref("nebulizers", id)}
+                          href={getProductInquiryHref("nebulizers", id, "quote")}
                           aria-label={`Request a quote for ${id}`}
                           className="inline-flex min-h-11 items-center justify-center font-semibold text-brand-800 underline decoration-brand-700/50 underline-offset-4 hover:text-brand-900"
                         >

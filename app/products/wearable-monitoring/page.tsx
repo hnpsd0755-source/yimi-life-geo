@@ -1,12 +1,11 @@
-import { yw01Specs } from "./specifications";
+import { clinicalThermometersHref } from "@/data/thermometerModels";
+import { yw01Specs, ys01Specs } from "./specifications";
 import { siteOrigin, siteUrl } from "@/data/siteUrl";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ProductCard } from "@/components/cards/ProductCard";
-import { ProcurementFaq } from "@/components/products/ProcurementFaq";
-import { ProductComparisonTable } from "@/components/products/ProductComparisonTable";
-import { ProductPageHero } from "@/components/products/ProductPageHero";
-import { ProductSpecifications, SpecificationSection } from "@/components/products/ProductSpecifications";
+import { ProductCategoryPage } from "@/components/products/ProductCategoryPage";
+import { ProductModelGrid, ProductTrail } from "@/components/products/ProductTemplates";
+import { ProductSpecifications } from "@/components/products/ProductSpecifications";
 import { getPulseOximeterInquiryHref } from "@/data/pulseOximeterModels";
 
 const canonical = siteUrl("/products/wearable-monitoring");
@@ -39,92 +38,66 @@ const purchasingFaq = [
 
 export default function WearablePulseOximetersPage() {
   return (
-    <main className="bg-white text-ink">
+    <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbs) }} />
-      <ProductPageHero
+      <ProductCategoryPage
         title="Wearable Pulse Oximeters"
-        description="Compare the YW01 wrist pulse oximeter and YS01 infant foot-worn pulse oximeter for your OEM/ODM project."
-        image={{ src: "/products/wearable/yw01-wrist-oximeter-with-probe.webp", alt: "YW01 wrist pulse oximeter with its wired finger probe" }}
+        description="Compare a wrist unit with a wired finger probe and a foot-worn model for infants."
+        breadcrumbs={<ProductTrail category={{ title: "Pulse Oximeters", href: pulseOximeterPath }} current="Wearable" />}
+        modelsId="lineup"
+        modelCards={
+          <div id="wearable-pulse-oximeters" className="scroll-mt-28">
+            <ProductModelGrid models={[
+              {
+                model: "YW01", name: "Wrist Pulse Oximeter", id: "yw01", image: "/products/wearable/yw01-wrist-oximeter-with-probe.webp",
+                description: "Wired finger probe, OLED wrist display and Bluetooth 5.3 BLE.",
+                href: "/products/wearable-monitoring/yw01", quote: getPulseOximeterInquiryHref("YW01", "quote"),
+              },
+              {
+                model: "YS01", name: "Infant Pulse Oximeter", id: "ys01",
+                description: "Worn on an infant’s foot to measure oxygen saturation (SpO₂).",
+                href: "/products/wearable-monitoring/ys01", quote: getPulseOximeterInquiryHref("YS01", "quote"),
+              },
+            ]} />
+          </div>
+        }
+        specificationId="configuration"
+        specifications={<>
+          <nav aria-label="Jump to model information" className="flex flex-wrap gap-3">
+            <a href="#spec-yw01-wrist-pulse-oximeter" className="button-secondary gap-2" aria-label="YW01 Specifications">
+              YW01 <span aria-hidden="true">↓</span>
+            </a>
+            <a href="#ys01-identification" className="button-secondary gap-2" aria-label="YS01 Product Identification">
+              YS01 <span aria-hidden="true">↓</span>
+            </a>
+          </nav>
+          <ProductSpecifications showTitle id="spec-yw01-wrist-pulse-oximeter" title="YW01 Specifications" groups={yw01Specs} aliases={["yw01-spec-title"]} />
+          <ProductSpecifications showTitle id="ys01-identification" title="YS01 Product Identification" groups={ys01Specs} />
+        </>}
+        integration={{
+          title: "Sensors & Bluetooth Integration",
+          legacyId: "cta",
+          description: "The YW01 pairs a finger sensor with a Bluetooth wrist unit. Tell us where the sensor will sit and which readings your system needs to record or receive.",
+          links: [
+            { href: "/oem-odm#bluetooth-sdk", label: "Software & Connectivity" },
+            { href: getPulseOximeterInquiryHref(), label: "Discuss a Wearable Project" },
+          ],
+        }}
+        faq={purchasingFaq}
       >
-        <a href="#lineup" className="button-primary">Compare Models</a>
-        <Link href={pulseOximeterPath} className="button-secondary">All Pulse Oximeters</Link>
-      </ProductPageHero>
-
-      <section id="lineup" className="site-section-compact site-container scroll-mt-24" aria-labelledby="wearable-pulse-oximeters">
-        <h2 id="wearable-pulse-oximeters" className="scroll-mt-28 text-3xl font-semibold tracking-tight sm:text-4xl">Compare Wearable Models</h2>
-        <div className="mt-5 grid gap-4 md:grid-cols-2 lg:gap-5">
-          <ProductCard
-            id="yw01"
-            title="YW01 Wrist Pulse Oximeter"
-            heading="h3"
-            description="Wrist-worn SpO₂ and pulse rate monitoring with an external finger sensor."
-            href="/products/wearable-monitoring/yw01"
-            linkLabel="View YW01 Details"
-            inquiry={{ href: getPulseOximeterInquiryHref("YW01"), label: "Request a YW01 Quote", primary: true }}
-          >
-            <dl className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3">
-              <div><dt className="text-sm text-copy">Wireless</dt><dd className="mt-1 text-sm font-semibold">Bluetooth 5.3 BLE</dd></div>
-              <div><dt className="text-sm text-copy">Display</dt><dd className="mt-1 text-sm font-semibold">OLED</dd></div>
-              <div><dt className="text-sm text-copy">Battery</dt><dd className="mt-1 text-sm font-semibold">300 mAh</dd></div>
-            </dl>
-          </ProductCard>
-
-          <ProductCard
-            id="ys01"
-            title="YS01 Infant Pulse Oximeter"
-            heading="h3"
-            description="Foot-worn design for measuring oxygen saturation (SpO₂) in infants."
-            href="/products/wearable-monitoring/ys01"
-            linkLabel="View YS01 Details"
-            inquiry={{ href: getPulseOximeterInquiryHref("YS01"), label: "Ask About YS01", primary: true }}
-          />
+        <details className="site-container mt-5">
+          <summary id="wearable-engineering-title" className="cursor-pointer py-3 font-semibold text-brand-800">Wearable SpO₂ Engineering</summary>
+          <div className="flex flex-wrap gap-x-5 text-sm text-brand-800 underline underline-offset-4">
+            <Link href="/technology#wearable-applications" className="inline-flex min-h-11 items-center">PulseMatrix™ and Wearable Applications</Link>
+            <Link href="/technology/low-perfusion-spo2" className="inline-flex min-h-11 items-center">Low Perfusion</Link>
+            <Link href="/technology/motion-artifact-rejection" className="inline-flex min-h-11 items-center">Motion Conditions</Link>
+            <Link href="/technology/skin-tone-fairness" className="inline-flex min-h-11 items-center">Diverse Skin Pigmentation</Link>
+          </div>
+        </details>
+        <div id="temperature-patch" className="site-container scroll-mt-28">
+          <Link href={clinicalThermometersHref} className="text-link underline">Explore Wearable Temperature Patches</Link>
         </div>
-
-        <div className="mt-5">
-          <ProductComparisonTable
-            title="Wearable pulse oximeter comparison"
-            columns={["Product", "Measurement", "Format"]}
-            rows={[
-              { key: "yw01", label: <Link href="/products/wearable-monitoring/yw01" className="text-brand-800 underline underline-offset-4">YW01</Link>, values: ["SpO₂ and pulse rate", "Wrist unit with external finger sensor"] },
-              { key: "ys01", label: <Link href="/products/wearable-monitoring/ys01" className="text-brand-800 underline underline-offset-4">YS01</Link>, values: ["SpO₂", "Infant foot-worn unit"] },
-            ]}
-          />
-        </div>
-      </section>
-
-      <SpecificationSection id="configuration" titleId="yw01-spec-title" title="YW01 Specifications">
-        <ProductSpecifications id="spec-yw01-wrist-pulse-oximeter" title="Full YW01 Specification" groups={yw01Specs} />
-      </SpecificationSection>
-
-      <section className="site-section-compact site-container" aria-labelledby="wearable-engineering-title">
-        <h2 id="wearable-engineering-title" className="text-2xl font-semibold tracking-tight">Wearable Signal &amp; Integration Design</h2>
-        <p className="mt-2 max-w-3xl text-sm leading-6 text-copy">The YW01 positions its optical sensor on the finger while the display and Bluetooth connection sit on the wrist. For integration, review sensor placement, recording needs and the data your system needs to receive.</p>
-        <div className="flex flex-wrap gap-x-5">
-          <Link href="/technology#wearable-applications" className="inline-flex min-h-11 items-center text-sm font-semibold text-brand-800 underline underline-offset-4">PulseMatrix™ and Wearable Applications</Link>
-          <Link href="/oem-odm#bluetooth-sdk" className="inline-flex min-h-11 items-center text-sm font-semibold text-brand-800 underline underline-offset-4">Software &amp; Connectivity</Link>
-        </div>
-        <p className="mt-3 text-sm font-medium text-ink">SpO₂ engineering topics</p>
-        <div className="flex flex-wrap gap-x-5 text-sm text-brand-800 underline underline-offset-4">
-          <Link href="/technology/low-perfusion-spo2" className="inline-flex min-h-11 items-center">Low Perfusion</Link>
-          <Link href="/technology/motion-artifact-rejection" className="inline-flex min-h-11 items-center">Motion Conditions</Link>
-          <Link href="/technology/skin-tone-fairness" className="inline-flex min-h-11 items-center">Diverse Skin Pigmentation</Link>
-        </div>
-      </section>
-
-      <ProcurementFaq items={purchasingFaq} />
-
-      <section id="cta" className="scroll-mt-24 bg-brand-50">
-        <div className="site-container flex flex-wrap items-center justify-between gap-4 py-7">
-          <h2 className="text-xl font-semibold tracking-tight sm:text-2xl">Discuss a Wearable Pulse Oximeter Project</h2>
-          <Link href={getPulseOximeterInquiryHref()} className="button-primary">Start an Inquiry</Link>
-        </div>
-      </section>
-
-      <div id="temperature-patch" className="site-container scroll-mt-28 py-4">
-        <Link href="/products/wearable-temperature-patch" className="inline-flex min-h-11 items-center text-sm font-semibold text-brand-800 underline underline-offset-4">
-          Looking for the Wearable Temperature Patch?
-        </Link>
-      </div>
-    </main>
+      </ProductCategoryPage>
+    </>
   );
 }

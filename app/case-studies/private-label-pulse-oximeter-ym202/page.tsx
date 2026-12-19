@@ -62,7 +62,10 @@ export default function Ym202CasePage() {
               <h1 className="mt-3 font-serif text-4xl leading-[1.06] tracking-tight text-balance text-ink sm:text-5xl lg:text-6xl">
                 A new look for the YM202
               </h1>
-              <div className="mt-6 border-t border-line pt-5">
+              <div className="mt-5 rounded-xl border border-brand-100 bg-brand-50 py-4 sm:py-5 [&_dd]:font-bold [&_dl>div:last-child>dd]:text-brand-950">
+                <Ym202Orders />
+              </div>
+              <div className="mt-6">
                 <Chapter number="01" title="The buyer’s brief" />
                 <p className="mt-3 max-w-2xl">
                   A South American brand chose a black front panel for the white <Link href={getPulseOximeterDetailHref("YM202")} className="font-semibold text-brand-800 underline underline-offset-4">YM202</Link>.
@@ -70,11 +73,13 @@ export default function Ym202CasePage() {
                 </p>
               </div>
             </div>
-            <Ym202Comparison />
+            <div>
+              <Ym202Comparison />
+              <p className="mt-3 text-xs leading-5 text-copy">
+                Images were edited with AI for privacy. “YOUR BRAND” replaces the buyer’s logo. Print layouts are simplified.
+              </p>
+            </div>
           </div>
-          <p className="mt-5 text-xs leading-5 text-copy">
-            Images were edited with AI for privacy. “YOUR BRAND” replaces the buyer’s logo. Print layouts are simplified.
-          </p>
         </div>
 
         <section className="site-container">
@@ -154,12 +159,9 @@ export default function Ym202CasePage() {
             <p className="mt-3">
               We delivered 8,000 units on <time dateTime="2026-05-10">May 10, 2026</time>. The buyer placed three more orders for 10,000 units each.
             </p>
-            <div className="mt-6 flex flex-col items-center gap-6 border-y border-line py-6 lg:flex-row lg:gap-10">
-              <Ym202Orders />
-              <Link href={getPulseOximeterInquiryHref("YM202", "quote")} className="button-primary shrink-0 gap-2">
-                Request a Similar OEM Quote <span aria-hidden="true">→</span>
-              </Link>
-            </div>
+            <Link href={getPulseOximeterInquiryHref("YM202", "quote")} className="button-primary mt-5 gap-2">
+              Request a Similar OEM Quote <span aria-hidden="true">→</span>
+            </Link>
             <details className="mt-2 text-sm leading-6">
               <summary className="w-fit cursor-pointer py-3 font-semibold text-brand-800">Sample and inspection options</summary>
               <p className="max-w-3xl">

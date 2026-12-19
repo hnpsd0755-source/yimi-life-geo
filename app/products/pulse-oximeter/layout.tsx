@@ -2,8 +2,8 @@ import { siteUrl } from "@/data/siteUrl";
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 
-const title = "Fingertip Pulse Oximeter Manufacturer | YimiLife";
-const description = "Compare private-label fingertip pulse oximeters, optional Bluetooth configurations and model documents. Request an OEM quote from YimiLife.";
+const title = "Pulse Oximeters | Fingertip, Handheld & Wearable | YimiLife";
+const description = "Compare fingertip, handheld and wearable pulse oximeters from YimiLife. Explore models, sensor designs and OEM/ODM options for your market.";
 
 export const metadata: Metadata = {
   title,

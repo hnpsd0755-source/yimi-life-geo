@@ -139,8 +139,13 @@ export default function RootLayout({
           }}
         />
 
+        <a href="#main-content" className="button-primary fixed top-2 left-2 z-[60] -translate-y-[150%] focus:translate-y-0">
+          Skip to content
+        </a>
         <SiteHeader />
-        {children}
+        <div id="main-content" tabIndex={-1} className="scroll-mt-24 outline-none">
+          {children}
+        </div>
         <SiteFooter />
       </body>
     </html>

@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
+import { ProductTrail } from "@/components/products/ProductTemplates";
+import { ProductCategoryPage } from "@/components/products/ProductCategoryPage";
 import Link from "next/link";
-import { ProductCard } from "@/components/cards/ProductCard";
-import { ModelPhotoGallery } from "@/components/products/pulse-oximeter/ModelPhotoGallery";
-import { pediatricPulseOximeterDesigns, pulseOximeterImages } from "@/data/pulseOximeterImages";
-import { getPulseOximeterDetailHref, getPulseOximeterInquiryHref } from "@/data/pulseOximeterModels";
+import { fingertipSpecificationsHref } from "../pulse-oximeter/_data/fingertip-specifications";
+import { PediatricModelGrid } from "@/components/products/pulse-oximeter/PediatricModels";
+import { pulseOximeterImages } from "@/data/pulseOximeterImages";
 import { siteUrl } from "@/data/siteUrl";
 
 const title = "Pediatric Fingertip Pulse Oximeters | YimiLife";
@@ -17,60 +18,30 @@ export const metadata: Metadata = {
   openGraph: { title, description, url: canonical, type: "website", images: [pulseOximeterImages.YM601] },
 };
 
-const models = ["YM601", "YM603"] as const;
-
 export default function PediatricPulseOximeterPage() {
   return (
-    <main className="bg-white text-ink">
-      <section className="border-b border-line bg-canvas">
-        <div className="site-container py-9 sm:py-12">
-          <Link href="/products/pulse-oximeter#pulse-oximeter-models" className="inline-flex min-h-11 items-center text-sm font-semibold text-brand-800 underline underline-offset-4">
-            Fingertip Pulse Oximeters
+    <ProductCategoryPage
+      title="Pediatric Fingertip Pulse Oximeters"
+      description="Compare two finger clips for children. Both have a 0.96-inch TFT display and an optional buzzer."
+      modelsId="pediatric-models"
+      breadcrumbs={<ProductTrail current="Pediatric" category={{
+        title: "Fingertip", href: "/products/fingertip-pulse-oximeter",
+        parent: { title: "Pulse Oximeters", href: "/products/pulse-oximeter" },
+      }} />}
+      modelCards={<div id="pediatric-order" className="scroll-mt-28">
+        <PediatricModelGrid />
+      </div>}
+      specifications={
+        <div id="pediatric-documents" className="scroll-mt-28">
+          <Link id="pediatric-specifications" className="text-link scroll-mt-28 underline" href={fingertipSpecificationsHref}>
+            View Fingertip Specifications for YM601 and YM603
           </Link>
-          <h1 className="mt-2 text-4xl font-semibold tracking-tight text-balance sm:text-5xl">Pediatric Fingertip Pulse Oximeters</h1>
-          <p className="mt-4 max-w-2xl text-base leading-7 text-copy">
-            Compare pediatric fingertip oximeter designs for your private-label order. Select a photo to see the designs for each model.
-          </p>
-          <div className="mt-5">
-            <Link href={getPulseOximeterInquiryHref("YM06 Child", "quote")} className="button-primary">Request a Private-Label Quote</Link>
-          </div>
         </div>
-      </section>
-
-      <section className="site-container py-8 sm:py-10" aria-labelledby="pediatric-models">
-        <h2 id="pediatric-models" className="text-2xl font-semibold tracking-tight sm:text-3xl">Compare YM601 and YM603</h2>
-        <p className="mt-2 text-sm leading-6 text-copy">
-          Both models have a 0.96-inch TFT display and an optional buzzer. Review the selected model’s documentation for the intended user group and destination market.
-        </p>
-        <div className="mt-5 grid gap-4 sm:grid-cols-2 sm:gap-6">
-          {models.map((model) => (
-            <ProductCard
-              key={model}
-              title={model}
-              heading="h3"
-              media={<ModelPhotoGallery model={model} photos={pediatricPulseOximeterDesigns[model]} compact />}
-              href={getPulseOximeterDetailHref(model)}
-              linkLabel={`View ${model} Details`}
-              inquiry={{ href: getPulseOximeterInquiryHref(model, "quote"), label: `Quote ${model}`, primary: true }}
-            />
-          ))}
-        </div>
-      </section>
-
-      <div className="border-t border-line bg-canvas">
-        <div className="site-container grid gap-4 py-7 sm:grid-cols-2">
-          <section aria-labelledby="pediatric-order">
-            <h2 id="pediatric-order" className="text-xl font-semibold">Private-Label Options</h2>
-            <p className="mt-2 text-sm leading-6 text-copy">Discuss device branding, gift box, instructions for use and labels for the selected model.</p>
-            <Link href="/oem-odm#existing-model-oem" className="inline-flex min-h-11 items-center text-sm font-semibold text-brand-800 underline underline-offset-4">View OEM Customization</Link>
-          </section>
-          <section aria-labelledby="pediatric-documents">
-            <h2 id="pediatric-documents" className="text-xl font-semibold">Model &amp; Market Documents</h2>
-            <p className="mt-2 text-sm leading-6 text-copy">Use the exact model on your quote when checking which records apply in your market.</p>
-            <Link href="/manufacturing-quality#model-documentation" className="inline-flex min-h-11 items-center text-sm font-semibold text-brand-800 underline underline-offset-4">View Regulatory Documents</Link>
-          </section>
-        </div>
-      </div>
-    </main>
+      }
+      faq={[
+        { question: "Which designs can I compare?", answer: "Select a thumbnail on either card to preview the available colors and animal designs." },
+        { question: "How do I specify a pediatric model?", answer: "Select a design and request a quote. The form includes the model and design. You can edit both and add your buzzer preference and destination market." },
+      ]}
+    />
   );
 }

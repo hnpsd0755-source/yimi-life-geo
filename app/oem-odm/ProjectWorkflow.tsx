@@ -5,17 +5,17 @@ export const projectWorkflowTitle = "OEM Customization Process";
 const steps: ProcessStep[] = [
   {
     title: "Agree on the scope",
-    description: "Share the model, market, quantity and customization needs. We confirm the options.",
+    description: "Share your model, market, order size and customization needs. We confirm the available options.",
     image: {
       src: "/oem-odm/process-scope-ai-v4.webp",
       alt: "Two matching navy oximeters and an example brief for Germany, 2,000 units, blue housing and a branded box",
       crop: "object-[77%_center] sm:object-center",
     },
-    link: { href: "/manufacturing-quality#model-documentation", label: "View model documents" },
+    link: { href: "/manufacturing-quality#documents-by-model", label: "View model documents" },
   },
   {
     title: "Prepare your artwork",
-    description: "Use our gift box template or submit your own artwork. We approve it for print and make box, manual and label samples.",
+    description: "Send your logo and packaging artwork. We prepare box, manual and label samples for review.",
     image: {
       src: "/oem-odm/process-artwork-ai-v5.webp",
       alt: "Branded navy oximeter beside the printed gift box, dieline and instructions for use",
@@ -24,7 +24,7 @@ const steps: ProcessStep[] = [
   },
   {
     title: "Review the sample",
-    description: "Check the sample. Agree on any revisions and further checks with us before approval.",
+    description: "Check the device and printed samples. Agree on any revisions with our team.",
     image: {
       src: "/oem-odm/process-sample-ai-v5.webp",
       alt: "Two matching navy oximeters with softened example logos, one opened for inspection",
@@ -51,9 +51,9 @@ export const projectWorkflowSchemaSteps = steps.map(({ title, description }, ind
 export function ProjectWorkflow() {
   return (
     <figure>
-      <ol role="list" className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+      <ol role="list" className="site-card-grid sm:grid-cols-2 lg:grid-cols-4">
         {steps.map((step, index) => (
-          <ProcessStepCard key={step.title} {...step} number={index + 1} />
+          <ProcessStepCard key={step.title} {...step} number={index + 1} heading="h3" />
         ))}
       </ol>
       <figcaption className="mt-2 text-xs text-copy">AI-generated process illustrations</figcaption>

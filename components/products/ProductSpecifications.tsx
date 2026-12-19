@@ -21,20 +21,16 @@ export function SpecificationSection({ id, titleId, title, children }: {
   );
 }
 
-export function SpecificationDisclosure({ id, title, expanded = false, children }: {
+export function SpecificationGroup({ id, title, children }: {
   id?: string;
   title: string;
-  expanded?: boolean;
   children: ReactNode;
 }) {
   return (
-    <details id={id} open={expanded} className="group/spec scroll-mt-28 rounded-xl border border-line bg-white open:shadow-sm">
-      <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-4 rounded-t-xl bg-brand-50 px-4 py-3 text-base font-semibold text-brand-950 outline-offset-2 hover:bg-brand-100 focus-visible:outline-2 focus-visible:outline-brand-600 group-not-open/spec:rounded-b-xl [&::-webkit-details-marker]:hidden sm:px-5">
-        {title}
-        <span aria-hidden="true" className="size-2 shrink-0 -translate-y-0.5 rotate-45 border-r border-b border-current group-open/spec:translate-y-0.5 group-open/spec:rotate-225" />
-      </summary>
-      <div className="grid min-w-0 gap-4 border-t border-line p-3 sm:p-5">{children}</div>
-    </details>
+    <section id={id} className="grid min-w-0 scroll-mt-28 gap-4">
+      <h3 className="text-xl font-semibold tracking-tight">{title}</h3>
+      {children}
+    </section>
   );
 }
 
@@ -83,24 +79,25 @@ export function ProductSpecifications({
   title,
   groups,
   aliases = [],
-  expanded = false,
+  showTitle = false,
+  paired = false,
 }: {
   id: string;
   title: string;
   groups: readonly SpecGroup[];
   aliases?: readonly string[];
-  expanded?: boolean;
+  showTitle?: boolean;
+  paired?: boolean;
 }) {
   return (
-    <SpecificationDisclosure title={title} expanded={expanded}>
-      <div id={id} className="scroll-mt-28">
-        {aliases.map((alias) => <span key={alias} id={alias} className="block scroll-mt-28" />)}
-        <div className="grid min-w-0 gap-4">
-          {groups.map((group) => (
-            <SpecificationTable key={group.title} title={group.title} rows={group.rows.map(([label, value]) => ({ key: label, label, values: [value] }))} />
-          ))}
-        </div>
+    <div id={id} className="min-w-0 scroll-mt-28" role="group" aria-label={title}>
+      {aliases.map((alias) => <span key={alias} id={alias} className="block scroll-mt-28" />)}
+      {showTitle && <h3 className="mb-3 text-xl font-semibold tracking-tight">{title}</h3>}
+      <div className={paired ? "grid min-w-0 items-start gap-4 lg:grid-cols-2" : "grid min-w-0 gap-4"}>
+        {groups.map((group) => (
+          <SpecificationTable key={group.title} title={group.title} rows={group.rows.map(([label, value]) => ({ key: label, label, values: [value] }))} />
+        ))}
       </div>
-    </SpecificationDisclosure>
+    </div>
   );
 }

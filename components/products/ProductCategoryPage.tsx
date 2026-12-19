@@ -1,64 +1,78 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { CapabilityCard } from "@/components/cards/CapabilityCard";
 import { ProcurementFaq } from "./ProcurementFaq";
 import { SpecificationSection } from "./ProductSpecifications";
 
 type CategoryLink = { label: string; href: string };
-type CategoryResources = { description: string; links: readonly CategoryLink[] };
+type CategoryResources = { legacyId?: string; description: string; links: readonly CategoryLink[] };
 
 type ProductCategoryPageProps = {
   title: string;
   description: string;
   modelsId: string;
+  breadcrumbs: ReactNode;
   modelCards: ReactNode;
   specifications: ReactNode;
   specificationId?: string;
-  privateLabel: CategoryResources;
-  documents: CategoryResources;
-  faq: readonly { question: string; answer: string }[];
+  specificationTitleId?: string;
+  integration?: CategoryResources & { title: string };
+  children?: ReactNode;
+  faq: readonly { question: string; answer: ReactNode }[];
 };
 
 const linkClass = "inline-flex min-h-11 items-center text-sm font-semibold text-brand-800 underline underline-offset-4";
+
+function ResourceRow({ id, title, resource }: { id: string; title: string; resource: CategoryResources }) {
+  return (
+    <section id={id} aria-labelledby={id + "-title"} className="scroll-mt-28 p-4 sm:p-5 lg:flex lg:items-center lg:justify-between lg:gap-8">
+      <div className="max-w-2xl">
+        <h2 id={id + "-title"} className="scroll-mt-28 text-xl font-semibold tracking-tight">{title}</h2>
+        <p className="mt-1.5 text-sm leading-6 text-copy">{resource.description}</p>
+      </div>
+      <div id={resource.legacyId} className="mt-1 flex scroll-mt-40 flex-wrap gap-x-5 lg:mt-0 lg:max-w-[45%] lg:shrink-0 lg:justify-end">
+        {resource.links.map(({ label, href }) => (
+          <Link key={href} href={href} className={linkClass}>{label}</Link>
+        ))}
+      </div>
+    </section>
+  );
+}
 
 export function ProductCategoryPage({
   title,
   description,
   modelsId,
+  breadcrumbs,
   modelCards,
   specifications,
   specificationId = "specifications",
-  privateLabel,
-  documents,
+  specificationTitleId = "category-specifications-title",
+  integration,
   faq,
+  children,
 }: ProductCategoryPageProps) {
   return (
     <main className="bg-white text-ink">
-      <section id={modelsId} className="site-section-compact site-container scroll-mt-28" aria-labelledby="product-category-title">
-        <h1 id="product-category-title" className="text-balance text-4xl font-semibold tracking-tight sm:text-5xl">{title}</h1>
-        <p className="mt-3 max-w-2xl text-base leading-7 text-copy">{description}</p>
+      <section id={modelsId} className="site-container scroll-mt-28 pt-2 pb-8 sm:pt-4 sm:pb-12" aria-labelledby="product-category-title">
+        <div className="mb-3 lg:mb-6">{breadcrumbs}</div>
+        <h1 id="product-category-title" className="text-3xl font-semibold tracking-tight text-balance sm:text-5xl">{title}</h1>
+        <p className="mt-3 max-w-3xl text-base leading-7 text-pretty text-copy">{description}</p>
         <div className="mt-6">{modelCards}</div>
       </section>
 
-      <SpecificationSection id={specificationId} titleId="category-specifications-title" title="Specifications">
+      <SpecificationSection id={specificationId} titleId={specificationTitleId} title="Specifications">
         {specifications}
       </SpecificationSection>
 
-      <div className="site-container grid gap-4 pt-8 sm:pt-10 md:grid-cols-2 md:gap-5 lg:pt-12">
-        {([
-          ["private-label-options", "Private-Label Options", privateLabel],
-          ["model-documents", "Model Documents", documents],
-        ] as const).map(([id, heading, resource]) => (
-          <CapabilityCard key={id} id={id} as="section" heading="h2" titleId={id + "-title"} title={heading} description={resource.description}>
-            <div className="mt-1 flex flex-wrap gap-x-5">
-              {resource.links.map(({ label, href }) => (
-                <Link key={href} href={href} className={linkClass}>{label}</Link>
-              ))}
-            </div>
-          </CapabilityCard>
-        ))}
-      </div>
+      {integration && (
+        <div className="site-container pt-8 sm:pt-10 lg:pt-12">
+          <div className="rounded-xl border border-line">
+            <ResourceRow id="integration" title={integration.title} resource={integration} />
+          </div>
+        </div>
+      )}
 
+      {children}
       <ProcurementFaq items={faq} />
     </main>
   );

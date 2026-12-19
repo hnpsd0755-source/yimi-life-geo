@@ -1,3 +1,4 @@
+import { customTiming, fingertipMinimums, fingertipMOQ, productionTime, sampleTime, shippingNote, smallOrderNote, standardTiming } from "@/data/fingertipOrdering";
 import { siteUrl } from "@/data/siteUrl";
 import type { Metadata } from "next";
 import Image from "next/image";
@@ -8,7 +9,7 @@ import { CapabilityCard } from "@/components/cards/CapabilityCard";
 import { CompactLinkCard } from "@/components/cards/CompactLinkCard";
 import { bloodPressureMonitorModels } from "@/data/bloodPressureMonitorModels";
 import { nebulizerModels } from "@/data/nebulizerModels";
-import { expandedProjectWorkflowHref, projectWorkflowId } from "@/data/oemWorkflowNavigation";
+import { projectWorkflowId } from "@/data/oemWorkflowNavigation";
 import { getProductInquiryHref, odmProductFamilies } from "@/data/productInquiries";
 import { pulseOximeterImages } from "@/data/pulseOximeterImages";
 import { getPulseOximeterInquiryHref, pulseOximeterAppearanceOptions, pulseOximeterModels } from "@/data/pulseOximeterModels";
@@ -198,14 +199,33 @@ const oemModelFamilies = [
   },
 ];
 
+function OrderingFigures({ items }: { items: [string, string][] }) {
+  return (
+    <dl className="space-y-1">
+      {items.map(([label, value]) => (
+        <div key={label} className="flex flex-wrap items-baseline gap-x-1.5 md:gap-x-3">
+          <dt className="md:w-24">{label}</dt>
+          <dd className="font-semibold whitespace-nowrap text-ink tabular-nums">{value}</dd>
+        </div>
+      ))}
+    </dl>
+  );
+}
+
 const cooperationComparison = [
-  { factor: "Best fit", oem: "Brands and distributors launching a private-label device.", odm: "Brands and device makers with specific design or integration needs." },
-  { factor: "Options", oem: "Logo, housing color, packaging and model-specific sound, voice or Bluetooth options.", odm: "Enclosure, display interface, firmware, Bluetooth or host-device integration." },
-  { factor: "Platform", oem: "Fingertip pulse oximeters, blood pressure monitors, clinical thermometers and nebulizers.", odm: "Fingertip pulse oximeters, SpO₂ modules, clinical thermometers and blood pressure monitors." },
-  { factor: "MOQ", oem: "500 units for standard fingertip oximeters. Private-label MOQ varies by model.", odm: "Confirmed after reviewing parts, tooling and order requirements." },
-  { factor: "Lead time", oem: "Standard fingertip orders: 3 days for samples and 21 days for production after advance payment.", odm: "Scheduled around design, tooling and verification milestones." },
-  { factor: "Tooling", oem: "Uses existing molds for standard branding and packaging.", odm: "Engineering and tooling costs depend on the agreed scope." },
-  { factor: "Documents", oem: "ISO 13485 quality system and applicable model documents by market.", odm: "Documentation and verification requirements reviewed by project and target market." },
+  { factor: "Best fit", oem: "Brand an existing model.", odm: "Design a device or integrate a module." },
+  { factor: "Options", oem: "Logo, colors, packaging and model-specific features.", odm: "Housing, hardware, firmware and connectivity." },
+  { factor: "Products", oem: "Nebulizers, fingertip oximeters, blood pressure monitors and clinical thermometers.", odm: "SpO₂ modules, fingertip oximeters, blood pressure monitors and clinical thermometers." },
+  {
+    factor: "MOQ",
+    oem: <OrderingFigures items={[["Standard", fingertipMOQ.standard], ["Logo", fingertipMOQ.branding], ["Housing color", fingertipMOQ.housing]]} />,
+    odm: "Confirmed after reviewing parts and tooling.",
+  },
+  {
+    factor: "Lead time",
+    oem: <OrderingFigures items={[["Samples", sampleTime], ["Bulk", productionTime]]} />,
+    odm: "Depends on design, tooling and verification.",
+  },
 ];
 
 const purchasingFaq: {
@@ -216,9 +236,8 @@ const purchasingFaq: {
 }[] = [
   {
     id: "oem-ordering-terms",
-    question: "What are the MOQ and lead times for OEM pulse oximeter orders?",
-    answer:
-      "For standard fingertip pulse oximeters, the MOQ is 500 units. Standard samples take 3 days. Mass production takes 21 days from receipt of advance payment. We confirm private-label MOQ by model and custom sample timing once artwork is finalized.",
+    question: "What are the minimum order quantities and lead times for fingertip pulse oximeters?",
+    answer: `${fingertipMinimums} ${smallOrderNote}\n\n${standardTiming}\n\n${customTiming} ${shippingNote}`,
     links: [{ href: "/manufacturing-quality#ordering-terms", label: "View ordering terms" }],
   },
   {
@@ -284,37 +303,100 @@ const jsonLd = {
       "@type": "HowTo",
       "@id": siteUrl(`/oem-odm#${projectWorkflowId}`),
       name: projectWorkflowTitle,
-      url: siteUrl(expandedProjectWorkflowHref),
+      url: siteUrl(`/oem-odm#${projectWorkflowId}`),
       step: projectWorkflowSchemaSteps,
     },
   ],
 };
 
+const studioModels = [
+  { name: "Chic", model: "YM403", image: "/oem-odm/studio-ym403.webp", color: "pink and white" },
+  { name: "Male", model: "YM503", image: "/oem-odm/studio-ym503.webp", color: "navy" },
+];
+
+function StudioPreview() {
+  return (
+    <section id="customization-studio" aria-labelledby="studio-title" className="scroll-mt-28 border-y border-brand-100 bg-brand-50">
+      <div className="site-container grid items-center gap-x-8 gap-y-5 py-9 md:grid-cols-[1fr_1.08fr] md:py-12 lg:gap-x-12">
+        <div className="md:col-start-1 md:row-start-1 md:self-end">
+          <p className="text-xs font-semibold tracking-widest text-brand-800 uppercase">3D Customization Studio</p>
+          <h2 id="studio-title" className="mt-2 text-3xl font-semibold tracking-tight text-balance sm:text-4xl">
+            Customize Your Pulse Oximeter in 3D
+          </h2>
+          <p className="mt-3 max-w-lg text-base leading-7 text-copy">
+            Try housing and lens colors, add your logo and rotate the device. Check the estimated MOQ and request a quote for your design.
+          </p>
+        </div>
+        <div className="grid grid-cols-2 items-center md:col-start-2 md:row-span-2 md:row-start-1">
+          {studioModels.map(({ name, model, image, color }) => (
+            <Image
+              key={model}
+              src={image}
+              width={768}
+              height={768}
+              sizes="(min-width: 1280px) 306px, (min-width: 768px) 25vw, 44vw"
+              alt={`${name} ${model} in ${color} with YOUR BRAND printed on the lens`}
+              className="h-auto w-full"
+            />
+          ))}
+        </div>
+        <div className="grid gap-3 sm:flex sm:flex-wrap md:col-start-1 md:row-start-2 md:self-start">
+          {studioModels.map(({ name, model }) => (
+            <a key={model} href={`/3d-studio/preview.html?model=${model}`} className="button-primary gap-2">
+              Customize {name} {model} <ArrowIcon />
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
 function Ym202CaseStudy() {
   return (
-    <article id="ym202-case-study" aria-labelledby="ym202-case-title" className="mt-5 scroll-mt-32 overflow-hidden rounded-2xl border border-line bg-white">
-      <div className="p-4 sm:p-6 lg:p-8">
-        <p className="text-xs font-semibold tracking-widest text-brand-700 uppercase">OEM Case Study</p>
-        <h4 id="ym202-case-title" className="mt-2 text-2xl font-semibold tracking-tight text-balance text-ink sm:text-3xl">
-          Private-Label YM202 Fingertip Pulse Oximeter
-        </h4>
-        <p className="mt-2 text-sm leading-6 text-pretty text-copy sm:text-base">
-          See how a South American brand approved a new logo color, Spanish manual and retail packaging for the YM202.
-        </p>
-        <div className="mt-5 grid gap-5 md:grid-cols-[3fr_2fr]">
-          <Ym202Comparison />
-          <Ym202Kit />
-        </div>
-        <p className="mt-3 text-xs leading-5 text-copy">{brandingNote}</p>
-      </div>
-      <div className="flex flex-col items-center gap-5 border-t border-brand-100 bg-brand-50 px-3 py-5 sm:px-6 lg:flex-row lg:gap-8 lg:px-8">
+    <section id="ym202-case-study" aria-labelledby="ym202-case-title" className="site-container site-section-compact scroll-mt-28">
+      <p className="text-xs font-semibold tracking-widest text-brand-800 uppercase">OEM Case Study</p>
+      <h2 id="ym202-case-title" className="mt-2 text-3xl font-semibold tracking-tight text-balance sm:text-4xl">
+        Private-Label YM202 Fingertip Pulse Oximeter
+      </h2>
+      <div className="mt-5 rounded-xl border border-brand-100 bg-brand-50 py-4 sm:py-5 [&_dd]:font-bold [&_dl>div:last-child>dd]:text-brand-950">
         <Ym202Orders />
+      </div>
+      <div className="site-card-grid mt-5 sm:mt-6 md:grid-cols-[3fr_2fr]">
+        <Ym202Comparison />
+        <Ym202Kit />
+      </div>
+      <p className="mt-3 text-xs leading-5 text-copy">{brandingNote}</p>
+      <div className="mt-5 flex flex-col items-start gap-5 lg:flex-row lg:items-center lg:justify-between">
+        <p className="max-w-3xl text-base leading-7 text-copy">
+          A South American brand customized the YM202 with a black front panel, a white logo, a Spanish-language manual and retail packaging.
+          The buyer placed three repeat orders after the first 8,000 units.
+        </p>
         <Link href={ym202CaseHref} className="button-primary shrink-0 gap-2">
-          View the Full OEM Case Study
-          <ArrowIcon className="size-4 shrink-0" />
+          View the Full Case Study <ArrowIcon />
         </Link>
       </div>
-    </article>
+    </section>
+  );
+}
+
+function OemProcess() {
+  return (
+    <section id={projectWorkflowId} aria-labelledby="workflow-title" className="site-section-compact scroll-mt-28 border-y border-line bg-canvas">
+      <div className="site-container">
+        <h2 id="workflow-title" className="mb-5 text-3xl font-semibold tracking-tight sm:mb-6 sm:text-4xl">{projectWorkflowTitle}</h2>
+        <ProjectWorkflow />
+        <aside aria-labelledby="pulse-oximeter-example-title" className="mt-6 flex flex-col gap-2 border-l-4 border-brand-500 pl-4 lg:flex-row lg:items-center lg:justify-between lg:gap-6">
+          <div>
+            <h3 id="pulse-oximeter-example-title" className="font-semibold">Sample Approval Example — Blue Housing &amp; Spring Revision</h3>
+            <p className="mt-1 text-sm leading-6 text-copy">In a separate project, a buyer requested a spring change after testing a blue pulse oximeter and approved production by email.</p>
+          </div>
+          <Link href="/case-studies#buyer-email-excerpts" className="text-link inline-flex min-h-11 shrink-0 items-center gap-2 underline underline-offset-4">
+            Read the Buyer Emails <ArrowIcon />
+          </Link>
+        </aside>
+      </div>
+    </section>
   );
 }
 
@@ -326,23 +408,28 @@ export default function OemOdmPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
       />
 
-      <section className="border-b border-line py-10 sm:py-12 lg:py-20">
-        <div className="site-container grid items-center gap-8 lg:grid-cols-[0.88fr_1.12fr] lg:gap-12">
+      <section className="py-8 sm:py-10 lg:py-12">
+        <div className="site-container grid items-center gap-8 lg:grid-cols-2 lg:gap-12">
           <div>
-            <div className="mb-5 h-1 w-12 rounded-full bg-brand-500" aria-hidden="true" />
-            <h1 className="text-4xl leading-[1.05] font-semibold tracking-[-0.045em] text-balance sm:text-5xl lg:text-[3.75rem]">
+            <div className="mb-4 h-1 w-12 rounded-full bg-brand-500" aria-hidden="true" />
+            <h1 className="text-4xl leading-[1.05] font-semibold tracking-[-0.045em] text-balance sm:text-5xl lg:text-[3.25rem] xl:text-[3.5rem]">
               Medical Device OEM/ODM Manufacturing
             </h1>
-            <p className="mt-5 max-w-md text-base leading-7 text-copy lg:text-lg lg:leading-8">
-              Add your logo, housing colors or packaging to an existing model. For a custom design or integration, discuss an ODM project with our team.
+            <p className="mt-4 max-w-lg text-base leading-7 text-copy lg:text-lg lg:leading-8">
+              Customize an existing medical device with your brand, colors and packaging, or work with our engineering team on a new design.
             </p>
-            <div className="mt-7 flex flex-wrap items-center gap-x-5 gap-y-2">
-              <Link href="/contact#project-inquiry" className="button-primary gap-2">
-                Start Project Inquiry
-                <ArrowIcon />
-              </Link>
-              <ProjectWorkflowLink />
-            </div>
+            <Link href="/contact#project-inquiry" className="button-primary mt-5 gap-2">
+              Start Project Inquiry <ArrowIcon />
+            </Link>
+            <nav aria-label="Explore OEM services" className="mt-4 grid max-w-md divide-y divide-line border-y border-line text-sm font-semibold text-brand-800">
+              <a href="#customization-studio" className="flex min-h-11 items-center justify-between gap-3 hover:text-brand-950">
+                Try 3D Customization <ArrowIcon />
+              </a>
+              <a href="#ym202-case-study" className="flex min-h-11 items-center justify-between gap-3 hover:text-brand-950">
+                View the YM202 Case Study <ArrowIcon />
+              </a>
+              <ProjectWorkflowLink>Explore the OEM Process <ArrowIcon /></ProjectWorkflowLink>
+            </nav>
           </div>
 
           <div className="min-w-0">
@@ -352,8 +439,8 @@ export default function OemOdmPage() {
               </figcaption>
               <ul role="list" className="grid grid-cols-3 gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-5">
                 {customerLogos.map(({ file, name }) => (
-                  <li key={file} className="flex min-h-16 items-center justify-center bg-white px-2 sm:min-h-20 lg:min-h-26 lg:px-3">
-                    <div className="relative h-9 w-full max-w-28 sm:h-11 lg:h-13">
+                  <li key={file} className="flex min-h-13 items-center justify-center bg-white px-2 sm:min-h-16 lg:min-h-22 lg:px-3">
+                    <div className="relative h-8 w-full max-w-28 sm:h-10 lg:h-12">
                       <Image
                         src={`/homepage/P2/customer-logos/selected/customer-logo-row-${file}.png`}
                         alt={name}
@@ -370,7 +457,7 @@ export default function OemOdmPage() {
         </div>
       </section>
 
-      <section id="customization-levels" className="site-section-compact scroll-mt-28 border-y border-line bg-canvas" aria-labelledby="customization-title">
+      <section id="customization-levels" className="site-section-compact scroll-mt-28 border-t border-line bg-canvas" aria-labelledby="customization-title">
         <div className="site-container">
           <h2 id="customization-title" className="text-3xl font-semibold tracking-tight sm:text-4xl">
             What You Can Customize
@@ -382,7 +469,7 @@ export default function OemOdmPage() {
                   {group.title}
                 </h3>
                 <p className="mt-1 text-sm leading-6 text-copy">{group.description}</p>
-                <ul role="list" className="mt-4 grid gap-3 md:grid-cols-3 md:gap-4">
+                <ul role="list" className="site-card-grid mt-4 md:grid-cols-3">
                   {group.options.map((option) => (
                     <CapabilityCard
                       key={option.id}
@@ -400,45 +487,10 @@ export default function OemOdmPage() {
                   ))}
                 </ul>
                 {group.id === "existing-model-oem" ? (
-                  <div className="mt-3 space-y-2">
-                    <a
-                      href="/3d-studio/preview.html"
-                      className="group flex min-h-14 items-center justify-between gap-4 rounded-xl border border-brand-200 bg-brand-50 px-5 py-4 text-brand-900 hover:border-brand-500"
-                    >
-                      <span>
-                        <span className="block font-semibold">Customize a Pulse Oximeter in 3D</span>
-                        <span className="mt-1 block text-sm leading-6 text-copy">Try colors and preview your logo on Chic YM403 or Male YM503.</span>
-                      </span>
-                      <ArrowIcon />
-                    </a>
+                  <div className="mt-3">
                     <OemDisclosure id="product-platforms" title="Find an OEM Model">
                       <OemModelPicker families={oemModelFamilies} />
                     </OemDisclosure>
-                    <OemDisclosure id={projectWorkflowId} title={projectWorkflowTitle}>
-                      <div className="px-4 pt-2 pb-4 sm:px-5">
-                        <ProjectWorkflow />
-                        <aside aria-labelledby="pulse-oximeter-example-title" className="mt-4 flex flex-wrap items-center justify-between gap-x-6 gap-y-1 rounded-r-xl border-l-2 border-brand-500 bg-canvas px-4 py-3 sm:px-5">
-                          <div className="min-w-0 max-w-3xl">
-                            <h4 id="pulse-oximeter-example-title" className="text-sm font-semibold text-ink">
-                              Private-label pulse oximeter project
-                            </h4>
-                            <p className="mt-1 text-sm leading-6 text-copy">
-                              After sample testing, the buyer requested a spring change and
-                              YimiLife confirmed the revised configuration. The buyer then
-                              reviewed the project documents and approved production.
-                            </p>
-                          </div>
-                          <Link
-                            href="/case-studies#buyer-email-excerpts"
-                            className="inline-flex min-h-11 items-center gap-2 rounded text-sm font-semibold text-brand-800 underline underline-offset-4 hover:text-brand-950 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600"
-                          >
-                            Read the buyer&apos;s email excerpts
-                            <ArrowIcon className="size-4 shrink-0" />
-                          </Link>
-                        </aside>
-                      </div>
-                    </OemDisclosure>
-                    <Ym202CaseStudy />
                   </div>
                 ) : (
                   <div className="mt-3">
@@ -464,21 +516,24 @@ export default function OemOdmPage() {
         </div>
       </section>
 
+      <StudioPreview />
+      <Ym202CaseStudy />
+      <OemProcess />
+
       <section id="oem-odm-comparison" className="site-section-compact scroll-mt-28 border-b border-line" aria-labelledby="comparison-title">
         <div className="site-container">
           <h2 id="comparison-title" className="text-3xl font-semibold tracking-tight sm:text-4xl">
             OEM vs. ODM
           </h2>
-          <p className="mt-2 text-sm leading-6 text-copy">Compare private-label manufacturing and custom engineering for your project.</p>
           <div className="mt-5 overflow-hidden rounded-xl border border-line sm:mt-6">
-            <table role="table" aria-labelledby="comparison-title" className="block w-full table-fixed wrap-break-word text-left text-sm leading-5 sm:table sm:leading-6">
+            <table role="table" aria-labelledby="comparison-title" aria-describedby="comparison-terms" className="block w-full table-fixed wrap-break-word text-left text-sm leading-5 sm:table sm:leading-6">
               <thead role="rowgroup" className="block bg-brand-50 text-brand-950 sm:table-header-group">
                 <tr role="row" className="grid grid-cols-2 sm:table-row">
                   <th scope="col" role="columnheader" className="sr-only font-semibold sm:not-sr-only sm:w-1/5 sm:px-5 sm:py-3">Factor</th>
-                  <th scope="col" role="columnheader" className="px-3 py-3 font-semibold sm:px-5">
+                  <th scope="col" role="columnheader" className="px-2.5 py-2 font-semibold sm:px-5 sm:py-3">
                     OEM <span className="block font-normal">Private label</span>
                   </th>
-                  <th scope="col" role="columnheader" className="border-l border-line px-3 py-3 font-semibold sm:border-0 sm:px-5">
+                  <th scope="col" role="columnheader" className="border-l border-line px-2.5 py-2 font-semibold sm:border-0 sm:px-5 sm:py-3">
                     ODM <span className="block font-normal">Custom engineering</span>
                   </th>
                 </tr>
@@ -486,16 +541,19 @@ export default function OemOdmPage() {
               <tbody role="rowgroup" className="block sm:table-row-group">
                 {cooperationComparison.map(({ factor, oem, odm }) => (
                   <tr key={factor} role="row" className="grid grid-cols-2 border-t border-line align-top sm:table-row sm:even:bg-canvas">
-                    <th scope="row" role="rowheader" className="col-span-2 border-b border-line bg-canvas px-3 py-2 font-semibold text-ink sm:border-0 sm:bg-transparent sm:px-5 sm:py-3">
+                    <th scope="row" role="rowheader" className="col-span-2 border-b border-line bg-canvas px-2.5 py-1 font-semibold text-ink sm:border-0 sm:bg-transparent sm:px-5 sm:py-3">
                       {factor}
                     </th>
-                    <td role="cell" className="px-3 py-3 text-copy sm:border-l sm:border-line sm:px-5">{oem}</td>
-                    <td role="cell" className="border-l border-line px-3 py-3 text-copy sm:px-5">{odm}</td>
+                    <td role="cell" className="px-2.5 py-2 text-copy sm:border-l sm:border-line sm:px-5 sm:py-3">{oem}</td>
+                    <td role="cell" className="border-l border-line px-2.5 py-2 text-copy sm:px-5 sm:py-3">{odm}</td>
                   </tr>
                 ))}
               </tbody>
             </table>
           </div>
+          <p id="comparison-terms" className="mt-3 text-sm leading-5 text-copy sm:leading-6">
+            OEM figures apply to fingertip pulse oximeters. Lead times are for standard orders and exclude shipping. We confirm custom lead times by project.
+          </p>
         </div>
       </section>
 
@@ -508,7 +566,7 @@ export default function OemOdmPage() {
             {purchasingFaq.map(({ id, question, answer, links }) => (
               <OemDisclosure key={id} id={id} title={question}>
                 <div className="px-4 pb-3 sm:px-5">
-                  <p className="text-sm leading-6 text-copy">{answer}</p>
+                  <p className="text-sm leading-6 whitespace-pre-line text-copy">{answer}</p>
                   {links && (
                     <ul className="mt-1 flex flex-wrap gap-x-4">
                       {links.map(({ href, label }) => (
@@ -534,7 +592,7 @@ export default function OemOdmPage() {
               Start Your OEM/ODM Project
             </h2>
             <p className="mt-2 text-sm leading-6 text-copy">
-              Share your product, target market and estimated first order quantity.
+              Tell us about your product, target market, customization requirements and estimated order quantity.
             </p>
           </div>
           <Link href="/contact#project-inquiry" className="button-primary shrink-0 gap-2">

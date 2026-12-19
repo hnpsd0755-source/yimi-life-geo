@@ -80,19 +80,12 @@ export const fdaK240092ModelNames = new Set([
   "YM602", "YM401", "YM402", "YM403", "YM501", "YM502", "YM503", "YM504",
 ]);
 
-const fingertipModelsInChinaAndEu = new Set([...fdaK240092ModelNames, "YM603"]);
-const upperArmModelsInChinaAndEu = new Set(["YP7101", "YP7201", "YP7202"]);
+export const regulatoryFiles = {
+  fingertip: "cn-fingertip-registration",
+  handheld: "cn-handheld-registration",
+  bloodPressure: "cn-blood-pressure-registration",
+  euScope: "eu-mdr-qms",
+  fda: "fda-k240092-letter",
+} as const;
 
-export function getModelRegulatoryRecords(model: string) {
-  const anchors = new Set<string>();
-  if (fdaK240092ModelNames.has(model)) anchors.add("fda-documentation");
-  if (fingertipModelsInChinaAndEu.has(model)) {
-    anchors.add("china-documentation");
-    anchors.add("eu-mdr-documentation");
-  }
-  if (upperArmModelsInChinaAndEu.has(model)) {
-    anchors.add("china-blood-pressure-documentation");
-    anchors.add("eu-mdr-documentation");
-  }
-  return regulatoryMilestones.filter(({ anchor }) => anchors.has(anchor));
-}
+export const regulatoryDirectory = "/manufacturing-quality/documents";

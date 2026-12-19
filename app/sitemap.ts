@@ -1,3 +1,4 @@
+import { handheldDetailHref, handheldPulseOximeterModels } from "@/data/handheldPulseOximeters";
 import type { MetadataRoute } from "next";
 import { bloodPressureMonitorModels, getBloodPressureMonitorDetailHref } from "@/data/bloodPressureMonitorModels";
 import { getNebulizerDetailHref, nebulizerDesigns } from "@/data/nebulizerModels";
@@ -96,6 +97,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...bloodPressureMonitorModels.map(({ model }) => ({
       url: siteUrl(getBloodPressureMonitorDetailHref(model)),
     })),
+    ...handheldPulseOximeterModels.map(({ model }) => ({ url: siteUrl(handheldDetailHref(model)) })),
     ...nebulizerDesigns.map(({ slug }) => ({
       url: siteUrl(getNebulizerDetailHref(slug)),
     })),
@@ -106,6 +108,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       url: siteUrl(getBuyingGuideHref(slug)),
     })),
     ...[
+      "/products/fingertip-pulse-oximeter",
       "/products/pediatric-pulse-oximeter",
       "/products/handheld-pulse-oximeter",
       "/products/wearable-monitoring/yw01",

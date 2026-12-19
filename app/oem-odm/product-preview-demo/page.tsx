@@ -1,21 +1,7 @@
-import type { Metadata } from "next";
+import { redirect } from "next/navigation";
 
-import { ProductPreviewDemo } from "./product-preview-demo";
-
-export const metadata: Metadata = {
-  title: "Product Color & Logo Preview Demo | YimiLife",
-  description:
-    "Standalone review demo for product color selection and local logo placement.",
-  robots: {
-    index: false,
-    follow: false,
-  },
-};
-
-export default function ProductPreviewDemoPage() {
-  return (
-    <main className="min-h-screen bg-canvas text-slate-900">
-      <ProductPreviewDemo />
-    </main>
-  );
+export default async function ProductPreviewDemoPage({ searchParams }: PageProps<"/oem-odm/product-preview-demo">) {
+  const { model } = await searchParams;
+  const studio = "/3d-studio/preview.html";
+  redirect(model === "YM403" || model === "YM503" ? `${studio}?model=${model}` : studio);
 }

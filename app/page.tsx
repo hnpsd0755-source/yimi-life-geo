@@ -1,3 +1,4 @@
+import { fingertipMOQ } from "@/data/fingertipOrdering";
 import { siteUrl } from "@/data/siteUrl";
 import type { Metadata } from "next";
 import Image from "next/image";
@@ -44,7 +45,7 @@ const productFamilies = [
   },
   {
     title: clinicalThermometersCategory,
-    description: "Explore YT101 and YT102 wearable temperature patches.",
+    description: "Explore YT101, YT102 and YT103 wearable temperature patches.",
     image: "/products/thermometers/yt101-front.webp",
     imageAlt: "YT101 panda-shaped wearable temperature patch",
     href: clinicalThermometersHref,
@@ -95,20 +96,20 @@ export default function HomePage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
       <section className="border-b border-brand-100 bg-gradient-to-br from-white via-canvas to-brand-100">
-        <div className="site-container grid items-center gap-7 py-9 sm:gap-10 sm:py-14 lg:grid-cols-[0.93fr_1.07fr] lg:gap-14 lg:py-16">
+        <div className="site-container grid items-center gap-5 py-8 sm:py-12 md:grid-cols-[0.93fr_1.07fr] md:gap-7 lg:gap-14 lg:py-16">
           <div>
-            <h1 className="max-w-xl text-4xl font-semibold tracking-tight [text-wrap:balance] sm:text-5xl xl:text-[3.65rem] xl:leading-[1.05]">
+            <h1 className="max-w-xl text-4xl font-semibold tracking-tight [text-wrap:balance] lg:text-5xl xl:text-[3.65rem] xl:leading-[1.05]">
               Medical Device OEM/ODM Manufacturer
             </h1>
-            <p className="mt-4 max-w-lg text-base leading-7 text-copy sm:mt-5 sm:text-lg sm:leading-8">
-              YimiLife makes pulse oximeters, blood pressure monitors and wearable monitoring devices for healthcare brands and distributors.
+            <p className="mt-4 max-w-lg text-base leading-7 text-copy lg:mt-5 lg:text-lg lg:leading-8">
+              YimiLife manufactures pulse oximeters, blood pressure monitors and wearable monitoring devices in Shenzhen, China, for healthcare brands and distributors.
             </p>
-            <div className="mt-6 grid gap-2.5 min-[440px]:flex min-[440px]:flex-wrap sm:mt-8">
+            <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-1 lg:mt-7 lg:gap-x-5">
               <Link href="#products" className="button-primary gap-2">
                 Explore Products <ArrowIcon />
               </Link>
-              <Link href="/contact#project-inquiry" className="button-secondary">
-                Discuss Your Project
+              <Link href="/manufacturing-quality#manufacturing-operations" className="text-link gap-1.5 max-lg:[&>svg]:hidden">
+                See Our Factory <ArrowIcon />
               </Link>
             </div>
           </div>
@@ -119,8 +120,8 @@ export default function HomePage() {
             height={1024}
             loading="eager"
             fetchPriority="high"
-            sizes="(min-width: 1280px) 620px, (min-width: 1024px) 48vw, 94vw"
-            className="h-auto w-full"
+            sizes="(min-width: 1280px) 620px, (min-width: 768px) 50vw, 94vw"
+            className="mx-auto h-auto w-full max-w-lg md:max-w-none"
           />
         </div>
       </section>
@@ -130,7 +131,7 @@ export default function HomePage() {
           <h2 id="product-families" className="scroll-mt-24 text-3xl font-semibold tracking-tight sm:text-4xl">
             Product Portfolio
           </h2>
-          <div className="mt-6 grid items-stretch gap-4 md:grid-cols-3 lg:gap-5">
+          <div className="site-card-grid mt-5 items-stretch sm:mt-6 md:grid-cols-3">
             {productFamilies.map(({ title, description, image, imageAlt, href }) => (
               <ProductCard
                 key={href}
@@ -151,11 +152,11 @@ export default function HomePage() {
       <section className="site-section-compact border-y border-line bg-white" aria-labelledby="manufacturing-title">
         <div className="site-container grid items-center gap-6 lg:grid-cols-2 lg:gap-12">
           <div>
-            <h2 id="manufacturing-title" className="text-3xl font-semibold tracking-tight sm:text-4xl">Manufacturing &amp; Quality</h2>
+            <h2 id="manufacturing-title" className="scroll-mt-28 text-3xl font-semibold tracking-tight sm:text-4xl">Manufacturing &amp; Quality</h2>
             <dl className="mt-5 grid grid-cols-2 gap-4 border-y border-line py-4 sm:gap-6">
               <div>
                 <dt className="text-sm text-copy">Manufacturing site</dt>
-                <dd className="mt-1 text-2xl font-semibold tracking-tight sm:text-3xl">2,000㎡</dd>
+                <dd className="mt-1 text-2xl font-semibold tracking-tight sm:text-3xl">{companyProfile.manufacturingSiteArea}</dd>
               </div>
               <div>
                 <dt className="text-sm text-copy">Monthly capacity</dt>
@@ -164,20 +165,30 @@ export default function HomePage() {
             </dl>
             <p className="mt-4 text-sm font-semibold leading-6 text-ink">25+ FDA / MDR / NMPA certified models</p>
             <p className="mt-1 text-sm leading-6 text-copy">Fingertip pulse oximeters are 100% calibrated with Fluke simulator or test device.</p>
-            <p className="mt-1 text-sm leading-6 text-copy">
-              Standard fingertip oximeter orders have a 500-unit MOQ. Standard samples take 3 days, and production takes 21 days from receipt of advance payment.
-            </p>
-            <div className="mt-3 flex flex-wrap gap-x-5 gap-y-1">
-              <Link href="/manufacturing-quality#quality-system" className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-brand-800 hover:underline hover:underline-offset-4">
+            <div className="mt-1 flex flex-wrap gap-x-5">
+              <Link href="/manufacturing-quality#quality-system" className="text-link gap-2">
                 ISO 13485 Quality System <ArrowIcon />
               </Link>
-              <Link href="/manufacturing-quality#credential-documents" className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-brand-800 hover:underline hover:underline-offset-4">
+              <Link href="/manufacturing-quality#credential-documents" className="text-link gap-2">
                 Regulatory Documents <ArrowIcon />
               </Link>
-              <Link href="/manufacturing-quality#ordering-terms" className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-brand-800 hover:underline hover:underline-offset-4">
-                Fingertip Oximeter MOQ &amp; Lead Time <ArrowIcon />
-              </Link>
             </div>
+            <h3 className="mt-3 border-t border-line pt-4 font-semibold">Fingertip Pulse Oximeter MOQ</h3>
+            <dl className="mt-2 grid gap-1 text-sm leading-6 sm:grid-cols-3">
+              {[
+                ["Standard", fingertipMOQ.standard],
+                ["Printed logo", fingertipMOQ.branding],
+                ["Custom housing color", fingertipMOQ.housing],
+              ].map(([option, quantity]) => (
+                <div key={option} className="flex justify-between gap-x-2 sm:flex-col sm:justify-start">
+                  <dt className="text-copy">{option}</dt>
+                  <dd className="font-semibold sm:order-first sm:text-base">{quantity}</dd>
+                </div>
+              ))}
+            </dl>
+            <Link href="/manufacturing-quality#ordering-terms" className="text-link mt-1 gap-2">
+              Order Minimums &amp; Lead Times <ArrowIcon />
+            </Link>
           </div>
           <figure className="overflow-hidden rounded-2xl border border-line bg-canvas">
             <div className="relative aspect-[3/2] sm:aspect-[16/10]">
@@ -231,7 +242,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="site-container pb-12 lg:pb-16" aria-labelledby="inquiry-title">
+      <section className="site-container pb-8 sm:pb-12 lg:pb-16" aria-labelledby="inquiry-title">
         <div className="rounded-2xl bg-brand-700 p-6 text-white sm:p-9 lg:flex lg:items-center lg:justify-between lg:gap-10">
           <div>
             <h2 id="inquiry-title" className="text-2xl font-semibold tracking-tight sm:text-3xl">Discuss Your OEM/ODM Project</h2>
@@ -241,7 +252,6 @@ export default function HomePage() {
             <Link href="/contact#project-inquiry" className="button-primary-inverse gap-2">
               Start a Project Inquiry <ArrowIcon />
             </Link>
-            <Link href="#products" className="button-secondary-inverse">Browse Product Models</Link>
           </div>
         </div>
       </section>

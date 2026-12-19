@@ -1,3 +1,5 @@
+export const cuffSizes = "22–32 cm or 22–36 cm";
+
 export const specifications = [
   {
     title: "Measurement & Cuff",
@@ -12,7 +14,7 @@ export const specifications = [
       ["Pulse rate accuracy", "±5%"],
       ["Pulse rate resolution", "1 bpm"],
       ["Cuff pressure range", "0–290 mmHg (0–38.7 kPa)"],
-      ["Cuff sizes", "22–32 cm or 22–36 cm arm circumference"],
+      ["Cuff sizes", cuffSizes + " arm circumference"],
       ["Display", "Digital"],
       ["Memory", "2 users, 120 records per user"],
     ],

@@ -1,30 +1,25 @@
 import { siteUrl } from "@/data/siteUrl";
 import type { Metadata } from "next";
 import Link from "next/link";
+import { clinicalThermometersHref } from "@/data/thermometerModels";
 import { companyProfile } from "@/data/companyProfile";
 import { clinicalThermometersCategory, wearableTemperaturePatchInterest } from "@/data/productInquiries";
 import type { ReactNode } from "react";
 
 type Tone = "cyan" | "amber" | "emerald" | "slate";
 
+const archiveTitle = "Archived Homepage | YimiLife";
+const archiveDescription = "An earlier YimiLife homepage design for internal review only.";
+
 export const metadata: Metadata = {
-  title:
-    "Medical Device OEM/ODM Manufacturing for Pulse Oximeters & Blood Pressure Monitors | YimiLife",
-  description:
-    "YimiLife is a medical device OEM/ODM manufacturing partner for overseas healthcare brands, focused on pulse oximeters, blood pressure monitors, private-label customization and production verification under an ISO 13485 quality system.",
-  alternates: {
-    canonical: siteUrl("/"),
-  },
-  robots: {
-    index: false,
-    follow: true,
-  },
+  title: archiveTitle,
+  description: archiveDescription,
+  alternates: { canonical: siteUrl("/") },
+  robots: { index: false, follow: true },
   openGraph: {
-    title:
-      "YimiLife Medical Device OEM/ODM Manufacturing for Overseas Healthcare Brands",
-    description:
-      "Pulse oximeter and blood pressure monitor OEM/ODM manufacturing, private-label customization, production verification and project support under an ISO 13485 quality system.",
-    url: siteUrl("/"),
+    title: archiveTitle,
+    description: archiveDescription,
+    url: siteUrl("/preview"),
     siteName: "YimiLife",
     type: "website",
   },
@@ -80,7 +75,7 @@ const productFamilies = [
     status: wearableTemperaturePatchInterest,
     text: "Explore the patch-format temperature monitoring product for OEM/ODM projects.",
     details: ["Patch format", "Specification inquiry", "OEM/ODM project review"],
-    href: "/products/wearable-temperature-patch",
+    href: clinicalThermometersHref,
     cta: "View temperature patch",
     tone: "emerald" as Tone,
   },
@@ -121,36 +116,6 @@ const technologyTags = [
   "Motion artifact handling",
   "Skin-tone-aware design",
 ];
-
-const jsonLd = {
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "WebPage",
-      "@id": siteUrl("/#webpage"),
-      url: siteUrl("/"),
-      name: "YimiLife Medical Device OEM/ODM Manufacturing",
-      description:
-        "Homepage for YimiLife medical device OEM/ODM manufacturing, product families, production verification, private-label support and project intake.",
-      isPartOf: { "@id": siteUrl("/#website") },
-    },
-    {
-      "@type": "ItemList",
-      name: "YimiLife product families",
-      itemListElement: productFamilies.map((item, index) => ({
-        "@type": "ListItem",
-        position: index + 1,
-        item: {
-          "@type": "Product",
-          name: item.title,
-          description: item.text,
-          url: siteUrl(item.href),
-          brand: { "@type": "Brand", name: "YimiLife" },
-        },
-      })),
-    },
-  ],
-};
 
 function ArrowIcon({ className = "h-4 w-4" }: { className?: string }) {
   return (
@@ -235,10 +200,22 @@ function ProductIcon({ tone }: { tone: Tone }) {
 export default function HomePage() {
   return (
     <main className="bg-slate-50 text-slate-900">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-      />
+      <div role="note" aria-label="Archived homepage" className="border-b border-amber-200 bg-amber-50 text-amber-950">
+        <div className="site-container flex flex-wrap items-center justify-between gap-x-6 py-2">
+          <div className="flex items-center gap-3 pt-1 sm:pt-0">
+            <svg aria-hidden="true" className="size-6 shrink-0 text-amber-800" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M3 11a9 9 0 1 1 2.6 7.4M3 5v6h6M12 7v5l3 2" />
+            </svg>
+            <p className="text-sm leading-5">
+              <strong className="block font-semibold sm:mr-3 sm:inline">Archived homepage</strong>
+              For internal review only
+            </p>
+          </div>
+          <Link href="/" className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-brand-800 underline underline-offset-4 max-sm:ml-9 hover:text-brand-950">
+            View current homepage <ArrowIcon />
+          </Link>
+        </div>
+      </div>
 
       {/* Hero */}
       <section className="mx-auto max-w-7xl px-6 pb-10 pt-8 lg:px-8 lg:pb-12 lg:pt-10">

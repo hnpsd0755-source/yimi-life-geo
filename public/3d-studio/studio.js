@@ -8,9 +8,10 @@ const palettes=[
   ['Slate Gray','#717c7f'],
   ['Orange','#db510d']
 ].map(([name,housing])=>[name,housing,'#f0f1f7',lensWhite,lensWhite]);
+// Approximate the catalog photos for preview only. Do not quote these hex values as customer requests.
 const styles=[
-  {name:'Chic',model:'YM403',file:'chic.glb',ink:'#555963',palettes},
-  {name:'Male',model:'YM503',file:'male.glb',ink:'#ffffff',palettes:[
+  {name:'Chic',model:'YM403',file:'chic.glb',ink:'#555963',standard:['#68696e','#e3e6e9','#f2f5fb','#f2f5fb'],palettes},
+  {name:'Male',model:'YM503',file:'male.glb',ink:'#ffffff',standard:['#424346','#545559','#222225','#222225'],palettes:[
     ['Graphite','#36383b','#4b4d50','#101216','#101216'],
     ['Navy','#203756','#324963','#0b1629','#0b1629'],
     ['Titanium','#888786','#444546','#232427','#232427'],
@@ -21,14 +22,51 @@ const requested=new URLSearchParams(location.search).get('model');
 let current=styles.find(s=>s.model===requested)||styles[0];
 const matchLens=$('#match-lens');
 const zones=['Housing','Middle frame','Lens','Button'];
-let model,colors,uploaded=null,logo=null,uploadId=0;
+let model,colors,uploaded=null,logo=null,uploadId=0,processingLogo=false;
 const fields=[];
 const select=(selector,i)=>$(selector).querySelectorAll('button').forEach((b,k)=>b.setAttribute('aria-pressed',String(i===k)));
 function buttons(selector,cb){
   $(selector).querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{select(selector,i);cb(i)});
 }
 function state(){
-  return {colors,ink:$('#ink').value,scale:$('#scale').value/100,text:$('#typed').hidden?'YOUR BRAND':$('#brand').value.trim(),logo};
+  return {colors,ink:$('#ink').value,scale:$('#scale').value/100,text:$('#typed').hidden?'':$('#brand').value.trim(),logo};
+}
+function customColor(i){
+  return colors[i]!==current.standard[i] || !!fields[i].ref.value.trim();
+}
+function orderMinimum(){
+  const housing=customColor(0),frame=customColor(1),lens=customColor(2);
+  const button=!matchLens.checked && customColor(3);
+  const print=logo || state().text;
+  const extra=button?' · Button quoted separately':'';
+  if(housing || frame){
+    const part=housing && frame?'housing and frame':housing?'housing color':'middle frame';
+    return {tier:'housing',reason:'Custom '+part+extra};
+  }
+  if(lens || print){
+    const part=lens && print?'Custom lens and logo':lens?'Custom lens color':'Logo printing';
+    return {tier:'branding',reason:part+extra};
+  }
+  if(button)return {tier:null,reason:'Custom button color'};
+  return {tier:'standard',reason:'Standard configuration'};
+}
+function refreshMinimum(){
+  const pantone=fields.some(f=>f.ref.value.trim());
+  $('#standard').setAttribute('aria-pressed',String(!colors.some((_,i)=>customColor(i))));
+  select('#palettes',pantone?-1:current.palettes.findIndex(p=>colors.every((v,i)=>p[i+1]===v)));
+  const pending=processingLogo && $('#typed').hidden;
+  $('nav button:last-child').disabled=$('[data-to="2"]').disabled=pending;
+  if(pending){
+    $('#quote').removeAttribute('href');
+    $('#moq-value').textContent='Updating…';
+    $('#moq-reason').textContent='Processing your logo';
+    return;
+  }
+  const {tier,reason}=orderMinimum();
+  const value=tier?$('#ordering-terms [data-tier="'+tier+'"]').textContent:'On request';
+  if($('#moq-value').textContent!==value)$('#moq-value').textContent=value;
+  if($('#moq-reason').textContent!==reason)$('#moq-reason').textContent=reason;
+  review();
 }
 function syncButton(){
   const lens=fields[2],button=fields[3],linked=matchLens.checked;
@@ -44,9 +82,15 @@ function syncButton(){
 matchLens.onchange=update;
 function update(){
   syncButton();
+  const hasBrand=logo || state().text;
+  $('#scale').disabled=$('#ink').disabled=!hasBrand;
   $('#percent').textContent=$('#scale').value+'%';
-  select('#palettes',current.palettes.findIndex(p=>colors.every((v,i)=>p[i+1]===v)));
-  model?.update(state());
+  refreshMinimum();
+  renderDesign();
+}
+function renderDesign(){
+  const design=state();
+  model?.update(design.logo||design.text?design:{...design,text:'OXIMETER',ink:current.ink,scale:0.85});
 }
 function applyFinish({values,refs=[],linked=true,ink=current.ink}){
   colors=values;
@@ -58,6 +102,7 @@ function applyFinish({values,refs=[],linked=true,ink=current.ink}){
   $('#ink').value=ink;
   updateLogo();
 }
+$('#standard').onclick=()=>applyFinish({values:[...current.standard],ink:$('#ink').value});
 function choose(i){
   applyFinish({values:current.palettes[i].slice(1),ink:$('#ink').value});
 }
@@ -66,6 +111,7 @@ function showStyle(){
   $('#modelNumber').textContent=current.model;
   document.title=current.name+' '+current.model+' · YimiLife 3D Customization Studio';
   select('#styles',styles.indexOf(current));
+  $('#standard .chip').style.setProperty('--color',current.standard[0]);
   $('#palettes').replaceChildren();
   current.palettes.forEach(([name,housing])=>{
     const b=document.createElement('button');
@@ -78,6 +124,7 @@ function showStyle(){
 const styleButtons=document.querySelectorAll('#styles button');
 function busy(loading){
   styleButtons.forEach(b=>b.disabled=loading);
+  $('#quote').inert=loading;
   $('#download').disabled=loading;
   $('#styles').setAttribute('aria-busy',String(loading));
 }
@@ -97,8 +144,7 @@ styleButtons.forEach((button,i)=>button.onclick=async()=>{
   current.finish={values:colors,refs:fields.map(f=>f.ref.value),linked:matchLens.checked,ink:$('#ink').value};
   current=next;
   showStyle();
-  applyFinish(current.finish||{values:current.palettes[0].slice(1)});
-  if(!$('#summary').hidden)review();
+  applyFinish(current.finish||{values:[...current.standard]});
   const url=new URL(location.href);
   url.searchParams.set('model',current.model);
   history.replaceState(null,'',url);
@@ -122,13 +168,13 @@ zones.forEach((name,i)=>{
   ref.oninput=()=>{
     pt.textContent=ref.value.trim()?'Pantone ✓':'Pantone +';
     if(i===2)syncButton();
+    refreshMinimum();
   };
   $('#regions').append(row);
 });
 function switchPanel(i){
   select('nav',i);
   document.querySelectorAll('.panel').forEach((p,j)=>p.hidden=i!==j);
-  if(i===2)review();
   if(matchMedia('(max-width:780px)').matches)window.scrollTo(0,0);
 }
 buttons('nav',switchPanel);
@@ -147,7 +193,7 @@ function updateLogo(){
   logo=null;
   const useFile=$('#typed').hidden && uploaded;
   const n=useFile?Number($('#mode').value):1;
-  $('#inkrow').hidden=n>1;
+  $('#inkrow').hidden=n>1 || (!useFile && $('#typed').hidden);
   if(useFile){
     logo=document.createElement('canvas');
     const g=logo.getContext('2d'),w=logo.width=uploaded.width,h=logo.height=uploaded.height;
@@ -199,6 +245,8 @@ function updateLogo(){
 $('#file').onchange=async e=>{
   const f=e.target.files[0];if(!f)return;
   const id=++uploadId;
+  processingLogo=true;
+  $('#message').textContent='Processing your logo…';
   uploaded?.close();uploaded=null;updateLogo();
   try{
     if(!['image/jpeg','image/png'].includes(f.type)||f.size>5242880)throw Error();
@@ -223,16 +271,17 @@ $('#file').onchange=async e=>{
     g.putImageData(pixels,0,0);
     const art=await createImageBitmap(c,left,top,right-left+1,bottom-top+1);
     if(id!==uploadId){art.close();return}
-    uploaded=art;
+    processingLogo=false;uploaded=art;
     $('#message').textContent=(clear?'White removed for preview. ':'')+'Check the print colors before sampling.';
     updateLogo();
   }catch{
     if(id!==uploadId)return;
+    processingLogo=false;updateLogo();
     $('#message').textContent='Choose a visible PNG or JPG up to 5 MB.';e.target.value='';
   }
 };
 // Only the design ID is sent in the URL. Share notes with the same-origin quote form.
-const quoteUrl=new URL($('#quote').href);
+const quoteUrl=new URL('/contact?request=quote#project-inquiry',location.origin);
 let activeDesign;
 window.addEventListener('message',event=>{
   if(event.origin!==quoteUrl.origin || !event.source || !activeDesign ||
@@ -241,8 +290,10 @@ window.addEventListener('message',event=>{
 });
 function review(){
   const data=state();
-  const rows=[['Model',current.name+' · '+current.model],...zones.map((name,i)=>[name,colors[i].toUpperCase()+(fields[i].ref.value.trim()?' · Pantone '+fields[i].ref.value.trim():'')]),
-    ['Logo',logo?'Uploaded artwork':data.text||'None']];
+  const rows=[['Model',current.name+' · '+current.model],...zones.map((name,i)=>[name,
+    i===3 && matchLens.checked?'Matches lens':!customColor(i)?'Standard':
+    colors[i].toUpperCase()+(fields[i].ref.value.trim()?' · Pantone '+fields[i].ref.value.trim():'')]),
+    ['Logo',logo?'Uploaded artwork':data.text||'No custom logo']];
   if(logo||data.text)rows.push(['Logo size',$('#percent').textContent],['Print',!logo||$('#mode').value==='1'?'1 color · '+data.ink.toUpperCase():$('#mode').value+' colors']);
   const review=$('#review');review.replaceChildren();
   rows.forEach(([name,v],i)=>{
@@ -253,37 +304,39 @@ function review(){
     }
     review.append(row);
   });
+  rows.splice(1,0,['Estimated MOQ',$('#moq-value').textContent+' · '+$('#moq-reason').textContent]);
   const notes=rows.slice(1).map(([name,value])=>{
     if(name==='Logo' && logo)return 'Logo: Custom artwork (file to follow separately)';
-    if(name==='Logo' && value==='YOUR BRAND')return 'Logo: Private label (placeholder shown in preview)';
     return name+': '+value;
   });
-  activeDesign={id:crypto.randomUUID(),notes:[current.name+' 3D customization',...notes].join('\n')};
+  // On non-secure LAN previews the browser may not expose randomUUID.
+  const id=crypto.randomUUID?.();
+  activeDesign=id?{id,notes:[current.name+' '+current.model+' 3D customization',...notes].join('\n')}:undefined;
   quoteUrl.searchParams.set('interest',current.model);
-  quoteUrl.searchParams.set('design',activeDesign.id);
+  if(id)quoteUrl.searchParams.set('design',id);
   $('#quote').href=quoteUrl.href;
-  $('#quote-info').textContent=logo
+  $('#quote-info').textContent=!id?'Copy your configuration and paste it into the quote form.':logo
     ? 'Print details will be included. Your logo file stays on this device.'
     : 'Review your design details in the quote form before submitting.';
   $('#copy').textContent='Copy configuration';
   $('#copy').onclick=async()=>{
     const text=rows.map(r=>r.join(': ')).join('\n');
     try{await navigator.clipboard.writeText(text);$('#copy').textContent='Copied ✓'}
-    catch{const range=document.createRange();range.selectNodeContents(review);window.getSelection().removeAllRanges();window.getSelection().addRange(range);$('#copy').textContent='Selection ready to copy'}
+    catch{const range=document.createRange();range.setStartBefore($('#moq'));range.setEndAfter(review);window.getSelection().removeAllRanges();window.getSelection().addRange(range);$('#copy').textContent='Selection ready to copy'}
   };
 }
 function reset(){
   activeDesign=undefined;
-  uploadId++;uploaded?.close();uploaded=null;
-  $('#file').value='';$('#mode').value='1';$('#brand').value='YOUR BRAND';$('#scale').value='85';$('#message').textContent='';
+  uploadId++;processingLogo=false;uploaded?.close();uploaded=null;
+  $('#file').value='';$('#mode').value='1';$('#brand').value='';$('#scale').value='85';$('#message').textContent='';
   $('#typed').hidden=false;$('#uploaded').hidden=true;
   $('#ink').value=current.ink;
-  select('#method',0);select('#views',0);choose(0);switchPanel(0);model?.view(0);
+  select('#method',0);select('#views',0);switchPanel(0);applyFinish({values:[...current.standard]});model?.view(0);
 }
 showStyle();
 $('#reset').onclick=reset;
 reset();
 try{
   model=await start($('#scene'),()=>select('#views',-1),current);
-  model.update(state());$('#loading').remove();busy(false);
+  renderDesign();$('#loading').remove();busy(false);
 }catch(e){console.error(e);$('#loading').textContent='3D preview unavailable. Enable WebGL 2 and reload the page.'}

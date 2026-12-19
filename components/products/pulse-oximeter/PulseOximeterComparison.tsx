@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import { ProductComparisonTable } from "@/components/products/ProductComparisonTable";
-import { SpecificationDisclosure } from "@/components/products/ProductSpecifications";
+import { SpecificationGroup } from "@/components/products/ProductSpecifications";
 import {
   getPulseOximeterInquiryHref,
   pulseOximeterAppearanceOptions,
@@ -26,7 +26,7 @@ export function PulseOximeterComparison() {
   const second = pulseOximeterModels.find((model) => model.model === secondCode);
 
   return (
-    <SpecificationDisclosure title="Compare Two Models">
+    <SpecificationGroup title="Compare Two Models">
       <div className="grid gap-3 sm:grid-cols-2">
         {[
           { label: "First model", value: firstCode, other: secondCode, set: setFirstCode },
@@ -81,6 +81,6 @@ export function PulseOximeterComparison() {
       ) : (
         <p className="text-sm text-copy">Select two models to compare their published configurations.</p>
       )}
-    </SpecificationDisclosure>
+    </SpecificationGroup>
   );
 }
